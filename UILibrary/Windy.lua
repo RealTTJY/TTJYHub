@@ -38,7 +38,7 @@ local TTJYLogo = ""; if not LoaderSettings.BadNetwork then
     end;
 end;
 
-return function()
+local Windy = function()
     local Players = game:GetService("Players");
     local TweenService = game:GetService("TweenService");
     local UserInputService = game:GetService("UserInputService");
@@ -12350,3 +12350,8 @@ return function()
 
     return Library;
 end;
+
+return {
+    Version = "Windy1.6.62";
+    Function = Windy;
+};
