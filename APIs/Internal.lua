@@ -417,7 +417,7 @@ GG.WelcomeExport = WelcomeExport;
 GG.LoadWithVersion = LoadWithVersion;
 
 if not Config.Loader.SkipBypass and not Config.Core.SkipBypass then
-    local acInit = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/MultiAC.cpp", "MultiAC.lua", "TTJYStudioERA@MultiAC#1.1");
+    local acInit = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/MultiAC.lua", "MultiAC.lua", "TTJYStudioERA@MultiAC#1.1");
     if not acInit or not acInit() then
         return ErrorKick("TTJYD_AC");
     end;
