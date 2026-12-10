@@ -2,8 +2,8 @@ local GG=GG; if not GG then return game:GetService("Players").LocalPlayer:Kick("
 
 local HTTPSBASE = "https://";
 local FOLBASE = "TTJYStudio/";
-local GITBASE2 = "raw.githubusercontent.com/RealTTJY/Studio.Hub/refs/heads/main/";
-local ASSETBASE = "raw.githubusercontent.com/RealTTJY/Studio.Hub/refs/heads/main/Assets/";
+local GITBASE2 = "raw.githubusercontent.com/RealTTJY/TTJYHub/refs/heads/main/";
+local ASSETBASE = "raw.githubusercontent.com/RealTTJY/TTJYHub/refs/heads/main/Assets/";
 
 local LoaderSettings = GG.LoaderSettings or {};
 local LoadWithVersion = GG.LoadWithVersion;
@@ -250,7 +250,7 @@ local Windy = function()
         if not (LoaderSettings and LoaderSettings.BadNetwork) and LoadWithVersion then
             local okLucide, lucidePack = pcall(function()
                 return LoadWithVersion(
-                    "https://raw.githubusercontent.com/RealTTJY/Studio.Hub/refs/heads/main/Assets/lucide.lua",
+                    HTTPSBASE .. ASSETBASE .. "lucide.lua",
                     "lucide.lua",
                     "2"
                 )();
@@ -261,7 +261,7 @@ local Windy = function()
 
             local okSF, sfPack = pcall(function()
                 return LoadWithVersion(
-                    "https://raw.githubusercontent.com/RealTTJY/Studio.Hub/refs/heads/main/Assets/sfsymbols.lua",
+                    HTTPSBASE .. ASSETBASE .. "sfsymbols.lua",
                     "sfsymbols.lua",
                     "2"
                 )();
@@ -479,9 +479,10 @@ local Windy = function()
         LanguageBindings = {},
         LanguageChangeCallbacks = {},
         FontObjects = setmetatable({}, { __mode = "k" }),
-        Language = (typeof(LoaderSettings) == "table" and LoaderSettings.ThaiLanguage ~= nil)
-            and (LoaderSettings.ThaiLanguage and "th" or "en")
-            or string.lower(string.match(LocalizationService.SystemLocaleId or "en", "^[A-Za-z]+") or "en"),
+        Language = (typeof(LoaderSettings) == "table" and type(LoaderSettings.Language) == "string" and LoaderSettings.Language ~= "" and LoaderSettings.Language)
+            or ((typeof(LoaderSettings) == "table" and LoaderSettings.ThaiLanguage ~= nil)
+                and (LoaderSettings.ThaiLanguage and "th" or "en")
+                or string.lower(string.match(LocalizationService.SystemLocaleId or "en", "^[A-Za-z]+") or "en")),
         DefaultProperties = {
             ScreenGui = {
                 ResetOnSpawn = false,
@@ -849,7 +850,9 @@ local Windy = function()
         local lower = string.lower(lang):gsub("^%s+", ""):gsub("%s+$", "");
         if lower == "thai" or lower == "th" or lower:match("^th[-_]") then
             return "th";
-        elseif lower == "english" or lower == "en" or lower:match("^en[-_]") then
+        elseif lower == "vietnamese" or lower == "vietnam" or lower == "vn" or lower == "vi" or lower:match("^vi[-_]") or lower:match("^vn[-_]") then
+            return "vn";
+        elseif lower == "english" or lower == "en" or lower:match("^en[-_]") or lower:match("^english%s*%(") then
             return "en";
         end
         return lower:match("^[a-z]+") or lower;
@@ -891,7 +894,7 @@ local Windy = function()
         return nil;
     end
 
-    local function buildTextMap(rawVal, extraEn, extraTh)
+    local function buildTextMap(rawVal, extraEn, extraTh, extraVn)
         local langMap = {};
         local fallbackVal = nil;
         local hasMap = false;
@@ -916,6 +919,10 @@ local Windy = function()
             langMap.th = extraTh;
             hasMap = true;
         end
+        if type(extraVn) == "string" and extraVn ~= "" then
+            langMap.vn = extraVn;
+            hasMap = true;
+        end
 
         if not hasMap then
             return nil, fallbackVal;
@@ -928,8 +935,8 @@ local Windy = function()
             return nil;
         end
 
-        local titleMap, titleFallback = buildTextMap(cfg.Title, cfg.EN, cfg.TH1);
-        local descMap, descFallback = buildTextMap(cfg.Desc, cfg.EN2, cfg.TH2);
+        local titleMap, titleFallback = buildTextMap(cfg.Title, cfg.EN, cfg.TH1, cfg.VN1);
+        local descMap, descFallback = buildTextMap(cfg.Desc, cfg.EN2, cfg.TH2, cfg.VN2);
         local currentLang = Creator.NormalizeLangCode(Creator.Language) or "en";
 
         if titleMap then
@@ -1058,6 +1065,7 @@ local Windy = function()
         Creator.Language = normalized;
         if typeof(LoaderSettings) == "table" then
             LoaderSettings.ThaiLanguage = (normalized == "th");
+            LoaderSettings.Language = normalized;
         end
         Creator.UpdateLang(normalized);
         local cbs = Creator.LanguageChangeCallbacks;
@@ -1091,6 +1099,10 @@ local Windy = function()
         if not seen["th"] then
             seen["th"] = true;
             tinsert(list, "th");
+        end
+        if not seen["vn"] then
+            seen["vn"] = true;
+            tinsert(list, "vn");
         end
         table.sort(list);
         return list;
@@ -8960,6 +8972,12 @@ local Windy = function()
                 end
 
                 local flagName = elemConfig.Flag;
+                if flagName == nil and elemConfig.NoFlag ~= true then
+                    local attachPath = elemConfig.AttachC or elemConfig.AttachConfig;
+                    if type(attachPath) == "string" and attachPath ~= "" then
+                        flagName = attachPath;
+                    end;
+                end;
                 if flagName ~= nil and typeof(flagName) == "string" and flagName ~= "" then
                     created.Flag = flagName;
                     window.RegisteredFlags = window.RegisteredFlags or {};
@@ -11367,6 +11385,9 @@ local Windy = function()
                         window.AcrylicPaint.Model:Destroy();
                     end
                     window.Destroyed = true;
+                    if config.WindUI and config.WindUI.Window == window then
+                        config.WindUI.Window = nil;
+                    end;
                     twait(0.4);
                     if config.WindUI.ScreenGui then
                         config.WindUI.ScreenGui:Destroy();
@@ -12242,6 +12263,7 @@ local Windy = function()
                 Title = secCfg.Title,
                 EN = secCfg.EN,
                 TH1 = secCfg.TH1,
+                VN1 = secCfg.VN1,
                 Opened = secCfg.Open,
                 Box = true,
             });
@@ -12254,8 +12276,10 @@ local Windy = function()
                     spawnComponentEntry(modu, datList[j], path);
                 end
             end
-        end
-    end
+        end; if tab.Space then
+            tab:Space();
+        end;
+    end;
 
     function Library:CreateComponent(tab, data, path)
         if not tab or type(data) ~= "table" then
