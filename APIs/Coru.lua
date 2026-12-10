@@ -1,0 +1,63 @@
+return {
+    Version = "TTJYStudioERA@Coru#1.0";
+    Function = function()
+        local corus = coroutine.status;
+        local corur = coroutine.resume;
+        local coruc = coroutine.create;
+        local coruy = coroutine.yield;
+        local tfind = table.find;
+        local twait = task.wait;
+        local PlaceId = game.PlaceId;
+
+        local suspendedRoute, Routines = {}, {};
+
+        return {
+            New = function(name, fn)
+                if not Routines[name] then
+                    Routines[name] = coruc(fn);
+                end;
+            end;
+            Handle = function(m)
+                if not suspendedRoute[m] then return; end;
+                local co = Routines[m];
+                if co and corus(co) == "suspended" then
+                    suspendedRoute[m] = nil;
+                    local ok, err = corur(co);
+                    if not ok then
+                        warn("[CoruTask] " .. tostring(m) .. ": " .. tostring(err));
+                    end;
+                    return ok, err;
+                end;
+            end;
+            Close = function(name)
+                suspendedRoute[name] = true;
+                return coruy();
+            end;
+            APC = function(mode, fn, pids, rfn)
+                local inList = tfind(pids, PlaceId) ~= nil;
+                if (mode == "if not in" and not inList) or (mode ~= "if not in" and inList) then
+                    if fn[rfn] ~= nil then
+                        fn[rfn] = nil;
+                    end;
+                end;
+            end;
+            Init = function(self, WindUI)
+                for name, co in next, Routines do
+                    twait(0.2);
+                    if WindUI then
+                        WindUI:Notify({
+                            Title = "<font color='rgb(0, 255, 0)'>Thread</font>";
+                            Content = "Successfully loaded thread: " .. name .. "\n" .. tostring(co);
+                            Icon = "circle-alert";
+                            Duration = 5;
+                        });
+                    end;
+                    local ok, err = corur(co);
+                    if not ok then
+                        warn("[CoruTask] " .. tostring(name) .. ": " .. tostring(err));
+                    end;
+                end; self.CoreReady = true;
+            end;
+        };
+    end;
+};
