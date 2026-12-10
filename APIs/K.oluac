@@ -1,0 +1,1515 @@
+local GG = GG; if not GG then return game:GetService("Players").LocalPlayer:Kick("TTJY_IDGG"); end;
+
+local HTTPSBASE = "https://";
+local GITBASE2 = "raw.githubusercontent.com/RealTTJY/TTJYHub/refs/heads/main/";
+
+local Players = game:GetService("Players");
+local CoreGui = game:GetService("CoreGui");
+local TweenService = game:GetService("TweenService");
+local HttpService = game:GetService("HttpService");
+
+local selff = Players.LocalPlayer;
+local GameId = game.GameId;
+local Request = http_request or request;
+local ExecName = getexecutorname and getexecutorname() or "Unknown";
+local twait = task.wait;
+local tspawn = task.spawn;
+local TwInfo = TweenInfo.new;
+local TwCreate = TweenService.Create;
+local IsA = game.IsA;
+local emptyfunction = function() end;
+
+local TJYS_ID = {
+    ID_KN = 'We are very <font color="rgb(0, 255, 135)">s</font><font color="rgb(19, 251, 159)">o</font><font color="rgb(38, 248, 183)">r</font><font color="rgb(57, 245, 207)">r</font><font color="rgb(76, 242, 231)">y</font>, to have this auth or key system but this means a lot to us, this is where you support our project. Linkvertise has "no" 1H waiting time.';
+};
+
+local encrypt = function(text, key)
+    local encryptedText = "";
+    for i = 1, #text do
+        local char = string.byte(text, i);
+        local encryptedChar = (char + key) % 256;
+        encryptedText = encryptedText .. string.char(encryptedChar);
+    end;
+    return encryptedText;
+end;
+
+local decrypt = function(encryptedText, key)
+    if type(encryptedText) ~= "string" then return ""; end;
+    local decryptedText = "";
+    for i = 1, #encryptedText do
+        local char = string.byte(encryptedText, i);
+        local decryptedChar = (char - key) % 256;
+        if decryptedChar < 0 then
+            decryptedChar = decryptedChar + 256;
+        end;
+        decryptedText = decryptedText .. string.char(decryptedChar);
+    end;
+    return decryptedText;
+end;
+
+local KeyLibrary = function()
+    local setc = setclipboard or toclipboard or (syn and syn.write_clipboard);
+    local NICEPARENT = (gethui and gethui()) or CoreGui;
+
+    local CROP = Enum.ScaleType.Crop;
+    local SLICE = Enum.ScaleType.Slice;
+    local AUTO_Y = Enum.AutomaticSize.Y;
+    local AUTO_X = Enum.AutomaticSize.X;
+    local AutoXY = Enum.AutomaticSize.XY;
+    local ENUMSCREENONE = Enum.ScreenInsets.None;
+    local LAYOUTORDER = Enum.SortOrder.LayoutOrder;
+    local ENUMZISEBEHAVIOR = Enum.ZIndexBehavior.Sibling;
+    local VERTICALCENTER = Enum.VerticalAlignment.Center;
+    local FILL_HOR = Enum.FillDirection.Horizontal;
+    local HOR_CENTER = Enum.HorizontalAlignment.Center;
+    local HOR_RIGHT = Enum.HorizontalAlignment.Right;
+    local TEXTX_LEFT = Enum.TextXAlignment.Left;
+    local FONTW_MED = Enum.FontWeight.Medium;
+    local FONTW_SEMI = Enum.FontWeight.SemiBold;
+    local FONTS_NORM = Enum.FontStyle.Normal;
+    local EASE_QUAD = Enum.EasingStyle.Quad;
+    local EASE_OUT = Enum.EasingDirection.Out;
+    local EASE_IN = Enum.EasingDirection.In;
+    local AUTO_NONE = Enum.AutomaticSize.None;
+
+    local Rectn = Rect.new;
+    local Dim = UDim.new;
+    local Dim2 = UDim2.new;
+    local Fnew = Font.new;
+    local Vec2 = Vector2.new;
+    local fromRGB = Color3.fromRGB;
+    local Instancen = Instance.new;
+    local NSnew = NumberSequence.new;
+    local NSKnew = NumberSequenceKeypoint.new;
+
+    local RECTN521 = Rectn(512, 512, 512, 512);
+    local RECTN256 = Rectn(256, 256, 256, 256);
+    local DIM1010 = Dim2(1, 0, 1, 0);
+    local DIM05 = Dim2(0.5, 0, 0.5, 0);
+    local VEC05 = Vec2(0.5, 0.5);
+    local COL_1 = fromRGB(25, 25, 28);
+    local BLACK = fromRGB(0, 0, 0);
+    local WHITE = fromRGB(255, 255, 255);
+    
+    local FONT121 = Fnew("rbxassetid://12187365364", FONTW_SEMI, FONTS_NORM);
+    local IMG809 = "rbxassetid://80999662900595";
+    local IMG117 = "rbxassetid://117788349049947";
+    local IMGSHA = "rbxassetid://84825982946844";
+    
+    return {
+        newCopy = function()
+            local G2L = {};
+
+            G2L["1"]                            = Instancen("ScreenGui", NICEPARENT);
+                G2L["1"].IgnoreGuiInset         = true;
+                G2L["1"].ScreenInsets           = ENUMSCREENONE;
+                G2L["1"].Name                   = "MultiKey";
+                G2L["1"].ZIndexBehavior         = ENUMZISEBEHAVIOR;
+                G2L["1"].ResetOnSpawn           = false;
+        
+            G2L["2"]                            = Instancen("ImageLabel", G2L["1"]);
+                G2L["2"].ZIndex                 = 9999;
+                G2L["2"].BorderSizePixel        = 0;
+                G2L["2"].SliceCenter            = RECTN256;
+                G2L["2"].SliceScale             = 0.08594;
+                G2L["2"].BackgroundColor3       = WHITE;
+                G2L["2"].ScaleType              = SLICE;
+                G2L["2"].AutomaticSize          = AutoXY;
+                G2L["2"].ImageColor3            = COL_1;
+                G2L["2"].AnchorPoint            = VEC05;
+                G2L["2"].Image                  = IMG809;
+                G2L["2"].BackgroundTransparency = 1;
+                G2L["2"].Position               = DIM05;
+        
+            G2L["3"]                            = Instancen("Frame", G2L["2"]);
+                G2L["3"].ZIndex                 = 99999;
+                G2L["3"].BorderSizePixel        = 0;
+                G2L["3"].BackgroundColor3       = COL_1;
+                G2L["3"].AutomaticSize          = AUTO_Y;
+                G2L["3"].Size                   = Dim2(0, 430, 0, 0);
+                G2L["3"].BackgroundTransparency = 1;
+        
+            G2L["4"]                            = Instancen("UIPadding", G2L["3"]);
+        
+            G2L["5"]                            = Instancen("Frame", G2L["3"]);
+                G2L["5"].BorderSizePixel        = 0;
+                G2L["5"].BackgroundColor3       = WHITE;
+                G2L["5"].Size                   = DIM1010;
+                G2L["5"].BackgroundTransparency = 1;
+        
+            G2L["6"]                            = Instancen("Frame", G2L["5"]);
+                G2L["6"].BorderSizePixel        = 0;
+                G2L["6"].BackgroundColor3       = WHITE;
+                G2L["6"].Size                   = DIM1010;
+                G2L["6"].BackgroundTransparency = 1;
+        
+            G2L["7"]                            = Instancen("UIListLayout", G2L["6"]);
+                G2L["7"].Padding                = Dim(0, 18);
+                G2L["7"].SortOrder              = LAYOUTORDER;
+        
+            G2L["8"]                            = Instancen("Frame", G2L["6"]);
+                G2L["8"].BorderSizePixel        = 0;
+                G2L["8"].BackgroundColor3       = WHITE;
+                G2L["8"].AutomaticSize          = AUTO_Y;
+                G2L["8"].Size                   = Dim2(1, 0, 0, 0);
+                G2L["8"].BackgroundTransparency = 1;
+        
+            G2L["9"]                            = Instancen("Frame", G2L["8"]);
+                G2L["9"].BorderSizePixel        = 0;
+                G2L["9"].BackgroundColor3       = WHITE;
+                G2L["9"].AutomaticSize          = AutoXY;
+                G2L["9"].BackgroundTransparency = 1;
+        
+            G2L.a                               = Instancen("UIListLayout", G2L["9"]);
+                G2L.a.Padding                   = Dim(0, 14);
+                G2L.a.VerticalAlignment         = VERTICALCENTER;
+                G2L.a.SortOrder                 = LAYOUTORDER;
+                G2L.a.FillDirection             = FILL_HOR;
+        
+            G2L.b                               = Instancen("Frame", G2L["9"]);
+                G2L.b.BorderSizePixel           = 0;
+                G2L.b.BackgroundColor3          = WHITE;
+                G2L.b.Size                      = Dim2(0, 24, 0, 24);
+                G2L.b.LayoutOrder               = -1;
+                G2L.b.BackgroundTransparency    = 1;
+        
+            G2L.c                               = Instancen("ImageLabel", G2L.b);
+                G2L.c.BorderSizePixel           = 0;
+                G2L.c.BackgroundColor3          = WHITE;
+                G2L.c.ScaleType                 = CROP;
+                G2L.c.Image                     = "rbxassetid://77771201330939";
+                G2L.c.ImageRectSize             = Vec2(96, 96);
+                G2L.c.Size                      = DIM1010;
+                G2L.c.BackgroundTransparency    = 1;
+                G2L.c.ImageRectOffset           = Vec2(0, 768);
+        
+            G2L.d                               = Instancen("UICorner", G2L.c);
+                G2L.d.CornerRadius              = Dim(0, 18);
+        
+            G2L.e                               = Instancen("TextLabel", G2L["9"]);
+                G2L.e.BorderSizePixel           = 0;
+                G2L.e.TextSize                  = 20;
+                G2L.e.BackgroundColor3          = WHITE;
+                G2L.e.FontFace                  = FONT121;
+                G2L.e.TextColor3                = WHITE;
+                G2L.e.BackgroundTransparency    = 1;
+                G2L.e.RichText                  = true;
+                G2L.e.Text                      = "Select Service";
+                G2L.e.AutomaticSize             = AutoXY;
+        
+            G2L.f                               = Instancen("Frame", G2L["6"]);
+                G2L.f.BorderSizePixel           = 0;
+                G2L.f.BackgroundColor3          = WHITE;
+                G2L.f.Size                      = Dim2(1, 0, 0, 42);
+                G2L.f.BackgroundTransparency    = 1;
+        
+            G2L["10"]                           = Instancen("UIListLayout", G2L.f);
+                G2L["10"].HorizontalAlignment   = HOR_CENTER;
+                G2L["10"].Padding               = Dim(0, 9);
+                G2L["10"].SortOrder             = LAYOUTORDER;
+                G2L["10"].FillDirection         = FILL_HOR;
+
+            G2L["11"]                           = Instancen("TextButton", G2L.f);
+                G2L["11"].BorderSizePixel       = 0;
+                G2L["11"].TextColor3            = WHITE;
+                G2L["11"].AutoButtonColor       = false;
+                G2L["11"].TextSize              = 14;
+                G2L["11"].BackgroundColor3      = WHITE;
+                G2L["11"].Size                  = Dim2(0.45, 0, 1, 0);
+                G2L["11"].BackgroundTransparency= 1;
+                G2L["11"].LayoutOrder           = 2;
+                G2L["11"].Text                  = "";
+                G2L["11"].Position              = Dim2(-0.00377, 0, 0, 0);
+        
+            G2L["12"]                           = Instancen("ImageLabel", G2L["11"]);
+                G2L["12"].BorderSizePixel       = 0;
+                G2L["12"].SliceCenter           = RECTN256;
+                G2L["12"].SliceScale            = 0.03906;
+                G2L["12"].BackgroundColor3      = WHITE;
+                G2L["12"].ScaleType             = SLICE;
+                G2L["12"].ImageTransparency     = 1;
+                G2L["12"].ImageColor3           = fromRGB(83, 83, 92);
+                G2L["12"].Image                 = IMG809;
+                G2L["12"].Size                  = DIM1010;
+                G2L["12"].BackgroundTransparency= 1;
+                G2L["12"].Name                  = "Squircle";
+        
+            G2L["13"]                           = Instancen("ImageLabel", G2L["11"]);
+                G2L["13"].BorderSizePixel       = 0;
+                G2L["13"].SliceCenter           = RECTN256;
+                G2L["13"].SliceScale            = 0.03906;
+                G2L["13"].BackgroundColor3      = WHITE;
+                G2L["13"].ScaleType             = SLICE;
+                G2L["13"].ImageTransparency     = 0.95;
+                G2L["13"].Image                 = IMG809;
+                G2L["13"].Size                  = DIM1010;
+                G2L["13"].BackgroundTransparency= 1;
+                G2L["13"].Name                  = "Special";
+        
+            G2L["14"]                           = Instancen("ImageLabel", G2L["11"]);
+                G2L["14"].BorderSizePixel       = 0;
+                G2L["14"].SliceCenter           = RECTN521;
+                G2L["14"].SliceScale            = 0.01953;
+                G2L["14"].BackgroundColor3      = WHITE;
+                G2L["14"].ScaleType             = SLICE;
+                G2L["14"].ImageColor3           = BLACK;
+                G2L["14"].AnchorPoint           = VEC05;
+                G2L["14"].Image                 = IMGSHA;
+                G2L["14"].Size                  = Dim2(1, 3, 1, 3);
+                G2L["14"].BackgroundTransparency= 1;
+                G2L["14"].Name                  = "Shadow";
+                G2L["14"].Position              = DIM05;
+        
+            G2L["15"]                           = Instancen("ImageLabel", G2L["11"]);
+                G2L["15"].BorderSizePixel       = 0;
+                G2L["15"].SliceCenter           = RECTN256;
+                G2L["15"].SliceScale            = 0.03906;
+                G2L["15"].BackgroundColor3      = WHITE;
+                G2L["15"].ScaleType             = SLICE;
+                G2L["15"].ImageTransparency     = 0.85;
+                G2L["15"].Image                 = IMG117;
+                G2L["15"].Size                  = DIM1010;
+                G2L["15"].BackgroundTransparency= 1;
+        
+            G2L["16"]                           = Instancen("ImageLabel", G2L["11"]);
+                G2L["16"].BorderSizePixel       = 0;
+                G2L["16"].SliceCenter           = RECTN256;
+                G2L["16"].SliceScale            = 0.03906;
+                G2L["16"].BackgroundColor3      = WHITE;
+                G2L["16"].ScaleType             = SLICE;
+                G2L["16"].ImageTransparency     = 1;
+                G2L["16"].Image                 = IMG809;
+                G2L["16"].Size                  = DIM1010;
+                G2L["16"].BackgroundTransparency= 1;
+                G2L["16"].Name                  = "Frame";
+        
+            G2L["17"]                           = Instancen("UIPadding", G2L["16"]);
+                G2L["17"].PaddingRight          = Dim(0, 12);
+                G2L["17"].PaddingLeft           = Dim(0, 12);
+        
+            G2L["18"]                           = Instancen("UIListLayout", G2L["16"]);
+                G2L["18"].HorizontalAlignment   = HOR_CENTER;
+                G2L["18"].Padding               = Dim(0, 8);
+                G2L["18"].VerticalAlignment     = VERTICALCENTER;
+                G2L["18"].SortOrder             = LAYOUTORDER;
+                G2L["18"].FillDirection         = FILL_HOR;
+        
+            G2L["19"]                           = Instancen("TextLabel", G2L["16"]);
+                G2L["19"].BorderSizePixel       = 0;
+                G2L["19"].TextSize              = 18;
+                G2L["19"].BackgroundColor3      = WHITE;
+                G2L["19"].FontFace              = FONT121;
+                G2L["19"].TextColor3            = WHITE;
+                G2L["19"].BackgroundTransparency= 1;
+                G2L["19"].RichText              = true;
+                G2L["19"].Text                  = "Linkvertise ( Key )";
+                G2L["19"].AutomaticSize         = AutoXY;
+        
+            G2L["1a"]                           = Instancen("TextButton", G2L.f);
+                G2L["1a"].BorderSizePixel       = 0;
+                G2L["1a"].TextColor3            = WHITE;
+                G2L["1a"].AutoButtonColor       = false;
+                G2L["1a"].TextSize              = 14;
+                G2L["1a"].BackgroundColor3      = WHITE;
+                G2L["1a"].Size                  = Dim2(0.45, 0, 1, 0);
+                G2L["1a"].BackgroundTransparency= 1;
+                G2L["1a"].LayoutOrder           = 2;
+                G2L["1a"].Text                  = "";
+                G2L["1a"].Position              = Dim2(-0.00377, 0, 0, 0);
+        
+            G2L["1b"]                           = Instancen("ImageLabel", G2L["1a"]);
+                G2L["1b"].BorderSizePixel       = 0;
+                G2L["1b"].SliceCenter           = RECTN256;
+                G2L["1b"].SliceScale            = 0.03906;
+                G2L["1b"].BackgroundColor3      = WHITE;
+                G2L["1b"].ScaleType             = SLICE;
+                G2L["1b"].ImageTransparency     = 1;
+                G2L["1b"].ImageColor3           = fromRGB(83, 83, 92);
+                G2L["1b"].Image                 = IMG809;
+                G2L["1b"].Size                  = DIM1010;
+                G2L["1b"].BackgroundTransparency= 1;
+                G2L["1b"].Name                  = "Squircle";
+        
+            G2L["1c"]                           = Instancen("ImageLabel", G2L["1a"]);
+                G2L["1c"].BorderSizePixel       = 0;
+                G2L["1c"].SliceCenter           = RECTN256;
+                G2L["1c"].SliceScale            = 0.03906;
+                G2L["1c"].BackgroundColor3      = WHITE;
+                G2L["1c"].ScaleType             = SLICE;
+                G2L["1c"].ImageTransparency     = 0.95;
+                G2L["1c"].Image                 = IMG809;
+                G2L["1c"].Size                  = DIM1010;
+                G2L["1c"].BackgroundTransparency = 1;
+                G2L["1c"].Name                  = "Special";
+        
+            G2L["1d"]                           = Instancen("ImageLabel", G2L["1a"]);
+                G2L["1d"].BorderSizePixel       = 0;
+                G2L["1d"].SliceCenter           = RECTN521;
+                G2L["1d"].SliceScale            = 0.01953;
+                G2L["1d"].BackgroundColor3      = WHITE;
+                G2L["1d"].ScaleType             = SLICE;
+                G2L["1d"].ImageColor3           = BLACK;
+                G2L["1d"].AnchorPoint           = VEC05;
+                G2L["1d"].Image                 = IMGSHA;
+                G2L["1d"].Size                  = Dim2(1, 3, 1, 3);
+                G2L["1d"].BackgroundTransparency = 1;
+                G2L["1d"].Name                  = "Shadow";
+                G2L["1d"].Position              = DIM05;
+        
+            G2L["1e"]                           = Instancen("ImageLabel", G2L["1a"]);
+                G2L["1e"].BorderSizePixel       = 0;
+                G2L["1e"].SliceCenter           = RECTN256;
+                G2L["1e"].SliceScale            = 0.03906;
+                G2L["1e"].BackgroundColor3      = WHITE;
+                G2L["1e"].ScaleType             = SLICE;
+                G2L["1e"].ImageTransparency     = 0.85;
+                G2L["1e"].Image                 = IMG117;
+                G2L["1e"].Size                  = DIM1010;
+                G2L["1e"].BackgroundTransparency = 1;
+        
+            G2L["1f"]                           = Instancen("ImageLabel", G2L["1a"]);
+                G2L["1f"].BorderSizePixel       = 0;
+                G2L["1f"].SliceCenter           = RECTN256;
+                G2L["1f"].SliceScale            = 0.03906;
+                G2L["1f"].BackgroundColor3      = WHITE;
+                G2L["1f"].ScaleType             = SLICE;
+                G2L["1f"].ImageTransparency     = 1;
+                G2L["1f"].Image                 = IMG809;
+                G2L["1f"].Size                  = DIM1010;
+                G2L["1f"].BackgroundTransparency = 1;
+                G2L["1f"].Name                  = "Frame";
+        
+            G2L["20"]                           = Instancen("UIPadding", G2L["1f"]);
+                G2L["20"].PaddingRight          = Dim(0, 12);
+                G2L["20"].PaddingLeft           = Dim(0, 12);
+        
+            G2L["21"]                           = Instancen("UIListLayout", G2L["1f"]);
+                G2L["21"].HorizontalAlignment   = HOR_CENTER;
+                G2L["21"].Padding               = Dim(0, 8);
+                G2L["21"].VerticalAlignment     = VERTICALCENTER;
+                G2L["21"].SortOrder             = LAYOUTORDER;
+                G2L["21"].FillDirection         = FILL_HOR;
+        
+            G2L["22"]                           = Instancen("TextLabel", G2L["1f"]);
+                G2L["22"].BorderSizePixel       = 0;
+                G2L["22"].TextSize              = 18;
+                G2L["22"].BackgroundColor3      = WHITE;
+                G2L["22"].FontFace              = FONT121;
+                G2L["22"].TextColor3            = WHITE;
+                G2L["22"].BackgroundTransparency= 1;
+                G2L["22"].RichText              = true;
+                G2L["22"].Text                  = "Work.ink ( Key )";
+                G2L["22"].AutomaticSize         = AutoXY;
+        
+            G2L["23"]                           = Instancen("UIPadding", G2L["6"]);
+                G2L["23"].PaddingTop            = Dim(0, 16);
+                G2L["23"].PaddingRight          = Dim(0, 16);
+                G2L["23"].PaddingLeft           = Dim(0, 16);
+                G2L["23"].PaddingBottom         = Dim(0, 16);
+        
+            G2L["24"]                           = Instancen("Frame", G2L["6"]);
+                G2L["24"].BorderSizePixel       = 0;
+                G2L["24"].BackgroundColor3      = WHITE;
+                G2L["24"].Size                  = Dim2(1, 0, 0, 42);
+                G2L["24"].LayoutOrder           = 100;
+                G2L["24"].BackgroundTransparency= 1;
+        
+            G2L["25"]                           = Instancen("UIListLayout", G2L["24"]);
+                G2L["25"].HorizontalAlignment   = HOR_RIGHT;
+                G2L["25"].Padding               = Dim(0, 9);
+                G2L["25"].SortOrder             = LAYOUTORDER;
+                G2L["25"].FillDirection         = FILL_HOR;
+        
+            G2L["26"]                           = Instancen("TextButton", G2L["24"]);
+                G2L["26"].BorderSizePixel       = 0;
+                G2L["26"].TextColor3            = WHITE;
+                G2L["26"].AutoButtonColor       = false;
+                G2L["26"].TextSize              = 14;
+                G2L["26"].BackgroundColor3      = WHITE;
+                G2L["26"].AutomaticSize         = AUTO_X;
+                G2L["26"].Size                  = Dim2(0, 0, 1, 0);
+                G2L["26"].BackgroundTransparency= 1;
+                G2L["26"].LayoutOrder           = 2;
+                G2L["26"].Text                  = "";
+        
+            G2L["27"]                           = Instancen("ImageLabel", G2L["26"]);
+                G2L["27"].BorderSizePixel       = 0;
+                G2L["27"].SliceCenter           = RECTN256;
+                G2L["27"].SliceScale            = 0.03906;
+                G2L["27"].BackgroundColor3      = WHITE;
+                G2L["27"].ScaleType             = SLICE;
+                G2L["27"].ImageTransparency     = 1;
+                G2L["27"].ImageColor3           = fromRGB(83, 83, 92);
+                G2L["27"].Image                 = IMG809;
+                G2L["27"].Size                  = DIM1010;
+                G2L["27"].BackgroundTransparency= 1;
+                G2L["27"].Name                  = "Squircle";
+        
+            G2L["28"]                           = Instancen("ImageLabel", G2L["26"]);
+                G2L["28"].BorderSizePixel       = 0;
+                G2L["28"].SliceCenter           = RECTN256;
+                G2L["28"].SliceScale            = 0.03906;
+                G2L["28"].BackgroundColor3      = WHITE;
+                G2L["28"].ScaleType             = SLICE;
+                G2L["28"].ImageTransparency     = 0.95;
+                G2L["28"].Image                 = IMG809;
+                G2L["28"].Size                  = DIM1010;
+                G2L["28"].BackgroundTransparency= 1;
+                G2L["28"].Name                  = "Special";
+        
+            G2L["29"]                           = Instancen("ImageLabel", G2L["26"]);
+                G2L["29"].BorderSizePixel       = 0;
+                G2L["29"].SliceCenter           = RECTN521;
+                G2L["29"].SliceScale            = 0.01953;
+                G2L["29"].BackgroundColor3      = WHITE;
+                G2L["29"].ScaleType             = SLICE;
+                G2L["29"].ImageColor3           = BLACK;
+                G2L["29"].AnchorPoint           = VEC05;
+                G2L["29"].Image                 = IMGSHA;
+                G2L["29"].Size                  = Dim2(1, 3, 1, 3);
+                G2L["29"].BackgroundTransparency= 1;
+                G2L["29"].Name                  = "Shadow";
+                G2L["29"].Position              = DIM05;
+        
+            G2L["2a"]                           = Instancen("ImageLabel", G2L["26"]);
+                G2L["2a"].BorderSizePixel       = 0;
+                G2L["2a"].SliceCenter           = RECTN256;
+                G2L["2a"].SliceScale            = 0.03906;
+                G2L["2a"].BackgroundColor3      = WHITE;
+                G2L["2a"].ScaleType             = SLICE;
+                G2L["2a"].ImageTransparency     = 0.85;
+                G2L["2a"].Image                 = IMG117;
+                G2L["2a"].Size                  = DIM1010;
+                G2L["2a"].BackgroundTransparency= 1;
+        
+            G2L["2b"]                           = Instancen("ImageLabel", G2L["26"]);
+                G2L["2b"].BorderSizePixel       = 0;
+                G2L["2b"].SliceCenter           = RECTN256;
+                G2L["2b"].SliceScale            = 0.03906;
+                G2L["2b"].BackgroundColor3      = WHITE;
+                G2L["2b"].ScaleType             = SLICE;
+                G2L["2b"].ImageTransparency     = 1;
+                G2L["2b"].Image                 = IMG809;
+                G2L["2b"].Size                  = DIM1010;
+                G2L["2b"].BackgroundTransparency= 1;
+                G2L["2b"].Name                  = "Frame";
+        
+            G2L["2c"]                           = Instancen("UIPadding", G2L["2b"]);
+                G2L["2c"].PaddingRight          = Dim(0, 12);
+                G2L["2c"].PaddingLeft           = Dim(0, 12);
+        
+            G2L["2d"]                           = Instancen("UIListLayout", G2L["2b"]);
+                G2L["2d"].HorizontalAlignment   = HOR_CENTER;
+                G2L["2d"].Padding               = Dim(0, 8);
+                G2L["2d"].VerticalAlignment     = VERTICALCENTER;
+                G2L["2d"].SortOrder             = LAYOUTORDER;
+                G2L["2d"].FillDirection         = FILL_HOR;
+        
+            G2L["2e"]                           = Instancen("TextLabel", G2L["2b"]);
+                G2L["2e"].BorderSizePixel       = 0;
+                G2L["2e"].TextSize              = 18;
+                G2L["2e"].BackgroundColor3      = WHITE;
+                G2L["2e"].FontFace              = FONT121;
+                G2L["2e"].TextColor3            = WHITE;
+                G2L["2e"].BackgroundTransparency= 1;
+                G2L["2e"].RichText              = true;
+                G2L["2e"].Text                  = "Cancel";
+                G2L["2e"].AutomaticSize         = AutoXY;
+        
+            G2L["2f"]                           = Instancen("Frame", G2L["6"]);
+                G2L["2f"].BorderSizePixel       = 0;
+                G2L["2f"].BackgroundColor3      = WHITE;
+                G2L["2f"].Size                  = Dim2(1, 0, 0, 42);
+                G2L["2f"].BackgroundTransparency= 1;
+        
+            G2L["30"]                           = Instancen("UIListLayout", G2L["2f"]);
+                G2L["30"].HorizontalAlignment   = HOR_CENTER;
+                G2L["30"].Padding               = Dim(0, 9);
+                G2L["30"].SortOrder             = LAYOUTORDER;
+                G2L["30"].FillDirection         = FILL_HOR;
+        
+            G2L["31"]                           = Instancen("TextButton", G2L["2f"]);
+                G2L["31"].BorderSizePixel       = 0;
+                G2L["31"].TextColor3            = WHITE;
+                G2L["31"].AutoButtonColor       = false;
+                G2L["31"].TextSize              = 14;
+                G2L["31"].BackgroundColor3      = WHITE;
+                G2L["31"].Size                  = Dim2(0.45, 0, 1, 0);
+                G2L["31"].BackgroundTransparency= 1;
+                G2L["31"].LayoutOrder           = 2;
+                G2L["31"].Text                  = "";
+                G2L["31"].Position              = Dim2(-0.00377, 0, 0, 0);
+        
+            G2L["32"]                           = Instancen("ImageLabel", G2L["31"]);
+                G2L["32"].BorderSizePixel       = 0;
+                G2L["32"].SliceCenter           = RECTN256;
+                G2L["32"].SliceScale            = 0.03906;
+                G2L["32"].BackgroundColor3      = WHITE;
+                G2L["32"].ScaleType             = SLICE;
+                G2L["32"].ImageTransparency     = 1;
+                G2L["32"].ImageColor3           = fromRGB(83, 83, 92);
+                G2L["32"].Image                 = IMG809;
+                G2L["32"].Size                  = DIM1010;
+                G2L["32"].BackgroundTransparency= 1;
+                G2L["32"].Name                  = "Squircle";
+        
+            G2L["33"]                           = Instancen("ImageLabel", G2L["31"]);
+                G2L["33"].BorderSizePixel       = 0;
+                G2L["33"].SliceCenter           = RECTN256;
+                G2L["33"].SliceScale            = 0.03906;
+                G2L["33"].BackgroundColor3      = WHITE;
+                G2L["33"].ScaleType             = SLICE;
+                G2L["33"].ImageTransparency     = 0.95;
+                G2L["33"].Image                 = IMG809;
+                G2L["33"].Size                  = DIM1010;
+                G2L["33"].BackgroundTransparency= 1;
+                G2L["33"].Name                  = "Special";
+        
+            G2L["34"]                           = Instancen("ImageLabel", G2L["31"]);
+                G2L["34"].BorderSizePixel       = 0;
+                G2L["34"].SliceCenter           = RECTN521;
+                G2L["34"].SliceScale            = 0.01953;
+                G2L["34"].BackgroundColor3      = WHITE;
+                G2L["34"].ScaleType             = SLICE;
+                G2L["34"].ImageColor3           = BLACK;
+                G2L["34"].AnchorPoint           = VEC05;
+                G2L["34"].Image                 = IMGSHA;
+                G2L["34"].Size                  = Dim2(1, 3, 1, 3);
+                G2L["34"].BackgroundTransparency= 1;
+                G2L["34"].Name                  = "Shadow";
+                G2L["34"].Position              = DIM05;
+        
+            G2L["35"]                           = Instancen("ImageLabel", G2L["31"]);
+                G2L["35"].BorderSizePixel       = 0;
+                G2L["35"].SliceCenter           = RECTN256;
+                G2L["35"].SliceScale            = 0.03906;
+                G2L["35"].BackgroundColor3      = WHITE;
+                G2L["35"].ScaleType             = SLICE;
+                G2L["35"].ImageTransparency     = 0.85;
+                G2L["35"].Image                 = IMG117;
+                G2L["35"].Size                  = DIM1010;
+                G2L["35"].BackgroundTransparency= 1;
+        
+            G2L["36"]                           = Instancen("ImageLabel", G2L["31"]);
+                G2L["36"].BorderSizePixel       = 0;
+                G2L["36"].SliceCenter           = RECTN256;
+                G2L["36"].SliceScale            = 0.03906;
+                G2L["36"].BackgroundColor3      = WHITE;
+                G2L["36"].ScaleType             = SLICE;
+                G2L["36"].ImageTransparency     = 1;
+                G2L["36"].Image                 = IMG809;
+                G2L["36"].Size                  = DIM1010;
+                G2L["36"].BackgroundTransparency= 1;
+                G2L["36"].Name                  = "Frame";
+        
+            G2L["37"]                           = Instancen("UIPadding", G2L["36"]);
+                G2L["37"].PaddingRight          = Dim(0, 12);
+                G2L["37"].PaddingLeft           = Dim(0, 12);
+        
+            G2L["38"]                           = Instancen("UIListLayout", G2L["36"]);
+                G2L["38"].HorizontalAlignment   = HOR_CENTER;
+                G2L["38"].Padding               = Dim(0, 8);
+                G2L["38"].VerticalAlignment     = VERTICALCENTER;
+                G2L["38"].SortOrder             = LAYOUTORDER;
+                G2L["38"].FillDirection         = FILL_HOR;
+        
+            G2L["39"]                           = Instancen("TextLabel", G2L["36"]);
+                G2L["39"].BorderSizePixel       = 0;
+                G2L["39"].TextSize              = 18;
+                G2L["39"].BackgroundColor3      = WHITE;
+                G2L["39"].FontFace              = FONT121;
+                G2L["39"].TextColor3            = WHITE;
+                G2L["39"].BackgroundTransparency= 1;
+                G2L["39"].RichText              = true;
+                G2L["39"].Text                  = "Common Fixes";
+                G2L["39"].AutomaticSize         = AutoXY;
+        
+            G2L["3a"]                           = Instancen("TextButton", G2L["2f"]);
+                G2L["3a"].BorderSizePixel       = 0;
+                G2L["3a"].TextColor3            = WHITE;
+                G2L["3a"].AutoButtonColor       = false;
+                G2L["3a"].TextSize              = 14;
+                G2L["3a"].BackgroundColor3      = WHITE;
+                G2L["3a"].Size                  = Dim2(0.45, 0, 1, 0);
+                G2L["3a"].BackgroundTransparency= 1;
+                G2L["3a"].LayoutOrder           = 2;
+                G2L["3a"].Text                  = "";
+                G2L["3a"].Position              = Dim2(-0.00377, 0, 0, 0);
+        
+            G2L["3b"]                           = Instancen("ImageLabel", G2L["3a"]);
+                G2L["3b"].BorderSizePixel       = 0;
+                G2L["3b"].SliceCenter           = RECTN256;
+                G2L["3b"].SliceScale            = 0.03906;
+                G2L["3b"].BackgroundColor3      = WHITE;
+                G2L["3b"].ScaleType             = SLICE;
+                G2L["3b"].ImageTransparency     = 1;
+                G2L["3b"].ImageColor3           = fromRGB(83, 83, 92);
+                G2L["3b"].Image                 = IMG809;
+                G2L["3b"].Size                  = DIM1010;
+                G2L["3b"].BackgroundTransparency= 1;
+                G2L["3b"].Name                  = "Squircle";
+        
+            G2L["3c"]                           = Instancen("ImageLabel", G2L["3a"]);
+                G2L["3c"].BorderSizePixel       = 0;
+                G2L["3c"].SliceCenter           = RECTN256;
+                G2L["3c"].SliceScale            = 0.03906;
+                G2L["3c"].BackgroundColor3      = WHITE;
+                G2L["3c"].ScaleType             = SLICE;
+                G2L["3c"].ImageTransparency     = 0.95;
+                G2L["3c"].Image                 = IMG809;
+                G2L["3c"].Size                  = DIM1010;
+                G2L["3c"].BackgroundTransparency= 1;
+                G2L["3c"].Name                  = "Special";
+        
+            G2L["3d"]                           = Instancen("ImageLabel", G2L["3a"]);
+                G2L["3d"].BorderSizePixel       = 0;
+                G2L["3d"].SliceCenter           = RECTN521;
+                G2L["3d"].SliceScale            = 0.01953;
+                G2L["3d"].BackgroundColor3      = WHITE;
+                G2L["3d"].ScaleType             = SLICE;
+                G2L["3d"].ImageColor3           = BLACK;
+                G2L["3d"].AnchorPoint           = VEC05;
+                G2L["3d"].Image                 = IMGSHA;
+                G2L["3d"].Size                  = Dim2(1, 3, 1, 3);
+                G2L["3d"].BackgroundTransparency= 1;
+                G2L["3d"].Name                  = "Shadow";
+                G2L["3d"].Position              = DIM05;
+        
+            G2L["3e"]                           = Instancen("ImageLabel", G2L["3a"]);
+                G2L["3e"].BorderSizePixel       = 0;
+                G2L["3e"].SliceCenter           = RECTN256;
+                G2L["3e"].SliceScale            = 0.03906;
+                G2L["3e"].BackgroundColor3      = WHITE;
+                G2L["3e"].ScaleType             = SLICE;
+                G2L["3e"].ImageTransparency     = 0.85;
+                G2L["3e"].Image                 = IMG117;
+                G2L["3e"].Size                  = DIM1010;
+                G2L["3e"].BackgroundTransparency= 1;
+        
+            G2L["3f"]                           = Instancen("ImageLabel", G2L["3a"]);
+                G2L["3f"].BorderSizePixel       = 0;
+                G2L["3f"].SliceCenter           = RECTN256;
+                G2L["3f"].SliceScale            = 0.03906;
+                G2L["3f"].BackgroundColor3      = WHITE;
+                G2L["3f"].ScaleType             = SLICE;
+                G2L["3f"].ImageTransparency     = 1;
+                G2L["3f"].Image                 = IMG809;
+                G2L["3f"].Size                  = DIM1010;
+                G2L["3f"].BackgroundTransparency= 1;
+                G2L["3f"].Name                  = "Frame";
+        
+            G2L["40"]                           = Instancen("UIPadding", G2L["3f"]);
+                G2L["40"].PaddingRight          = Dim(0, 12);
+                G2L["40"].PaddingLeft           = Dim(0, 12);
+        
+            G2L["41"]                           = Instancen("UIListLayout", G2L["3f"]);
+                G2L["41"].HorizontalAlignment   = HOR_CENTER;
+                G2L["41"].Padding               = Dim(0, 8);
+                G2L["41"].VerticalAlignment     = VERTICALCENTER;
+                G2L["41"].SortOrder             = LAYOUTORDER;
+                G2L["41"].FillDirection         = FILL_HOR;
+        
+            G2L["42"]                           = Instancen("TextLabel", G2L["3f"]);
+                G2L["42"].BorderSizePixel       = 0;
+                G2L["42"].TextSize              = 18;
+                G2L["42"].BackgroundColor3      = WHITE;
+                G2L["42"].FontFace              = FONT121;
+                G2L["42"].TextColor3            = WHITE;
+                G2L["42"].BackgroundTransparency= 1;
+                G2L["42"].RichText              = true;
+                G2L["42"].Text                  = "Supported Executors";
+                G2L["42"].AutomaticSize         = AutoXY;
+        
+            G2L["43"]                           = Instancen("UIScale", G2L["2"]);
+        
+            G2L["44"]                           = Instancen("ImageLabel", G2L["2"]);
+                G2L["44"].BorderSizePixel       = 0;
+                G2L["44"].SliceCenter           = RECTN256;
+                G2L["44"].SliceScale            = 0.08594;
+                G2L["44"].BackgroundColor3      = WHITE;
+                G2L["44"].ScaleType             = SLICE;
+                G2L["44"].ImageTransparency     = 0.9;
+                G2L["44"].Image                 = IMG117;
+                G2L["44"].Size                  = DIM1010;
+                G2L["44"].BackgroundTransparency= 1;
+        
+            G2L["45"]                           = Instancen("UIGradient", G2L["44"]);
+                G2L["45"].Rotation              = 90;
+                G2L["45"].Transparency          = NSnew{NSKnew(0.000, 0),NSKnew(1.000, 1)};
+        
+            G2L["26"].Activated:Connect(function()
+                G2L["1"]:Destroy(); G2L["1"] = nil;
+                G2L = nil;
+            end); G2L["11"].Activated:Connect(function()
+                G2L["1"]:Destroy(); G2L["1"] = nil;
+                G2L = nil;
+                return setc(HTTPSBASE.."pandadevelopment.net/getkey/ttjyhub?hwid="..gethwid());
+            end); G2L["1a"].Activated:Connect(function()
+                G2L["1"]:Destroy(); G2L["1"] = nil;
+                G2L = nil;
+                return setc(HTTPSBASE.."pandadevelopment.net/getkey/ttjyhub?hwid="..gethwid());
+            end); G2L["31"].Activated:Connect(function()
+                G2L["1"]:Destroy(); G2L["1"] = nil;
+                G2L = nil;
+                return setc(HTTPSBASE.."ttjy-studio.vercel.app/bugs");
+            end); G2L["3a"].Activated:Connect(function()
+                G2L["1"]:Destroy(); G2L["1"] = nil;
+                G2L = nil;
+                return setc(HTTPSBASE.."ttjy-studio.vercel.app/scripts");
+            end);
+        
+            return G2L;
+        end;
+        new = function(arg)
+            local G2L = {};
+            local tbl = {};
+            local configu = {
+                Auth = arg and arg.Auth or emptyfunction;
+                GetKey = arg and arg.GetKey or emptyfunction;
+            };
+        
+            local G2L = {};
+        
+            G2L["1"]                            = Instancen("ScreenGui", NICEPARENT);
+                G2L["1"].IgnoreGuiInset         = true;
+                G2L["1"].ScreenInsets           = ENUMSCREENONE;
+                G2L["1"].Name                   = "Auth3";
+                G2L["1"].ZIndexBehavior         = ENUMZISEBEHAVIOR;
+                G2L["1"].ResetOnSpawn           = false;
+            
+            G2L["2"]                            = Instancen("ImageLabel", G2L["1"]);
+                G2L["2"].ZIndex                 = 9999;
+                G2L["2"].BorderSizePixel        = 0;
+                G2L["2"].SliceCenter            = RECTN256;
+                G2L["2"].SliceScale             = 0.08594;
+                G2L["2"].BackgroundColor3       = WHITE;
+                G2L["2"].ScaleType              = SLICE;
+                G2L["2"].AutomaticSize          = AutoXY;
+                G2L["2"].ImageColor3            = COL_1;
+                G2L["2"].AnchorPoint            = VEC05;
+                G2L["2"].Image                  = IMG809;
+                G2L["2"].BackgroundTransparency = 1;
+                G2L["2"].Position               = DIM05;
+            
+            G2L["3"]                            = Instancen("Frame", G2L["2"]);
+                G2L["3"].ZIndex                 = 99999;
+                G2L["3"].BorderSizePixel        = 0;
+                G2L["3"].BackgroundColor3       = COL_1;
+                G2L["3"].AutomaticSize          = AUTO_Y;
+                G2L["3"].Size                   = Dim2(0, 430, 0, 0);
+                G2L["3"].BackgroundTransparency = 1;
+            
+            G2L["4"]                            = Instancen("UIPadding", G2L["3"]);
+            
+            G2L["5"]                            = Instancen("Frame", G2L["3"]);
+                G2L["5"].BorderSizePixel        = 0;
+                G2L["5"].BackgroundColor3       = WHITE;
+                G2L["5"].Size                   = DIM1010;
+                G2L["5"].BackgroundTransparency = 1;
+            
+            G2L["6"]                            = Instancen("Frame", G2L["5"]);
+                G2L["6"].BorderSizePixel        = 0;
+                G2L["6"].BackgroundColor3       = WHITE;
+                G2L["6"].Size                   = DIM1010;
+                G2L["6"].BackgroundTransparency = 1;
+            
+            G2L["7"]                            = Instancen("UIListLayout", G2L["6"]);
+                G2L["7"].Padding                = Dim(0, 18);
+                G2L["7"].SortOrder              = LAYOUTORDER;
+            
+            G2L["8"]                            = Instancen("Frame", G2L["6"]);
+                G2L["8"].BorderSizePixel        = 0;
+                G2L["8"].BackgroundColor3       = WHITE;
+                G2L["8"].AutomaticSize          = AUTO_Y;
+                G2L["8"].Size                   = Dim2(1, 0, 0, 0);
+                G2L["8"].BackgroundTransparency = 1;
+        
+            
+            G2L["9"]                            = Instancen("Frame", G2L["8"]);
+                G2L["9"].BorderSizePixel        = 0;
+                G2L["9"].BackgroundColor3       = WHITE;
+                G2L["9"].AutomaticSize          = AutoXY;
+                G2L["9"].BackgroundTransparency = 1;
+            
+            G2L.a                               = Instancen("UIListLayout", G2L["9"]);
+                G2L.a.Padding                   = Dim(0, 14);
+                G2L.a.VerticalAlignment         = VERTICALCENTER;
+                G2L.a.SortOrder                 = LAYOUTORDER;
+                G2L.a.FillDirection             = FILL_HOR;
+            
+            G2L.b                               = Instancen("Frame", G2L["9"]);
+                G2L.b.BorderSizePixel           = 0;
+                G2L.b.BackgroundColor3          = WHITE;
+                G2L.b.Size                      = Dim2(0, 24, 0, 24);
+                G2L.b.LayoutOrder               = -1;
+                G2L.b.BackgroundTransparency    = 1;
+            
+            G2L.c                               = Instancen("ImageLabel", G2L.b);
+                G2L.c.BorderSizePixel           = 0;
+                G2L.c.BackgroundColor3          = WHITE;
+                G2L.c.ScaleType                 = CROP;
+                G2L.c.Image                     = "rbxassetid://77771201330939";
+                G2L.c.ImageRectSize             = Vec2(96, 96);
+                G2L.c.Size                      = DIM1010;
+                G2L.c.BackgroundTransparency    = 1;
+                G2L.c.ImageRectOffset           = Vec2(0, 768);
+            
+            G2L.d                               = Instancen("UICorner", G2L.c);
+                G2L.d.CornerRadius              = Dim(0, 18);
+            
+            G2L.e                               = Instancen("TextLabel", G2L["9"]);
+                G2L.e.BorderSizePixel           = 0;
+                G2L.e.TextSize                  = 20;
+                G2L.e.BackgroundColor3          = WHITE;
+                G2L.e.FontFace                  = FONT121;
+                G2L.e.TextColor3                = WHITE;
+                G2L.e.BackgroundTransparency    = 1;
+                G2L.e.RichText                  = true;
+                G2L.e.Text                      = "Authentication";
+                G2L.e.AutomaticSize             = AutoXY;
+            
+            G2L.f                               = Instancen("TextLabel", G2L["6"]);
+                G2L.f.TextWrapped               = true;
+                G2L.f.BorderSizePixel           = 0;
+                G2L.f.TextSize                  = 18;
+                G2L.f.TextXAlignment            = TEXTX_LEFT;
+                G2L.f.TextTransparency          = 0.2;
+                G2L.f.BackgroundColor3          = WHITE;
+                G2L.f.FontFace                  = Fnew("rbxassetid://12187365364", FONTW_MED, FONTS_NORM);
+                G2L.f.TextColor3                = WHITE;
+                G2L.f.BackgroundTransparency    = 1;
+                G2L.f.RichText                  = true;
+                G2L.f.Size                      = Dim2(1, 0, 0, 0);
+                G2L.f.Text                      = 'We are very <font color="rgb(0, 255, 135)">s</font><font color="rgb(19, 251, 159)">o</font><font color="rgb(38, 248, 183)">r</font><font color="rgb(57, 245, 207)">r</font><font color="rgb(76, 242, 231)">y</font>, to have this auth or key system but this means a lot to us, this is where you support our project. Linkvertise has "no" 1H waiting time.';
+                G2L.f.AutomaticSize             = AUTO_Y;
+            
+            G2L["10"]                           = Instancen("Frame", G2L["6"]);
+                G2L["10"].BorderSizePixel       = 0;
+                G2L["10"].BackgroundColor3      = WHITE;
+                G2L["10"].Size                  = Dim2(1, 0, 0, 42);
+                G2L["10"].BackgroundTransparency= 1;
+
+            G2L["11"]                           = Instancen("UIListLayout", G2L["10"]);
+                G2L["11"].HorizontalAlignment   = HOR_RIGHT;
+                G2L["11"].Padding               = Dim(0, 9);
+                G2L["11"].SortOrder             = LAYOUTORDER;
+                G2L["11"].FillDirection         = FILL_HOR;
+
+            G2L["12"]                           = Instancen("TextButton", G2L["10"]);
+                G2L["12"].BorderSizePixel       = 0;
+                G2L["12"].TextColor3            = WHITE;
+                G2L["12"].AutoButtonColor       = false;
+                G2L["12"].TextSize              = 14;
+                G2L["12"].BackgroundColor3      = WHITE;
+                G2L["12"].AutomaticSize         = AUTO_X;
+                G2L["12"].Size                  = Dim2(0, 0, 1, 0);
+                G2L["12"].BackgroundTransparency= 1;
+                G2L["12"].LayoutOrder           = 2;
+                G2L["12"].Text                  = "";
+
+            G2L["13"]                           = Instancen("ImageLabel", G2L["12"]);
+                G2L["13"].BorderSizePixel       = 0;
+                G2L["13"].SliceCenter           = RECTN256;
+                G2L["13"].SliceScale            = 0.03906;
+                G2L["13"].BackgroundColor3      = WHITE;
+                G2L["13"].ScaleType             = SLICE;
+                G2L["13"].ImageTransparency     = 1;
+                G2L["13"].ImageColor3           = fromRGB(83, 83, 92);
+                G2L["13"].Image                 = IMG809;
+                G2L["13"].Size                  = DIM1010;
+                G2L["13"].BackgroundTransparency= 1;
+                G2L["13"].Name                  = "Squircle";
+
+            G2L["14"]                           = Instancen("ImageLabel", G2L["12"]);
+                G2L["14"].BorderSizePixel       = 0;
+                G2L["14"].SliceCenter           = RECTN256;
+                G2L["14"].SliceScale            = 0.03906;
+                G2L["14"].BackgroundColor3      = WHITE;
+                G2L["14"].ScaleType             = SLICE;
+                G2L["14"].ImageTransparency     = 0.95;
+                G2L["14"].Image                 = IMG809;
+                G2L["14"].Size                  = DIM1010;
+                G2L["14"].BackgroundTransparency= 1;
+                G2L["14"].Name                  = "Special";
+
+            G2L["15"]                           = Instancen("ImageLabel", G2L["12"]);
+                G2L["15"].BorderSizePixel       = 0;
+                G2L["15"].SliceCenter           = RECTN521;
+                G2L["15"].SliceScale            = 0.01953;
+                G2L["15"].BackgroundColor3      = WHITE;
+                G2L["15"].ScaleType             = SLICE;
+                G2L["15"].ImageColor3           = BLACK;
+                G2L["15"].AnchorPoint           = VEC05;
+                G2L["15"].Image                 = IMGSHA;
+                G2L["15"].Size                  = Dim2(1, 3, 1, 3);
+                G2L["15"].BackgroundTransparency= 1;
+                G2L["15"].Name                  = "Shadow";
+                G2L["15"].Position              = DIM05;
+
+            G2L["16"]                           = Instancen("ImageLabel", G2L["12"]);
+                G2L["16"].BorderSizePixel       = 0;
+                G2L["16"].SliceCenter           = RECTN256;
+                G2L["16"].SliceScale            = 0.03906;
+                G2L["16"].BackgroundColor3      = WHITE;
+                G2L["16"].ScaleType             = SLICE;
+                G2L["16"].ImageTransparency     = 0.85;
+                G2L["16"].Image                 = IMG117;
+                G2L["16"].Size                  = DIM1010;
+                G2L["16"].BackgroundTransparency= 1;
+
+            G2L["17"]                           = Instancen("ImageLabel", G2L["12"]);
+                G2L["17"].BorderSizePixel       = 0;
+                G2L["17"].SliceCenter           = RECTN256;
+                G2L["17"].SliceScale            = 0.03906;
+                G2L["17"].BackgroundColor3      = WHITE;
+                G2L["17"].ScaleType             = SLICE;
+                G2L["17"].ImageTransparency     = 1;
+                G2L["17"].Image                 = IMG809;
+                G2L["17"].Size                  = DIM1010;
+                G2L["17"].BackgroundTransparency= 1;
+                G2L["17"].Name                  = "Frame";
+
+            G2L["18"]                           = Instancen("UIPadding", G2L["17"]);
+                G2L["18"].PaddingRight          = Dim(0, 12);
+                G2L["18"].PaddingLeft           = Dim(0, 12);
+
+            G2L["19"]                           = Instancen("UIListLayout", G2L["17"]);
+                G2L["19"].HorizontalAlignment   = HOR_CENTER;
+                G2L["19"].Padding               = Dim(0, 8);
+                G2L["19"].VerticalAlignment     = VERTICALCENTER;
+                G2L["19"].SortOrder             = LAYOUTORDER;
+                G2L["19"].FillDirection         = FILL_HOR;
+
+            G2L["1a"]                           = Instancen("TextLabel", G2L["17"]);
+                G2L["1a"].BorderSizePixel       = 0;
+                G2L["1a"].TextSize              = 18;
+                G2L["1a"].BackgroundColor3      = WHITE;
+                G2L["1a"].FontFace              = FONT121;
+                G2L["1a"].TextColor3            = WHITE;
+                G2L["1a"].BackgroundTransparency= 1;
+                G2L["1a"].RichText              = true;
+                G2L["1a"].Text                  = "Cancel";
+                G2L["1a"].AutomaticSize         = AutoXY;
+
+            G2L["1b"]                           = Instancen("TextButton", G2L["10"]);
+                G2L["1b"].BorderSizePixel       = 0;
+                G2L["1b"].TextColor3            = WHITE;
+                G2L["1b"].AutoButtonColor       = false;
+                G2L["1b"].TextSize              = 14;
+                G2L["1b"].BackgroundColor3      = WHITE;
+                G2L["1b"].AutomaticSize         = AUTO_X;
+                G2L["1b"].Size                  = Dim2(0, 0, 1, 0);
+                G2L["1b"].BackgroundTransparency= 1;
+                G2L["1b"].LayoutOrder           = 3;
+                G2L["1b"].Text                  = "";
+
+            G2L["1c"]                           = Instancen("ImageLabel", G2L["1b"]);
+                G2L["1c"].BorderSizePixel       = 0;
+                G2L["1c"].SliceCenter           = RECTN256;
+                G2L["1c"].SliceScale            = 0.03906;
+                G2L["1c"].BackgroundColor3      = WHITE;
+                G2L["1c"].ScaleType             = SLICE;
+                G2L["1c"].ImageColor3           = fromRGB(83, 83, 92);
+                G2L["1c"].Image                 = IMG809;
+                G2L["1c"].Size                  = DIM1010;
+                G2L["1c"].BackgroundTransparency= 1;
+                G2L["1c"].Name                  = "Squircle";
+
+            G2L["1d"]                           = Instancen("ImageLabel", G2L["1b"]);
+                G2L["1d"].BorderSizePixel       = 0;
+                G2L["1d"].SliceCenter           = RECTN256;
+                G2L["1d"].SliceScale            = 0.03906;
+                G2L["1d"].BackgroundColor3      = WHITE;
+                G2L["1d"].ScaleType             = SLICE;
+                G2L["1d"].ImageTransparency     = 1;
+                G2L["1d"].Image                 = IMG809;
+                G2L["1d"].Size                  = DIM1010;
+                G2L["1d"].BackgroundTransparency= 1;
+                G2L["1d"].Name                  = "Special";
+
+            G2L["1e"]                           = Instancen("ImageLabel", G2L["1b"]);
+                G2L["1e"].BorderSizePixel       = 0;
+                G2L["1e"].SliceCenter           = RECTN521;
+                G2L["1e"].SliceScale            = 0.01953;
+                G2L["1e"].BackgroundColor3      = WHITE;
+                G2L["1e"].ScaleType             = SLICE;
+                G2L["1e"].ImageTransparency     = 1;
+                G2L["1e"].ImageColor3           = BLACK;
+                G2L["1e"].AnchorPoint           = VEC05;
+                G2L["1e"].Image                 = IMGSHA;
+                G2L["1e"].Size                  = Dim2(1, 3, 1, 3);
+                G2L["1e"].BackgroundTransparency= 1;
+                G2L["1e"].Name                  = "Shadow";
+                G2L["1e"].Position              = DIM05;
+
+            G2L["1f"]                           = Instancen("ImageLabel", G2L["1b"]);
+                G2L["1f"].BorderSizePixel       = 0;
+                G2L["1f"].SliceCenter           = RECTN256;
+                G2L["1f"].SliceScale            = 0.03906;
+                G2L["1f"].BackgroundColor3      = WHITE;
+                G2L["1f"].ScaleType             = SLICE;
+                G2L["1f"].ImageTransparency     = 0.95;
+                G2L["1f"].Image                 = IMG117;
+                G2L["1f"].Size                  = DIM1010;
+                G2L["1f"].BackgroundTransparency= 1;
+
+            G2L["20"]                           = Instancen("ImageLabel", G2L["1b"]);
+                G2L["20"].BorderSizePixel       = 0;
+                G2L["20"].SliceCenter           = RECTN256;
+                G2L["20"].SliceScale            = 0.03906;
+                G2L["20"].BackgroundColor3      = WHITE;
+                G2L["20"].ScaleType             = SLICE;
+                G2L["20"].ImageTransparency     = 1;
+                G2L["20"].Image                 = IMG809;
+                G2L["20"].Size                  = DIM1010;
+                G2L["20"].BackgroundTransparency= 1;
+                G2L["20"].Name                  = "Frame";
+
+            G2L["21"]                           = Instancen("UIPadding", G2L["20"]);
+                G2L["21"].PaddingRight          = Dim(0, 12);
+                G2L["21"].PaddingLeft           = Dim(0, 12);
+
+            G2L["22"]                           = Instancen("UIListLayout", G2L["20"]);
+                G2L["22"].HorizontalAlignment   = HOR_CENTER;
+                G2L["22"].Padding               = Dim(0, 8);
+                G2L["22"].VerticalAlignment     = VERTICALCENTER;
+                G2L["22"].SortOrder             = LAYOUTORDER;
+                G2L["22"].FillDirection         = FILL_HOR;
+
+            G2L["23"]                           = Instancen("ImageLabel", G2L["20"]);
+                G2L["23"].BorderSizePixel       = 0;
+                G2L["23"].BackgroundColor3      = WHITE;
+                G2L["23"].ImageColor3           = fromRGB(162, 162, 171);
+                G2L["23"].Image                 = "rbxassetid://131526378523863";
+                G2L["23"].ImageRectSize         = Vec2(96, 96);
+                G2L["23"].Size                  = Dim2(0, 21, 0, 21);
+                G2L["23"].BackgroundTransparency= 1;
+                G2L["23"].ImageRectOffset       = Vec2(480, 768);
+
+            G2L["24"]                           = Instancen("TextLabel", G2L["20"]);
+                G2L["24"].BorderSizePixel       = 0;
+                G2L["24"].TextSize              = 18;
+                G2L["24"].BackgroundColor3      = WHITE;
+                G2L["24"].FontFace              = FONT121;
+                G2L["24"].TextColor3            = WHITE;
+                G2L["24"].BackgroundTransparency= 1;
+                G2L["24"].RichText              = true;
+                G2L["24"].Text                  = "Continue";
+                G2L["24"].AutomaticSize         = AutoXY;
+
+            G2L["25"]                           = Instancen("TextBox", G2L["10"]);
+                G2L["25"].BorderSizePixel       = 0;
+                G2L["25"].TextSize              = 14;
+                G2L["25"].TextColor3            = WHITE;
+                G2L["25"].BackgroundColor3      = WHITE;
+                G2L["25"].FontFace              = FONT121;
+                G2L["25"].ClipsDescendants      = true;
+                G2L["25"].PlaceholderText       = "Enter Key...";
+                G2L["25"].Size                  = Dim2(0.17, 0, 1, 0);
+                G2L["25"].BorderColor3          = BLACK;
+                G2L["25"].Text                  = "";
+                G2L["25"].BackgroundTransparency= 1;
+
+            G2L["26"]                           = Instancen("ImageLabel", G2L["25"]);
+                G2L["26"].BorderSizePixel       = 0;
+                G2L["26"].SliceCenter           = RECTN256;
+                G2L["26"].SliceScale            = 0.03906;
+                G2L["26"].BackgroundColor3      = WHITE;
+                G2L["26"].ScaleType             = SLICE;
+                G2L["26"].ImageTransparency     = 1;
+                G2L["26"].Image                 = IMG809;
+                G2L["26"].Size                  = DIM1010;
+                G2L["26"].BackgroundTransparency= 1;
+                G2L["26"].Name                  = "Frame";
+
+            G2L["27"]                           = Instancen("ImageLabel", G2L["25"]);
+                G2L["27"].BorderSizePixel       = 0;
+                G2L["27"].SliceCenter           = RECTN256;
+                G2L["27"].SliceScale            = 0.03906;
+                G2L["27"].BackgroundColor3      = WHITE;
+                G2L["27"].ScaleType             = SLICE;
+                G2L["27"].ImageTransparency     = 0.85;
+                G2L["27"].Image                 = IMG117;
+                G2L["27"].Size                  = DIM1010;
+                G2L["27"].BackgroundTransparency= 1;
+
+            G2L["28"]                           = Instancen("ImageLabel", G2L["25"]);
+                G2L["28"].BorderSizePixel       = 0;
+                G2L["28"].SliceCenter           = RECTN521;
+                G2L["28"].SliceScale            = 0.01953;
+                G2L["28"].BackgroundColor3      = WHITE;
+                G2L["28"].ScaleType             = SLICE;
+                G2L["28"].ImageColor3           = BLACK;
+                G2L["28"].AnchorPoint           = VEC05;
+                G2L["28"].Image                 = IMGSHA;
+                G2L["28"].Size                  = Dim2(1, 3, 1, 3);
+                G2L["28"].BackgroundTransparency= 1;
+                G2L["28"].Name                  = "Shadow";
+                G2L["28"].Position              = DIM05;
+
+            G2L["29"]                           = Instancen("ImageLabel", G2L["25"]);
+                G2L["29"].BorderSizePixel       = 0;
+                G2L["29"].SliceCenter           = RECTN256;
+                G2L["29"].SliceScale            = 0.03906;
+                G2L["29"].BackgroundColor3      = WHITE;
+                G2L["29"].ScaleType             = SLICE;
+                G2L["29"].ImageTransparency     = 0.95;
+                G2L["29"].Image                 = IMG809;
+                G2L["29"].Size                  = DIM1010;
+                G2L["29"].BackgroundTransparency= 1;
+                G2L["29"].Name                  = "Special";
+
+            G2L["2a"]                           = Instancen("ImageLabel", G2L["25"]);
+                G2L["2a"].BorderSizePixel       = 0;
+                G2L["2a"].SliceCenter           = RECTN256;
+                G2L["2a"].SliceScale            = 0.03906;
+                G2L["2a"].BackgroundColor3      = WHITE;
+                G2L["2a"].ScaleType             = SLICE;
+                G2L["2a"].ImageTransparency     = 1;
+                G2L["2a"].ImageColor3           = fromRGB(83, 83, 92);
+                G2L["2a"].Image                 = IMG809;
+                G2L["2a"].Size                  = DIM1010;
+                G2L["2a"].BackgroundTransparency= 1;
+                G2L["2a"].Name                  = "Squircle";
+
+            G2L["2b"]                           = Instancen("TextButton", G2L["10"]);
+                G2L["2b"].BorderSizePixel       = 0;
+                G2L["2b"].TextColor3            = WHITE;
+                G2L["2b"].AutoButtonColor       = false;
+                G2L["2b"].TextSize              = 14;
+                G2L["2b"].BackgroundColor3      = WHITE;
+                G2L["2b"].AutomaticSize         = AUTO_X;
+                G2L["2b"].Size                  = Dim2(0, 0, 1, 0);
+                G2L["2b"].BackgroundTransparency= 1;
+                G2L["2b"].LayoutOrder           = 1;
+                G2L["2b"].Text                  = "";
+
+            G2L["2c"]                           = Instancen("ImageLabel", G2L["2b"]);
+                G2L["2c"].BorderSizePixel       = 0;
+                G2L["2c"].SliceCenter           = RECTN256;
+                G2L["2c"].SliceScale            = 0.03906;
+                G2L["2c"].BackgroundColor3      = WHITE;
+                G2L["2c"].ScaleType             = SLICE;
+                G2L["2c"].ImageTransparency     = 1;
+                G2L["2c"].ImageColor3           = fromRGB(83, 83, 92);
+                G2L["2c"].Image                 = IMG809;
+                G2L["2c"].Size                  = DIM1010;
+                G2L["2c"].BackgroundTransparency= 1;
+                G2L["2c"].Name                  = "Squircle";
+
+            G2L["2d"]                           = Instancen("ImageLabel", G2L["2b"]);
+                G2L["2d"].BorderSizePixel       = 0;
+                G2L["2d"].SliceCenter           = RECTN256;
+                G2L["2d"].SliceScale            = 0.03906;
+                G2L["2d"].BackgroundColor3      = WHITE;
+                G2L["2d"].ScaleType             = SLICE;
+                G2L["2d"].ImageTransparency     = 0.95;
+                G2L["2d"].Image                 = IMG809;
+                G2L["2d"].Size                  = DIM1010;
+                G2L["2d"].BackgroundTransparency= 1;
+                G2L["2d"].Name                  = "Special";
+
+            G2L["2e"]                           = Instancen("ImageLabel", G2L["2b"]);
+                G2L["2e"].BorderSizePixel       = 0;
+                G2L["2e"].SliceCenter           = RECTN521;
+                G2L["2e"].SliceScale            = 0.01953;
+                G2L["2e"].BackgroundColor3      = WHITE;
+                G2L["2e"].ScaleType             = SLICE;
+                G2L["2e"].ImageColor3           = BLACK;
+                G2L["2e"].AnchorPoint           = VEC05;
+                G2L["2e"].Image                 = IMGSHA;
+                G2L["2e"].Size                  = Dim2(1, 3, 1, 3);
+                G2L["2e"].BackgroundTransparency= 1;
+                G2L["2e"].Name                  = "Shadow";
+                G2L["2e"].Position              = DIM05;
+
+            G2L["2f"]                           = Instancen("ImageLabel", G2L["2b"]);
+                G2L["2f"].BorderSizePixel       = 0;
+                G2L["2f"].SliceCenter           = RECTN256;
+                G2L["2f"].SliceScale            = 0.03906;
+                G2L["2f"].BackgroundColor3      = WHITE;
+                G2L["2f"].ScaleType             = SLICE;
+                G2L["2f"].ImageTransparency     = 0.85;
+                G2L["2f"].Image                 = IMG117;
+                G2L["2f"].Size                  = DIM1010;
+                G2L["2f"].BackgroundTransparency= 1;
+
+            G2L["30"]                           = Instancen("ImageLabel", G2L["2b"]);
+                G2L["30"].BorderSizePixel       = 0;
+                G2L["30"].SliceCenter           = RECTN256;
+                G2L["30"].SliceScale            = 0.03906;
+                G2L["30"].BackgroundColor3      = WHITE;
+                G2L["30"].ScaleType             = SLICE;
+                G2L["30"].ImageTransparency     = 1;
+                G2L["30"].Image                 = IMG809;
+                G2L["30"].Size                  = DIM1010;
+                G2L["30"].BackgroundTransparency= 1;
+                G2L["30"].Name                  = "Frame";
+
+            G2L["31"]                           = Instancen("UIPadding", G2L["30"]);
+                G2L["31"].PaddingRight          = Dim(0, 12);
+                G2L["31"].PaddingLeft           = Dim(0, 12);
+
+            G2L["32"]                           = Instancen("UIListLayout", G2L["30"]);
+                G2L["32"].HorizontalAlignment   = HOR_CENTER;
+                G2L["32"].Padding               = Dim(0, 8);
+                G2L["32"].VerticalAlignment     = VERTICALCENTER;
+                G2L["32"].SortOrder             = LAYOUTORDER;
+                G2L["32"].FillDirection         = FILL_HOR;
+
+            G2L["33"]                           = Instancen("TextLabel", G2L["30"]);
+                G2L["33"].BorderSizePixel       = 0;
+                G2L["33"].TextSize              = 18;
+                G2L["33"].BackgroundColor3      = WHITE;
+                G2L["33"].FontFace              = FONT121;
+                G2L["33"].TextColor3            = WHITE;
+                G2L["33"].BackgroundTransparency= 1;
+                G2L["33"].RichText              = true;
+                G2L["33"].Text                  = "Copy Link";
+                G2L["33"].AutomaticSize         = AutoXY;
+
+            G2L["34"]                           = Instancen("UIPadding", G2L["6"]);
+                G2L["34"].PaddingTop            = Dim(0, 16);
+                G2L["34"].PaddingRight          = Dim(0, 16);
+                G2L["34"].PaddingLeft           = Dim(0, 16);
+                G2L["34"].PaddingBottom         = Dim(0, 16);
+
+            G2L["35"]                           = Instancen("UIScale", G2L["2"]);
+
+            G2L["36"]                           = Instancen("ImageLabel", G2L["2"]);
+                G2L["36"].BorderSizePixel       = 0;
+                G2L["36"].SliceCenter           = RECTN256;
+                G2L["36"].SliceScale            = 0.08594;
+                G2L["36"].BackgroundColor3      = WHITE;
+                G2L["36"].ScaleType             = SLICE;
+                G2L["36"].ImageTransparency     = 0.9;
+                G2L["36"].Image                 = IMG117;
+                G2L["36"].Size                  = DIM1010;
+                G2L["36"].BackgroundTransparency= 1;
+            
+            G2L["37"]                           = Instancen("UIGradient", G2L["36"]);
+                G2L["37"].Rotation              = 90;
+                G2L["37"].Transparency          = NSnew{NSKnew(0.000, 0),NSKnew(1.000, 1)};
+        
+            G2L["1b"].MouseButton1Click:Connect(function()
+                return configu.Auth(G2L["25"].Text);
+            end);
+            G2L["2b"].MouseButton1Click:Connect(configu.GetKey);
+            G2L["12"].MouseButton1Click:Connect(function(...)
+                G2L["1"]:Destroy(); G2L = nil;
+            end);
+    
+            function tbl:fadeAndTween(G2L, e)
+                local tweenInfo = TwInfo(0.5, EASE_QUAD, EASE_OUT);
+                for i = 1, #G2L do
+                    local instance = G2L[i];
+                    tspawn(function()
+                        if IsA(instance, "TextLabel") and instance.Text ~= "Authentication" then
+                            local tween = TwCreate(TweenService, instance, tweenInfo, {TextTransparency = 1});
+                            instance.AutomaticSize = AUTO_NONE; tween:Play();
+                            tween.Completed:Once(function() instance.Visible = false; end);
+                        elseif IsA(instance, "Frame") then
+                            local size = instance.Size;
+                            local tween = TwCreate(TweenService, instance, tweenInfo, {Size = Dim2(size.X.Scale, size.X.Offset, 0, 0)});
+                            instance.AutomaticSize = AUTO_NONE; tween:Play();
+                            tween.Completed:Once(function() instance:Destroy(); end);
+                        end;
+                    end);
+                end;
+                local function tweenText()
+                    local textLabel = e;
+                    local tweenInfoFadeOut = TwInfo(0.2, EASE_QUAD, EASE_OUT);
+                    local tweenInfoFadeIn = TwInfo(0.2, EASE_QUAD, EASE_IN);
+                    local msgs = {
+                        {Text = "TTJY Hub", Duration = 0.5};
+                        {Text = "Script made by TTJY Studio", Duration = 0.5};
+                        {Text = "Thank you!", Duration = 0.5};
+                    };
+                    for i = 1, #msgs do
+                        if not textLabel or not textLabel.Parent then break; end;
+                        local msg = msgs[i];
+                        local tweenOut = TwCreate(TweenService, textLabel, tweenInfoFadeOut, {TextTransparency = 1});
+                        tweenOut:Play(); tweenOut.Completed:Wait(); textLabel.Text = msg.Text;
+                        local tweenIn = TwCreate(TweenService, textLabel, tweenInfoFadeIn, {TextTransparency = 0});
+                        tweenIn:Play(); twait(msg.Duration + 0.4);
+                    end;
+                end; tweenText();
+            end; return G2L, tbl;
+        end;
+    };
+end;
+
+local SESSION_FILE = "TTJYStudio/PremiumSession.json";
+local SESSION_TTL = GG.PremiumSessionTTL or 1800;
+
+local savePremiumSession = function(key)
+    if not GG.IsPremium then return; end;
+    if not isfolder("TTJYStudio") then makefolder("TTJYStudio"); end;
+    local payload = HttpService:JSONEncode({
+        k = key;
+        h = gethwid();
+        exp = os.time() + SESSION_TTL;
+    });
+    writefile(SESSION_FILE, encrypt(payload, 7));
+end;
+
+local checkPremiumSession = function(key)
+    if not (GG.IsPremium and isfile(SESSION_FILE)) then return false; end;
+    local ok, data = pcall(function()
+        return HttpService:JSONDecode(decrypt(readfile(SESSION_FILE), 7));
+    end);
+    local now = os.time();
+    if ok and type(data) == "table" and data.k == key and data.h == gethwid() and type(data.exp) == "number" and now < data.exp and (data.exp - now) <= SESSION_TTL then
+        return true;
+    end;
+    delfile(SESSION_FILE);
+    return false;
+end;
+
+local checkVercelPremium = function(script_key)
+    local ok, body = pcall(function()
+        return Request({
+            Url = HTTPSBASE .. "ttjy-script.vercel.app/apis/validate?key=" .. script_key .. "&hwid=" .. gethwid();
+            Method = "GET";
+        }).Body;
+    end);
+    return ok and decrypt(body, 2) == "true";
+end;
+
+local KeyProcessor = function(script_key)
+    if ExecName == "Xeno" then
+        return selff:Kick("TTJY_XO");
+    end;
+
+    local a_Identification=tick();
+    local Success, Response = pcall(function()
+        return Request({
+            Url = HTTPSBASE.."api.pandauth.com/api/v1/keys/validate";
+            Headers = {["Content-Type"] = "application/json"}, Method = "POST",
+            Body = HttpService:JSONEncode({
+                ServiceID = "ttjyhub";
+                HWID = gethwid();
+                Key = script_key;
+            });
+        });
+    end); local b_Identification=tick();
+    
+    if Success then
+        if b_Identification-a_Identification > 0.02999 then
+            if type(Response) == 'table' then
+                if Response.Success or Response.StatusCode == 200 then
+                    local ValidData = HttpService:JSONDecode(Response.Body) or {};
+                    if ValidData.Authenticated_Status == "Success" then
+                        if GG.IsPremium and ValidData.Key_Premium and checkVercelPremium(script_key) then
+                            return 201;
+                        end;
+                        return 200;
+                    elseif GG.IsPremium and ValidData.Key_Premium then
+                        if checkVercelPremium(script_key) then
+                            return 201;
+                        end;
+                        return 300;
+                    else
+                        return 400;
+                    end;
+                else
+                    return selff:Kick("TTJY_KF3"), twait(9e9);
+                end;
+            else
+                return selff:Kick("TTJY_KF2"), twait(9e9);
+            end;
+        else
+            return selff:Kick("TTJY_OC"), twait(9e9);
+        end;
+    else
+        return selff:Kick("TTJY_KF1"), twait(9e9);
+    end;
+end;
+
+return {
+    Version = "TTJYStudioERA@K#1.1",
+    Function = function(targetInfo)
+        local targetFile = (type(targetInfo) == "table" and targetInfo.File or tostring(GameId));
+        if string.sub(targetFile, -4) ~= ".lua" then
+            targetFile = targetFile .. ".lua";
+        end;
+        local targetVersion = GG.CustomVersion or (type(targetInfo) == "table" and targetInfo.Version) or (type(targetInfo) == "string" and targetInfo);
+
+        local launchTarget = function(Result)
+            GG.InKey = nil;
+            GG.LoadingSignal:Fire(false);
+            local loaded = GG.LoadWithVersion(HTTPSBASE .. GITBASE2 .. "ListFile/" .. targetFile, targetFile, targetVersion);
+            if type(loaded) == "function" then
+                local nextFn = loaded(Result);
+                if type(nextFn) == "function" then
+                    return nextFn(Result);
+                end;
+                return nextFn;
+            end;
+            return loaded;
+        end;
+
+        GG.InKey = function()
+            local parentGui = gethui();
+            local oldAuth = parentGui:FindFirstChild("Auth3");
+            if oldAuth then oldAuth:Destroy(); end;
+
+            local KeyLib = KeyLibrary();
+            local G2, TBL = nil, nil;
+            local busy = false;
+
+            G2, TBL = KeyLib.new({
+                Auth = function(key)
+                    if busy then return; end;
+                    key = string.match(tostring(key or ""), "^%s*(.-)%s*$") or "";
+                    if key == "" then
+                        G2.f.Text = "Please enter a key first.";
+                        return;
+                    end;
+                    busy = true;
+                    local Result = KeyProcessor(key);
+                    if Result == 200 or Result == 201 then
+                        writefile("TTJYStudioKey.txt", key);
+                        if Result == 201 then savePremiumSession(key); end;
+                        pcall(function()
+                            TBL:fadeAndTween({G2["f"], G2["10"]}, G2["e"]);
+                            twait(1);
+                            G2["1"]:Destroy();
+                        end); return launchTarget(Result);
+                    else
+                        busy = false;
+                        task.delay(5, function()
+                            if G2.f and G2.f.Parent then
+                                G2.f.Text = TJYS_ID.ID_KN;
+                            end;
+                        end); G2.f.Text = tostring(Result);
+                    end;
+                end;
+                GetKey = function(...)
+                    return KeyLib.newCopy();
+                end;
+            });
+        end;
+
+        if isfile("TTJYStudioKey.txt") then
+            local Keytxt = string.match(readfile("TTJYStudioKey.txt") or "", "^%s*(.-)%s*$") or "";
+            if Keytxt ~= "" then
+                if checkPremiumSession(Keytxt) then
+                    launchTarget(201);
+                    return emptyfunction;
+                end;
+                local Result = KeyProcessor(Keytxt);
+                if Result == 200 or Result == 201 then
+                    if Result == 201 then savePremiumSession(Keytxt); end;
+                    launchTarget(Result);
+                    return emptyfunction;
+                end;
+            end;
+        end;
+
+        task.delay(2, function()
+            GG.LoadingSignal:Fire(true);
+        end);
+        return GG.InKey;
+    end;
+};
