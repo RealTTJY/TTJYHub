@@ -12376,6 +12376,6 @@ local Windy = function()
 end;
 
 return {
-    Version = "Windy1.6.62";
+    Version = "Windy1.7.0"; 
     Function = Windy;
 };
