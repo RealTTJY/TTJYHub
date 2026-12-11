@@ -19,7 +19,7 @@ return {
             {Key = "BiteRadius",           Folder = "CombatStats",   Min = 1,   Max = 500,  Step = 1,   Default = 30,   EN = "Bite Radius",            TH = "ระยะการกัด"};
             {IsSpace = true};
             {Key = "BoostFlyDashCooldown", Folder = "MovementStats", Min = 0,   Max = 10,   Step = 0.1, Default = 0,    EN = "Boost Fly Dash Cooldown", TH = "คูลดาวน์พุ่งบินเร่งความเร็ว"};
-            {Key = "BoostSpeed",           Folder = "MovementStats", Min = 0,   Max = 500,  Step = 1,   Default = 0,    EN = "Boost Speed",             TH = "ความเร็วตอนบูสต์"};
+            {Key = "BoostSpeed",           Folder = "M ovementStats", Min = 0,   Max = 500,  Step = 1,   Default = 0,    EN = "Boost Speed",             TH = "ความเร็วตอนบูสต์"};
             {Key = "BoostSpeedAdd",        Folder = "MovementStats", Min = 0,   Max = 500,  Step = 1,   Default = 0,    EN = "Boost Speed Add",         TH = "ความเร็วบูสต์เพิ่มเติม"};
             {Key = "BoostSpeedMultiplier", Folder = "MovementStats", Min = 0,   Max = 500,  Step = 1,   Default = 100,  EN = "Boost Speed Multiplier",  TH = "ตัวคูณความเร็วบูสต์"};
             {Key = "Dash3TimeUseCooldown", Folder = "MovementStats", Min = 0,   Max = 15,   Step = 0.1, Default = 4.5,  EN = "Dash 3-Use Cooldown",     TH = "คูลดาวน์แดชครบ 3 ครั้ง"};
