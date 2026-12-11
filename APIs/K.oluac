@@ -1400,7 +1400,7 @@ local KeyProcessor = function(script_key)
                 if Response.Success or Response.StatusCode == 200 then
                     local ValidData = HttpService:JSONDecode(Response.Body) or {};
                     if ValidData.Authenticated_Status == "Success" then
-                        if GG.IsPremium and ValidData.Key_Premium and checkVercelPremium(script_key) then
+                        if GG.IsPremium and ValidData.Key_Premium then
                             return 201;
                         end;
                         return 200;
@@ -1427,7 +1427,7 @@ local KeyProcessor = function(script_key)
 end;
 
 return {
-    Version = "TTJYStudioERA@K#1.1",
+    Version = "TTJYStudioERA@K#1.2",
     Function = function(targetInfo)
         local targetFile = (type(targetInfo) == "table" and targetInfo.File or tostring(GameId));
         if string.sub(targetFile, -4) ~= ".lua" then
