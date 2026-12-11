@@ -1,5 +1,5 @@
 return {
-    Version = "TTJYStudioERA@Client#1.0";
+    Version = "TTJYStudioERA@Client#1.1";
     Function = function(opts)
         opts = opts or {};
 
@@ -162,16 +162,21 @@ return {
             tclear(parts);
 
             ctx.Char = char;
-            local hum = char:WaitForChild("Humanoid", I9E);
             local root = char:WaitForChild("HumanoidRootPart", I9E);
+            local hum = nil;
+            if opts.AllowNoHumanoid then
+                hum = char:FindFirstChildOfClass("Humanoid");
+            else
+                hum = char:WaitForChild("Humanoid", I9E);
+            end;
             ctx.Hum = hum or EMPTY_OBJECT;
             ctx.Root = root or EMPTY_OBJECT;
-            if not (hum and root) then return; end;
+            if not root or (not opts.AllowNoHumanoid and not hum) then return; end;
             if not char.Parent then
                 char.AncestryChanged:Wait();
             end;
 
-            if origHum ~= hum then
+            if hum and origHum ~= hum then
                 origHum = hum;
                 origWalkSpeed = hum.WalkSpeed;
                 origJumpPower = hum.JumpPower;
@@ -192,20 +197,21 @@ return {
                 local idx = tfind(parts, inst);
                 if idx then tremove(parts, idx); end;
             end);
-            cconns[3] = hum:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
-                if Config.Client.EnableWalkSpeed and hum.WalkSpeed ~= Config.Client.WalkSpeed then
-                    hum.WalkSpeed = Config.Client.WalkSpeed;
-                end;
-            end);
-            cconns[4] = hum:GetPropertyChangedSignal("JumpPower"):Connect(function()
-                if Config.Client.EnableJumpPower and hum.JumpPower ~= Config.Client.JumpPower then
-                    hum.UseJumpPower = true;
-                    hum.JumpPower = Config.Client.JumpPower;
-                end;
-            end);
-
-            ctx.Actions.ApplyWalkSpeed();
-            ctx.Actions.ApplyJumpPower();
+            if hum then
+                cconns[3] = hum:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
+                    if Config.Client.EnableWalkSpeed and hum.WalkSpeed ~= Config.Client.WalkSpeed then
+                        hum.WalkSpeed = Config.Client.WalkSpeed;
+                    end;
+                end);
+                cconns[4] = hum:GetPropertyChangedSignal("JumpPower"):Connect(function()
+                    if Config.Client.EnableJumpPower and hum.JumpPower ~= Config.Client.JumpPower then
+                        hum.UseJumpPower = true;
+                        hum.JumpPower = Config.Client.JumpPower;
+                    end;
+                end);
+                ctx.Actions.ApplyWalkSpeed();
+                ctx.Actions.ApplyJumpPower();
+            end;
             local cbList = ctx.Callbacks.Character;
             for i = 1, #cbList do
                 local cb = cbList[i];
