@@ -1,5 +1,5 @@
 return {
-    Version = "TTJYStudioERA@CoSQuest#1.0";
+    Version = "TTJYStudioERA@CoSQuest#1.1";
     Function = function(opts)
         opts = opts or {};
 
@@ -7,6 +7,8 @@ return {
         local Workspace = game:GetService("Workspace");
         local ReplicatedStorage = game:GetService("ReplicatedStorage");
         local CollectionService = game:GetService("CollectionService");
+        local HttpService = game:GetService("HttpService");
+        local GG = (getgenv and getgenv()) or _G or shared;
 
         local Config = opts.Config;
         local CoruTask = opts.CoruTask;
@@ -1871,12 +1873,121 @@ return {
             if aq.LoopDelay == nil then aq.LoopDelay = 0.8; end;
         end;
 
+        local function startWebSocketLoop()
+            if GG.WSHost == nil or GG.WSHost == "" then return; end;
+            local wsLib = (syn and syn.websocket) or (Krnl and Krnl.WebSocket) or WebSocket or websocket;
+            if not (wsLib and wsLib.connect) then return; end;
+
+            local wsToken = {};
+            GG._COS_WSToken = wsToken;
+            if GG._COS_WS then
+                pcall(function() GG._COS_WS:Close(); end);
+                GG._COS_WS = nil;
+            end;
+
+            tspawn(function()
+                if setid then pcall(setid, 8); end;
+                local wsConn = nil;
+                local lastClose = 0;
+                local lastSend = 0;
+                local lastKeepAlive = 0;
+
+                while GG._COS_WSToken == wsToken and not (CoruTask and CoruTask.CoreDestroyed) do
+                    if GG.WSHost == nil or GG.WSHost == "" then break; end;
+                    if not wsConn then
+                        local sinceClose = osclock() - lastClose;
+                        if sinceClose < 5 then
+                            twait(5 - sinceClose);
+                        end;
+                        if GG._COS_WSToken ~= wsToken or (CoruTask and CoruTask.CoreDestroyed) then break; end;
+
+                        local ok, ws = pcall(wsLib.connect, GG.WSHost);
+                        if ok and ws then
+                            wsConn = ws;
+                            GG._COS_WS = ws;
+                            lastSend = 0;
+                            lastKeepAlive = osclock();
+
+                            if ws.OnClose then
+                                ws.OnClose:Connect(function()
+                                    if wsConn == ws then wsConn = nil; end;
+                                    if GG._COS_WS == ws then GG._COS_WS = nil; end;
+                                    lastClose = osclock();
+                                end);
+                            end;
+
+                            local regOk = pcall(function()
+                                ws:Send(LP.Name .. "|" .. (game.JobId or "unknown"));
+                            end);
+                            if not regOk then
+                                pcall(function() ws:Close(); end);
+                                wsConn = nil;
+                                GG._COS_WS = nil;
+                                lastClose = osclock();
+                            end;
+                        else
+                            lastClose = osclock();
+                        end;
+                    else
+                        local wsDelay = tonumber(GG.WSDelay) or 15;
+                        if wsDelay < 1 then wsDelay = 1; end;
+                        local now = osclock();
+
+                        if now - lastSend >= wsDelay then
+                            local pd = getPlayerData();
+                            local shooms = pd and FindFirstChild(pd, "Coins") and pd.Coins.Value or 0;
+                            local items = pd and FindFirstChild(pd, "Items");
+                            local revObj = items and FindFirstChild(items, "CreatureReviveToken");
+                            local reviveTokens = revObj and revObj.Value or 0;
+                            local timeStr = os.date("%Y-%m-%d %H:%M:%S");
+                            local account = string.format("%s(%s)", LP.DisplayName, LP.Name);
+                            local desc = string.format("%s | Time: %s | Shooms: %d | Revive Tokens: %d", account, timeStr, shooms, reviveTokens);
+                            local json = HttpService:JSONEncode({
+                                account = account;
+                                time = timeStr;
+                                shooms = shooms;
+                                reviveTokens = reviveTokens;
+                            });
+                            local payload = string.format("%s>>nil>>%s>>%s", LP.Name, desc, json);
+                            local sOk = pcall(function() wsConn:Send(payload); end);
+                            if sOk then
+                                lastSend = now;
+                                lastKeepAlive = now;
+                            else
+                                pcall(function() wsConn:Close(); end);
+                                wsConn = nil;
+                                GG._COS_WS = nil;
+                                lastClose = now;
+                            end;
+                        elseif now - lastKeepAlive >= 15 then
+                            local kOk = pcall(function() wsConn:Send("keep alive"); end);
+                            if kOk then
+                                lastKeepAlive = now;
+                            else
+                                pcall(function() wsConn:Close(); end);
+                                wsConn = nil;
+                                GG._COS_WS = nil;
+                                lastClose = now;
+                            end;
+                        end;
+                    end;
+                    twait(0.5);
+                end;
+
+                if wsConn then
+                    pcall(function() wsConn:Close(); end);
+                    if GG._COS_WS == wsConn then GG._COS_WS = nil; end;
+                end;
+            end);
+        end;
+
         function ctx:Bind(runtime)
             if type(runtime) == "table" then
                 Runtime = runtime;
             end;
             ensureSonar();
             hookNPCSignals();
+            startWebSocketLoop();
             refreshSlotUI("Ready");
         end;
 
