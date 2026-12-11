@@ -86,10 +86,8 @@ local GetFiles = function(Folder, Read)
 end;
 
 return {
-    Version = "TTJYStudioERA@1831550657#1.0";
-    Function = function(...)
-        warn(...);
-
+    Version = "TTJYStudioERA@1831550657#1.3";
+    Function = function(rxsa,...)
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.0");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
         local ESPLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/ESP.lua", "ESP.lua", "TTJYStudioERA@ESP#1.0");
@@ -1038,8 +1036,9 @@ return {
                 if CoruTask.CoreDestroyed or not (aq and (aq.Enabled or aq.AutoSkipTutorial)) then
                     CoruTask.Close("CoS-Quest");
                     continue;
+                end; if rxsa==201 then
+                    Quest:RunStep();
                 end;
-                Quest:RunStep();
                 twait((aq and aq.LoopDelay) or 0.8);
             end;
         end);
@@ -1517,7 +1516,7 @@ return {
             if isAnyESP() then
                 CoruTask.Handle("CoS-ESP");
             end;
-            if Config.AutoQuest and (Config.AutoQuest.Enabled or Config.AutoQuest.AutoSkipTutorial) then
+            if Config.AutoQuest and (Config.AutoQuest.Enabled or Config.AutoQuest.AutoSkipTutorial) and rxsa==201 then
                 CoruTask.Handle("CoS-Quest");
             end;
 
