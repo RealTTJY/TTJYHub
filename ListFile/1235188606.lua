@@ -50,10 +50,10 @@ local GetFiles = function(Folder, Read)
 end;
 
 return {
-    Version = "TTJYStudioERA@1235188606#1.2";
+    Version = "TTJYStudioERA@1235188606#1.3";
     Function = function(...)
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.0");
-        local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.0");
+        local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
         local ESPLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/ESP.lua", "ESP.lua", "TTJYStudioERA@ESP#1.0");
         local DragonStatsLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/DragonStats.lua", "DragonStats.lua", "TTJYStudioERA@DragonStats#1.0");
         local WindyLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "UILibrary/Windy.lua", "Windy.lua", "Windy1.7.0");
@@ -329,8 +329,7 @@ return {
                 if item:IsA("Model") and item.PrimaryPart and (item.PrimaryPart.Position - nodePos).Magnitude <= 80 then
                     return true;
                 end;
-            end;
-            return false;
+            end; return false;
         end;
         FarmLib.CollectDrops = function(self, dragon, nodeObj, nodePos, singlePass, nodeCfg)
             DragonLib:EnsureFlying(dragon);
@@ -911,12 +910,10 @@ return {
             end;
 
             if hookmeta and getnamecall and iscaller then
-                local oldNamecall;
-                oldNamecall = hookmeta(game, "__namecall", function(obj, ...)
+                local oldNamecall; oldNamecall = hookmeta(game, "__namecall", function(obj, ...)
                     if isGodmodeOn() and getnamecall() == "FireServer" and not iscaller() and typeof(obj) == "Instance" and BlockedDamageRemotes[obj.Name] then
                         return nil;
-                    end;
-                    return oldNamecall(obj, ...);
+                    end; return oldNamecall(obj, ...);
                 end);
             end;
 
