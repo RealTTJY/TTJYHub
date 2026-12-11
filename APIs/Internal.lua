@@ -881,7 +881,7 @@ local FreeLoad, KeyLoad = {
     };
     [1831550657] = {
         File = "1831550657";
-        Version = "TTJYStudioERA@1831550657#1.0";
+        Version = "TTJYStudioERA@1831550657#1.3";
     };
 };
 
@@ -891,7 +891,7 @@ Resolve = Resolve or (KeyLoad[GameId] and (KeyLoad[GameId].File .. ".lua"));
 if FreeLoad[GameId] then
     return LoadWithVersion(HTTPSBASE .. GITBASE2 .. "ListFile/" .. Resolve, Resolve, FreeLoad[GameId].Version)()();
 elseif KeyLoad[GameId] then
-    return LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/K.oluac", "K.lua", "TTJYStudioERA@K#1.1")(KeyLoad[GameId])();
+    return LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/K.oluac", "K.lua", "TTJYStudioERA@K#1.2")(KeyLoad[GameId])();
 else
     return LoadWithVersion(HTTPSBASE .. GITBASE2 .. "ListFile/Universal.lua", "Universal.lua", FreeLoad[7597195391].Version)()();
 end;
