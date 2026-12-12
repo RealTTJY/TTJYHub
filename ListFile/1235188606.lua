@@ -44,18 +44,19 @@ local GetFiles = function(Folder, Read)
         local Pure = str.match(File, "([^/]+)$") or str.sub(File, #Branch + 1);
         if Pure == "" then continue; end;
         if Read then return Pure; end;
-        tinsert(Pures, Pure);
+    tinsert(Pures, Pure);
     end; tsort(Pures);
     return Pures;
 end;
 
 return {
-    Version = "TTJYStudioERA@1235188606#1.3";
+    Version = "TTJYStudioERA@1235188606#1.4";
     Function = function(...)
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.0");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
         local ESPLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/ESP.lua", "ESP.lua", "TTJYStudioERA@ESP#1.0");
         local DragonStatsLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/DragonStats.lua", "DragonStats.lua", "TTJYStudioERA@DragonStats#1.0");
+        local DAMasLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/DAMas.lua", "DAMas.lua", "TTJYStudioERA@DAMas#1.0");
         local WindyLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "UILibrary/Windy.lua", "Windy.lua", "Windy1.7.0");
 
         local CoruTask = CoruLib();
@@ -292,6 +293,8 @@ return {
             if not done then tween:Cancel(); end;
             return done;
         end;
+
+        local DAMas = DAMasLib({Config = Config, Client = Client, CoruTask = CoruTask, DragonLib = DragonLib});
 
         local FarmLib = {};
         FarmLib.Init = function(self)
@@ -889,32 +892,14 @@ return {
             end;
         end;
 
-        local BlockedDamageRemotes = {
-            MobDamageRemote = true;
-            OriginsBossDamageSelfRemote = true;
-            DamageSelfRemote = true;
-            StarfallCatchRemote = true;
-        };
-
         local CombatLib = {};
         CombatLib.Init = function(self)
             GG._DA_GodmodeActive = true;
             if GG._DA_GodmodeHooked then return; end;
-            local hookmeta = hookmetamethod;
-            local getnamecall = getnamecallmethod;
-            local iscaller = checkcaller;
             local isGodmodeOn = function()
                 local cfgs = GG.Configs;
                 local dCfg = cfgs and cfgs.Dragon;
                 return GG._DA_GodmodeActive == true and dCfg ~= nil and dCfg.Godmode == true;
-            end;
-
-            if hookmeta and getnamecall and iscaller then
-                local oldNamecall; oldNamecall = hookmeta(game, "__namecall", function(obj, ...)
-                    if isGodmodeOn() and getnamecall() == "FireServer" and not iscaller() and typeof(obj) == "Instance" and BlockedDamageRemotes[obj.Name] then
-                        return nil;
-                    end; return oldNamecall(obj, ...);
-                end);
             end;
 
             local rep = ReplicatedStorage:FindFirstChild("_replicationFolder");
@@ -1559,6 +1544,7 @@ return {
                 Welcome = Window:Tab({Title="Welcome", Icon="smile"});
                 VClients = Window:Section({Title="Players", Icon="layers", Opened = false});
                 VAutomation = Window:Section({Title="Automations", Icon="layers", Opened = false});
+                VEvents = Window:Section({Title="Events", Icon="sparkles"});
                 LastDiv = Window:Divider();
                 VSettings = Window:Section({Title="Settings", Icon="layers", Opened = false});
             };
@@ -1574,6 +1560,10 @@ return {
                 Food = Tabs.VAutomation:Tab({Title = "Food", Icon = "apple"});
                 Resources = Tabs.VAutomation:Tab({Title = "Resources", Icon = "pickaxe"});
                 BoneMeal = Tabs.VAutomation:Tab({Title = "Bone Meal", Icon = "bone"});
+            };
+
+            local VEvents = {
+                Christmas = Tabs.VEvents:Tab({Title = "Christmas", Icon = "gift"});
             };
 
             local VSettings = {
@@ -1598,6 +1588,8 @@ return {
             Windy:CreateGroupComponent(VSettings.UIBHVR, {AutoData.UI[1]}, "UI");
             Windy:CreateGroupComponent(VSettings.UIBHVR, {AutoData.UI[2]}, "UI");
             Windy:CreateGroupComponent(VSettings.UIBHVR, {AutoData.UI[3]}, "UI");
+
+            DAMas.BuildUI(VEvents.Christmas);
 
             Windy:SetTheme(Config.UI.Theme);
             Window:SetLanguage(Config.Core.Language);
