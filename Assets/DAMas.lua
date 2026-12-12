@@ -1,5 +1,5 @@
 return {
-    Version = "TTJYStudioERA@DAMas#1.0";
+    Version = "TTJYStudioERA@DAMas#1.1";
     Function = function(ctx)
         ctx = ctx or {};
         local ReplicatedStorage = game:GetService("ReplicatedStorage");
@@ -62,12 +62,15 @@ return {
             return char and (char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart);
         end;
 
-        local function moveTo(targetPos)
+        local function moveTo(targetPos, bp)
             if not targetPos then return; end;
             local targetCF = CF(targetPos + HOVER_OFFSET);
             if DragonLib then
                 local dragon = DragonLib:GetDragon();
                 if dragon then
+                    if bp then
+                        return dragon:PivotTo(targetCF);
+                    end;
                     DragonLib:EnsureFlying(dragon);
                     DragonLib:TweenTo(dragon, targetCF, Config.Christmas.FlySpeed or 300, tweenCfg);
                     return;
@@ -261,7 +264,7 @@ return {
             if target then
                 local pos = getPos(target);
                 if pos then
-                    moveTo(pos);
+                    moveTo(pos, true);
                     if RemoteUtils then
                         local ok, remote = pcall(RemoteUtils.GetRemoteEvent, "PickUpDeliveryPresentRemote");
                         if ok and remote then
