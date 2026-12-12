@@ -50,13 +50,13 @@ local GetFiles = function(Folder, Read)
 end;
 
 return {
-    Version = "TTJYStudioERA@1235188606#1.4";
+    Version = "TTJYStudioERA@1235188606#1.5";
     Function = function(...)
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.0");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
         local ESPLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/ESP.lua", "ESP.lua", "TTJYStudioERA@ESP#1.0");
         local DragonStatsLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/DragonStats.lua", "DragonStats.lua", "TTJYStudioERA@DragonStats#1.0");
-        local DAMasLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/DAMas.lua", "DAMas.lua", "TTJYStudioERA@DAMas#1.0");
+        local DAMasLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/DAMas.lua", "DAMas.lua", "TTJYStudioERA@DAMas#1.1");
         local WindyLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "UILibrary/Windy.lua", "Windy.lua", "Windy1.7.0");
 
         local CoruTask = CoruLib();
