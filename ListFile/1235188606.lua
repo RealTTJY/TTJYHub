@@ -50,7 +50,7 @@ local GetFiles = function(Folder, Read)
 end;
 
 return {
-    Version = "TTJYStudioERA@1235188606#1.5";
+    Version = "TTJYStudioERA@1235188606#1.6";
     Function = function(...)
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.0");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
@@ -126,12 +126,14 @@ return {
         };
 
         local NodeKeys = {"Food", "Resources", "BoneMeal"};
-        local AutoKeys = {"Mobs", "Food", "Resources", "BoneMeal"};
+        local AutoKeys = {"Mobs", "Food", "Resources", "BoneMeal", "Eggs", "Treasure"};
         local NodeColors = {
             Mobs = fromRGB(255, 60, 60);
             Food = fromRGB(255, 165, 0);
             Resources = fromRGB(0, 170, 255);
             BoneMeal = fromRGB(220, 220, 220);
+            Eggs = fromRGB(255, 220, 80);
+            Treasure = fromRGB(255, 215, 0);
         };
 
         local Util = {};
@@ -1144,6 +1146,318 @@ return {
             ESP.Visible("Mobs", true);
         end;
 
+        local EggLib = {
+            eggsClient = nil;
+            setCollectRE = nil;
+            collectEggRE = nil;
+            stopCollectRE = nil;
+            eggsData = nil;
+            maxEggs = 10;
+            espTracked = {};
+        };
+        EggLib.Init = function(self)
+            local rep = ReplicatedStorage:FindFirstChild("_replicationFolder");
+            if rep and not self.eggsClient then
+                local mod = rep:FindFirstChild("EggsClient");
+                if mod then
+                    local ok, cls = pcall(require, mod);
+                    if ok and cls then self.eggsClient = cls; end;
+                end;
+            end;
+            local rRem = ReplicatedStorage:FindFirstChild("Remotes");
+            if rRem then
+                self.setCollectRE = rRem:FindFirstChild("SetCollectEggRemote");
+                self.collectEggRE = rRem:FindFirstChild("CollectEggRemote");
+                self.stopCollectRE = rRem:FindFirstChild("StopCollectingEggRemote");
+            end;
+            local pGui = selff:FindFirstChild("PlayerGui");
+            local pdGui = pGui and pGui:FindFirstChild("PlayerDataGui");
+            local pData = pdGui and pdGui:FindFirstChild("Data");
+            self.eggsData = pData and pData:FindFirstChild("Eggs");
+        end;
+        EggLib.GetEggsData = function(self)
+            if not (self.eggsData and self.eggsData.Parent) then
+                local pGui = selff:FindFirstChild("PlayerGui");
+                local pdGui = pGui and pGui:FindFirstChild("PlayerDataGui");
+                local pData = pdGui and pdGui:FindFirstChild("Data");
+                self.eggsData = pData and pData:FindFirstChild("Eggs");
+            end;
+            return self.eggsData;
+        end;
+        EggLib.GetMaxEggs = function(self)
+            local gp = selff:FindFirstChild("Gamepasses");
+            local big = gp and gp:FindFirstChild("BigBackpack");
+            if big and big.Value then return 15; end;
+            return self.maxEggs;
+        end;
+        EggLib.IsEggFull = function(self, eggName)
+            if not eggName then return false; end;
+            local folder = self:GetEggsData();
+            local val = folder and folder:FindFirstChild(eggName);
+            return val ~= nil and val.Value >= self:GetMaxEggs();
+        end;
+        EggLib.GetClosestEgg = function(self, dragonPos)
+            if not (self.eggsClient and type(self.eggsClient.GetNests) == "function") then return nil; end;
+            local best, bestDist = nil, mhuge;
+            local nests = self.eggsClient.GetNests();
+            for _, nest in next, nests do
+                if nest and not nest.Harvested and nest.Model and nest.Model.Parent then
+                    local pos = nest.EggPosition or (nest.Model.PrimaryPart and nest.Model.PrimaryPart.Position);
+                    if pos and Util.IsNodeSafe(pos) and not self:IsEggFull(nest.EggName) then
+                        local d = (dragonPos - pos).Magnitude;
+                        if d < bestDist then
+                            best, bestDist = nest, d;
+                        end;
+                    end;
+                end;
+            end;
+            return best;
+        end;
+        EggLib.RunStep = function(self, eggCfg)
+            local dragon = DragonLib:GetDragon();
+            if not (dragon and dragon.PrimaryPart) then return false; end;
+            local nest = self:GetClosestEgg(dragon.PrimaryPart.Position);
+            if not nest then return false; end;
+            local pos = nest.EggPosition or (nest.Model and nest.Model.PrimaryPart and nest.Model.PrimaryPart.Position);
+            if not pos then return false; end;
+            DragonLib:EnsureFlying(dragon);
+            local arrived = DragonLib:TweenTo(dragon, CF(pos + V3(0, 6, 0)), eggCfg.FlySpeed or 300, eggCfg);
+            if not arrived or not eggCfg.AutoCollect or CoruTask.CoreDestroyed or nest.Harvested then
+                return false;
+            end;
+            if self:IsEggFull(nest.EggName) then return false; end;
+            if self.setCollectRE and self.setCollectRE.Parent then
+                pcall(self.setCollectRE.InvokeServer, self.setCollectRE, nest.NestIndex);
+                local prepEnd = osclock() + 0.35 + Util.GetPing();
+                while eggCfg.AutoCollect and not CoruTask.CoreDestroyed and osclock() < prepEnd do
+                    twait(0.05);
+                end;
+            end;
+            if not eggCfg.AutoCollect or CoruTask.CoreDestroyed or nest.Harvested then
+                if self.stopCollectRE and self.stopCollectRE.Parent then
+                    pcall(self.stopCollectRE.FireServer, self.stopCollectRE);
+                end;
+                return false;
+            end;
+            if nest._dropEggs then
+                pcall(nest._dropEggs, nest);
+            elseif self.collectEggRE and self.collectEggRE.Parent then
+                pcall(self.collectEggRE.InvokeServer, self.collectEggRE, nest.NestIndex);
+            end;
+            local waitEnd = osclock() + 1.0 + Util.GetPing();
+            while eggCfg.AutoCollect and not CoruTask.CoreDestroyed and osclock() < waitEnd do
+                if FarmLib:HasNearbyDrops(pos) then break; end;
+                twait(0.05);
+            end;
+            if FarmLib:HasNearbyDrops(pos) then
+                FarmLib:CollectDrops(dragon, nil, pos, false, eggCfg);
+            end;
+            local settleEnd = osclock() + 0.35 + Util.GetPing();
+            while eggCfg.AutoCollect and not CoruTask.CoreDestroyed and osclock() < settleEnd do
+                twait(0.05);
+            end;
+            if self.stopCollectRE and self.stopCollectRE.Parent then
+                pcall(self.stopCollectRE.FireServer, self.stopCollectRE);
+            end;
+            return true;
+        end;
+        EggLib.UpdateESP = function(self)
+            if not (self.eggsClient and type(self.eggsClient.GetNests) == "function") then return; end;
+            local col = NodeColors.Eggs;
+            local seen = {};
+            local nests = self.eggsClient.GetNests();
+            for model, nest in next, nests do
+                if nest and not nest.Harvested and model and model.Parent then
+                    local target = model:FindFirstChild("EggModel") or model.PrimaryPart or model;
+                    seen[target] = true;
+                    self.espTracked[target] = true;
+                    ESP.ESP("Eggs", target, {Color = col, Size = V3_ESP, Text = nest.EggName or "Egg"});
+                end;
+            end;
+            for target in next, self.espTracked do
+                if not seen[target] then
+                    ESP.Remove("Eggs", target);
+                    self.espTracked[target] = nil;
+                end;
+            end;
+            ESP.Visible("Eggs", true);
+        end;
+
+        local TreasureLib = {
+            chestsFn = nil;
+            unlockRE = nil;
+            openChestRE = nil;
+            espTracked = {};
+            skipUntil = {};
+        };
+        TreasureLib.Init = function(self)
+            local rep = ReplicatedStorage:FindFirstChild("_replicationFolder");
+            if rep and not self.chestsFn then
+                local mod = rep:FindFirstChild("TreasureChestsClient");
+                if mod then
+                    local ok, cls = pcall(require, mod);
+                    if ok and cls and type(cls.SonarStart) == "function" then
+                        local ok1, ups1 = pcall(getupvs, cls.SonarStart);
+                        if ok1 and type(ups1) == "table" then
+                            for _, u1 in next, ups1 do
+                                if type(u1) == "function" then
+                                    local ok2, ups2 = pcall(getupvs, u1);
+                                    if ok2 and type(ups2) == "table" then
+                                        for _, u2 in next, ups2 do
+                                            if type(u2) == "function" then
+                                                local ok3, ups3 = pcall(getupvs, u2);
+                                                if ok3 and type(ups3) == "table" then
+                                                    for _, u3 in next, ups3 do
+                                                        if type(u3) == "table" then
+                                                            self.chestsFn = u2;
+                                                            break;
+                                                        end;
+                                                    end;
+                                                end;
+                                            end;
+                                            if self.chestsFn then break; end;
+                                        end;
+                                    end;
+                                end;
+                                if self.chestsFn then break; end;
+                            end;
+                        end;
+                    end;
+                end;
+            end;
+            local sRem = selff:FindFirstChild("Remotes");
+            if sRem then
+                self.openChestRE = sRem:FindFirstChild("OpenChestRemote");
+            end;
+            local rRem = ReplicatedStorage:FindFirstChild("Remotes");
+            if rRem then
+                self.unlockRE = rRem:FindFirstChild("UnlockTreasureChestRemote");
+            end;
+        end;
+        TreasureLib.GetChests = function(self)
+            if not self.chestsFn then return nil; end;
+            local ok, ups = pcall(getupvs, self.chestsFn);
+            if not (ok and type(ups) == "table") then return nil; end;
+            for _, u in next, ups do
+                if type(u) == "table" then return u; end;
+            end;
+            return nil;
+        end;
+        TreasureLib.GetTreasureFolder = function(self)
+            local folder = CachedObjects.Treasure;
+            if not (folder and folder.Parent) then
+                local inter = Workspace:FindFirstChild("Interactions");
+                local nodes = inter and inter:FindFirstChild("Nodes");
+                folder = nodes and nodes:FindFirstChild("Treasure");
+                CachedObjects.Treasure = folder;
+            end;
+            return folder;
+        end;
+        TreasureLib.GetChestPosPart = function(self, chest)
+            if chest.PrimaryPart and chest.PrimaryPart.Parent then return chest.PrimaryPart; end;
+            if chest.ChestModel and chest.ChestModel.Parent and chest.ChestModel.PrimaryPart then
+                return chest.ChestModel.PrimaryPart;
+            end;
+            local folder = self:GetTreasureFolder();
+            return folder and folder:FindFirstChild(tostring(chest.PositionName)) or nil;
+        end;
+        TreasureLib.GetChestPosition = function(self, chest)
+            local part = self:GetChestPosPart(chest);
+            if part and part.Parent then return part.Position; end;
+            local folder = self:GetTreasureFolder();
+            local cf = folder and chest.PositionName and folder:GetAttribute("Position" .. tostring(chest.PositionName));
+            return typeof(cf) == "CFrame" and cf.Position or nil;
+        end;
+        TreasureLib.GetClosestChest = function(self, dragonPos)
+            local chests = self:GetChests();
+            if not chests then return nil, nil; end;
+            local now = osclock();
+            local best, bestPos, bestDist = nil, nil, mhuge;
+            for i = 1, #chests do
+                local chest = chests[i];
+                local cVal = chest and chest.ChestValue;
+                if cVal and cVal.Parent and not cVal.Value and (self.skipUntil[cVal] or 0) <= now then
+                    local pos = self:GetChestPosition(chest);
+                    if pos and Util.IsNodeSafe(pos) then
+                        local d = (dragonPos - pos).Magnitude;
+                        if d < bestDist then
+                            best, bestPos, bestDist = chest, pos, d;
+                        end;
+                    end;
+                end;
+            end;
+            return best, bestPos;
+        end;
+        TreasureLib.RunStep = function(self, trCfg)
+            local dragon = DragonLib:GetDragon();
+            if not (dragon and dragon.PrimaryPart) then return false; end;
+            local chest, pos = self:GetClosestChest(dragon.PrimaryPart.Position);
+            if not (chest and pos) then return false; end;
+            DragonLib:EnsureFlying(dragon);
+            local arrived = DragonLib:TweenTo(dragon, CF(pos + V3(0, 6, 0)), trCfg.FlySpeed or 300, trCfg);
+            if not arrived or not trCfg.AutoCollect or CoruTask.CoreDestroyed then return false; end;
+            local cVal = chest.ChestValue;
+            if not (cVal and cVal.Parent) or cVal.Value then return false; end;
+            if chest.Locked and self.unlockRE and self.unlockRE.Parent then
+                local okU, resU = pcall(self.unlockRE.InvokeServer, self.unlockRE, cVal);
+                if not (okU and resU == true) then
+                    self.skipUntil[cVal] = osclock() + 10;
+                    return true;
+                end;
+            end;
+            local prepEnd = osclock() + 0.35 + Util.GetPing();
+            while trCfg.AutoCollect and not CoruTask.CoreDestroyed and osclock() < prepEnd do
+                twait(0.05);
+            end;
+            if not trCfg.AutoCollect or CoruTask.CoreDestroyed or cVal.Value then return false; end;
+            if self.openChestRE and self.openChestRE.Parent then
+                local idx = tonumber(cVal.Name) or cVal.Name;
+                local ok, res = pcall(self.openChestRE.InvokeServer, self.openChestRE, idx, chest.IsEventChest ~= nil);
+                if ok and res ~= false then
+                    local waitEnd = osclock() + 1.5 + Util.GetPing();
+                    while trCfg.AutoCollect and not CoruTask.CoreDestroyed and osclock() < waitEnd do
+                        if FarmLib:HasNearbyDrops(pos) then break; end;
+                        twait(0.05);
+                    end;
+                    if FarmLib:HasNearbyDrops(pos) then
+                        FarmLib:CollectDrops(dragon, nil, pos, false, trCfg);
+                    end;
+                    local settleEnd = osclock() + 0.35 + Util.GetPing();
+                    while trCfg.AutoCollect and not CoruTask.CoreDestroyed and osclock() < settleEnd do
+                        twait(0.05);
+                    end;
+                else
+                    self.skipUntil[cVal] = osclock() + 10;
+                end;
+            end;
+            return true;
+        end;
+        TreasureLib.UpdateESP = function(self)
+            local chests = self:GetChests();
+            if not chests then return; end;
+            local col = NodeColors.Treasure;
+            local seen = {};
+            for i = 1, #chests do
+                local chest = chests[i];
+                local cVal = chest and chest.ChestValue;
+                if cVal and cVal.Parent and not cVal.Value then
+                    local target = (chest.ChestModel and chest.ChestModel.Parent and chest.ChestModel) or self:GetChestPosPart(chest);
+                    if target and target.Parent then
+                        seen[target] = true;
+                        self.espTracked[target] = true;
+                        ESP.ESP("Treasure", target, {Color = col, Size = V3_ESP, Text = (chest.ChestData and chest.ChestData.Name) or "Treasure"});
+                    end;
+                end;
+            end;
+            for target in next, self.espTracked do
+                if not seen[target] then
+                    ESP.Remove("Treasure", target);
+                    self.espTracked[target] = nil;
+                end;
+            end;
+            ESP.Visible("Treasure", true);
+        end;
+
         local isAnyAutomation = function()
             local auto = Config.Automations;
             if not auto then return false; end;
@@ -1157,6 +1471,16 @@ return {
             local didWork, auto = false, Config.Automations;
             if auto.Mobs and auto.Mobs.AutoCollect == true then
                 if MobLib:RunStep(auto.Mobs) then
+                    didWork = true;
+                end;
+            end;
+            if auto.Eggs and auto.Eggs.AutoCollect == true then
+                if EggLib:RunStep(auto.Eggs) then
+                    didWork = true;
+                end;
+            end;
+            if auto.Treasure and auto.Treasure.AutoCollect == true then
+                if TreasureLib:RunStep(auto.Treasure) then
                     didWork = true;
                 end;
             end;
@@ -1211,6 +1535,12 @@ return {
             if auto.Mobs and auto.Mobs.ESP == true then
                 MobLib:UpdateESP();
             end;
+            if auto.Eggs and auto.Eggs.ESP == true then
+                EggLib:UpdateESP();
+            end;
+            if auto.Treasure and auto.Treasure.ESP == true then
+                TreasureLib:UpdateESP();
+            end;
             for i = 1, #NodeKeys do
                 local key = NodeKeys[i];
                 local nodeCfg = auto[key];
@@ -1248,6 +1578,111 @@ return {
             end;
         end);
 
+        local LevelLib = {
+            lastBondedDragon = nil;
+            ridingClass = nil;
+            bondExpRE = nil;
+            bondDragonRE = nil;
+            dragonsData = nil;
+        };
+        LevelLib.Init = function(self)
+            local rep = ReplicatedStorage:FindFirstChild("_replicationFolder");
+            if rep and not self.ridingClass then
+                local mod = rep:FindFirstChild("RidingRingClass");
+                if mod then
+                    local ok, cls = pcall(require, mod);
+                    if ok and cls then self.ridingClass = cls; end;
+                end;
+            end;
+            local sRem = selff:FindFirstChild("Remotes");
+            if sRem then self.bondExpRE = sRem:FindFirstChild("BondingExpRemote"); end;
+            local rRem = ReplicatedStorage:FindFirstChild("Remotes");
+            if rRem then
+                self.bondDragonRE = rRem:FindFirstChild("BondDragonRemote");
+            end;
+            local pGui = selff:FindFirstChild("PlayerGui");
+            local pdGui = pGui and pGui:FindFirstChild("PlayerDataGui");
+            local pData = pdGui and pdGui:FindFirstChild("Data");
+            self.dragonsData = pData and pData:FindFirstChild("Dragons");
+        end;
+        LevelLib.GetDragonDataValue = function(self, dragon)
+            if not (self.dragonsData and self.dragonsData.Parent) then
+                local pGui = selff:FindFirstChild("PlayerGui");
+                local pdGui = pGui and pGui:FindFirstChild("PlayerDataGui");
+                local pData = pdGui and pdGui:FindFirstChild("Data");
+                self.dragonsData = pData and pData:FindFirstChild("Dragons");
+            end;
+            return self.dragonsData and self.dragonsData:FindFirstChild(dragon.Name) or nil;
+        end;
+        LevelLib.StopBond = function(self)
+            if self.lastBondedDragon and self.bondDragonRE and self.bondDragonRE.Parent then
+                pcall(self.bondDragonRE.FireServer, self.bondDragonRE, self.lastBondedDragon, "Happy");
+            end;
+            self.lastBondedDragon = nil;
+        end;
+        LevelLib.RunBond = function(self, dragon)
+            if not (self.bondExpRE and self.bondExpRE.Parent) then return; end;
+            local dVal = self:GetDragonDataValue(dragon);
+            if not dVal then return; end;
+            if self.lastBondedDragon ~= dVal and self.bondDragonRE and self.bondDragonRE.Parent then
+                self:StopBond();
+                self.bondDragonRE:FireServer(dVal);
+                self.lastBondedDragon = dVal;
+                twait(0.05);
+            end;
+            self.bondExpRE:FireServer(dVal, "Happy");
+        end;
+        LevelLib.RunRiding = function(self, dragon, lvlCfg)
+            if not self.ridingClass or type(self.ridingClass.GetClosest) ~= "function" then return false; end;
+            local primary = dragon.PrimaryPart;
+            if not (primary and primary.Parent) then return false; end;
+            local mode = (lvlCfg and lvlCfg.RidingMode) or "Flying";
+            local ring = self.ridingClass.GetClosest(mode);
+            if not (ring and ring.Position) then return false; end;
+            if mode == "Flying" then
+                DragonLib:EnsureFlying(dragon);
+            else
+                local d = DragonLib:Resolve(dragon);
+                if d.flying and d.flying.Value and d.flyRE then
+                    d.flyRE:FireServer(false);
+                end;
+            end;
+            dragon:PivotTo(CF(ring.Position));
+            if ring._onTouched then
+                pcall(ring._onTouched, ring, primary);
+            end;
+            return true;
+        end;
+
+        CoruTask.New("Unified-Leveling", function()
+            while true do
+                local lvlCfg = Config.Automations and Config.Automations.Level;
+                if CoruTask.CoreDestroyed or not (lvlCfg and (lvlCfg.Bond or lvlCfg.Riding)) then
+                    LevelLib:StopBond();
+                    CoruTask.Close("Unified-Leveling");
+                    continue;
+                end;
+                local dragon = DragonLib:GetDragon();
+                if not dragon then
+                    LevelLib:StopBond();
+                    twait(0.3);
+                    continue;
+                end;
+                if lvlCfg.Bond then
+                    local ok, err = pcall(LevelLib.RunBond, LevelLib, dragon);
+                    if not ok then warn("[Unified-Leveling/Bond]", err); end;
+                else
+                    LevelLib:StopBond();
+                end;
+                local didRide = false;
+                if lvlCfg.Riding then
+                    local ok, res = pcall(LevelLib.RunRiding, LevelLib, dragon, lvlCfg);
+                    if ok then didRide = res == true; else warn("[Unified-Leveling/Riding]", res); end;
+                end;
+                twait(didRide and 0.05 or 0.15);
+            end;
+        end);
+
         Client:AddOnCharacter(function(_, char)
             DragonStats:AttachCharacter(char);
         end);
@@ -1255,6 +1690,7 @@ return {
         Client:AddOnCleanup(function()
             GG._DA_GodmodeActive = false;
             FishLib:Stop();
+            LevelLib:StopBond();
             local dragon = DragonLib:GetDragon(true);
             if dragon then DragonLib:SetBreath(dragon, false); end;
             DragonStats:Cleanup();
@@ -1359,6 +1795,49 @@ return {
                     else
                         ESP.Visible("BoneMeal", false);
                     end;
+                end};
+            };
+            Eggs = {
+                {type = "Toggle", EN = "Auto Collect Eggs", EN2 = "Fly to nearby egg nests and collect them (skips 10/10 full egg types).", TH1 = "เก็บไข่อัตโนมัติ", TH2 = "บินไปเก็บไข่อัตโนมัติ (ข้ามชนิดที่ครบ 10/10 แล้ว)", VN1 = "Tự động nhặt trứng", VN2 = "Bay đến các ổ trứng gần đó và nhặt (bỏ qua loại đã đủ 10/10).", Path = "AutoCollect", Indicator = "Auto Collect Eggs", Callback = function(state)
+                    if state then
+                        CoruTask.Handle("Shared-Automation");
+                    end;
+                end};
+                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while collecting eggs (max 300).", TH1 = "ความเร็วในการบิน", TH2 = "ความเร็วในการบินขณะเก็บไข่ (สูงสุด 300)", VN1 = "Tốc độ bay", VN2 = "Tốc độ bay khi nhặt trứng (tối đa 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
+                {type = "Toggle", EN = "Eggs ESP", EN2 = "Highlight active egg nests.", TH1 = "ESP ไข่", TH2 = "แสดงตำแหน่งรังไข่ที่ยังไม่ถูกเก็บ", VN1 = "ESP Trứng", VN2 = "Đánh dấu các ổ trứng đang hoạt động.", Path = "ESP", Indicator = "Eggs ESP", Callback = function(state)
+                    if state then
+                        CoruTask.Handle("Shared-ESP");
+                    else
+                        ESP.Visible("Eggs", false);
+                    end;
+                end};
+            };
+            Treasure = {
+                {type = "Toggle", EN = "Auto Collect Treasures", EN2 = "Fly to nearby treasure chests, unlock them, and collect drops.", TH1 = "เก็บสมบัติอัตโนมัติ", TH2 = "บินไปเปิดหีบสมบัติและเก็บของดรอปอัตโนมัติ", VN1 = "Tự động nhặt kho báu", VN2 = "Bay đến rương kho báu gần đó, mở khóa và nhặt vật phẩm rơi.", Path = "AutoCollect", Indicator = "Auto Collect Treasures", Callback = function(state)
+                    if state then
+                        CoruTask.Handle("Shared-Automation");
+                    end;
+                end};
+                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while collecting treasures (max 300).", TH1 = "ความเร็วในการบิน", TH2 = "ความเร็วในการบินขณะเก็บสมบัติ (สูงสุด 300)", VN1 = "Tốc độ bay", VN2 = "Tốc độ bay khi nhặt kho báu (tối đa 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
+                {type = "Toggle", EN = "Treasures ESP", EN2 = "Highlight active treasure chests.", TH1 = "ESP สมบัติ", TH2 = "แสดงตำแหน่งหีบสมบัติที่ยังไม่ถูกเปิด", VN1 = "ESP Kho báu", VN2 = "Đánh dấu các rương kho báu đang hoạt động.", Path = "ESP", Indicator = "Treasures ESP", Callback = function(state)
+                    if state then
+                        CoruTask.Handle("Shared-ESP");
+                    else
+                        ESP.Visible("Treasure", false);
+                    end;
+                end};
+            };
+            Level = {
+                {type = "Toggle", EN = "Auto Bond", EN2 = "Automatically bond with your current dragon for Bond EXP (no petting mode required).", TH1 = "เพิ่มความผูกพันอัตโนมัติ", TH2 = "เพิ่มค่าความผูกพันกับมังกรอัตโนมัติ (ไม่ต้องเข้าโหมดลูบหัว)", VN1 = "Tự động gắn kết", VN2 = "Tự động tăng điểm gắn kết với rồng hiện tại (không cần vào chế độ vuốt ve).", Path = "Bond", Indicator = "Auto Bond", Callback = function(state)
+                    if state then
+                        CoruTask.Handle("Unified-Leveling");
+                    else
+                        LevelLib:StopBond();
+                    end;
+                end};
+                {type = "Dropdown", EN = "Riding Mode", EN2 = "Select ring type for Auto Riding.", TH1 = "โหมดการขี่", TH2 = "เลือกประเภทวงแหวนสำหรับขี่อัตโนมัติ", VN1 = "Chế độ cưỡi", VN2 = "Chọn loại vòng cho Tự động cưỡi.", Values = {"Flying", "Ground"}, Path = "RidingMode"};
+                {type = "Toggle", EN = "Auto Riding", EN2 = "Instantly teleport through riding rings for Riding EXP.", TH1 = "เพิ่มระดับการขี่อัตโนมัติ", TH2 = "วาปผ่านวงแหวนอัตโนมัติเพื่อเพิ่มค่า Riding", VN1 = "Tự động cưỡi", VN2 = "Tự động dịch chuyển qua vòng cưỡi để nhận EXP Riding.", Path = "Riding", Indicator = "Auto Riding", Callback = function(state)
+                    if state then CoruTask.Handle("Unified-Leveling"); end;
                 end};
             };
             Core = {
@@ -1482,6 +1961,11 @@ return {
             if Config.Automations.Fish.FlySpeed == nil then Config.Automations.Fish.FlySpeed = 300; end;
             Config.Automations.Fish.FlySpeed = mclamp(Config.Automations.Fish.FlySpeed, 50, 300);
 
+            Config.Automations.Level = Config.Automations.Level or {};
+            if Config.Automations.Level.Bond == nil then Config.Automations.Level.Bond = false; end;
+            if Config.Automations.Level.Riding == nil then Config.Automations.Level.Riding = false; end;
+            if Config.Automations.Level.RidingMode == nil then Config.Automations.Level.RidingMode = "Flying"; end;
+
             for i = 1, #AutoKeys do
                 local key = AutoKeys[i];
                 local tbl = Config.Automations[key];
@@ -1509,7 +1993,7 @@ return {
 
             Window = Windy:CreateWindow({
                 Title = "Dragon Adventure";
-                Author = "-# TTJYStudioERA@1235188606#1.1 #-";
+                Author = "-# TTJYStudioERA@1235188606#1.6 #-";
                 Folder = "TTJYStudio";
                 Size = UDim2.new(0, 620, 0, 480);
                 MinSize = Vector2.new(560, 350);
@@ -1555,11 +2039,14 @@ return {
             };
             
             local VAutomations = {
+                Level = Tabs.VAutomation:Tab({Title = "Leveling", Icon = "star"});
                 Fish = Tabs.VAutomation:Tab({Title = "Fishing", Icon = "fish"});
                 Mobs = Tabs.VAutomation:Tab({Title = "Mobs", Icon = "swords"});
                 Food = Tabs.VAutomation:Tab({Title = "Food", Icon = "apple"});
                 Resources = Tabs.VAutomation:Tab({Title = "Resources", Icon = "pickaxe"});
                 BoneMeal = Tabs.VAutomation:Tab({Title = "Bone Meal", Icon = "bone"});
+                Eggs = Tabs.VAutomation:Tab({Title = "Eggs", Icon = "egg"});
+                Treasure = Tabs.VAutomation:Tab({Title = "Treasures", Icon = "gem"});
             };
 
             local VEvents = {
@@ -1576,11 +2063,14 @@ return {
             Windy:CreateComponent(Tabs.Welcome, AutoData.Welcome);
             Windy:CreateComponent(VClients.Client, AutoData.Clients, "Client");
             Windy:CreateComponent(VClients.Dragon, AutoData.Dragon, "Dragon");
+            Windy:CreateComponent(VAutomations.Level, AutoData.Level, "Automations/Level");
             Windy:CreateComponent(VAutomations.Fish, AutoData.Fish, "Automations/Fish");
             Windy:CreateComponent(VAutomations.Mobs, AutoData.Mobs, "Automations/Mobs");
             Windy:CreateComponent(VAutomations.Food, AutoData.Food, "Automations/Food");
             Windy:CreateComponent(VAutomations.Resources, AutoData.Resources, "Automations/Resources");
             Windy:CreateComponent(VAutomations.BoneMeal, AutoData.BoneMeal, "Automations/BoneMeal");
+            Windy:CreateComponent(VAutomations.Eggs, AutoData.Eggs, "Automations/Eggs");
+            Windy:CreateComponent(VAutomations.Treasure, AutoData.Treasure, "Automations/Treasure");
             Windy:CreateGroupComponent(VSettings.CoreBHVR, {AutoData.Core[1]}, "Core");
             Windy:CreateGroupComponent(VSettings.CoreBHVR, {AutoData.Core[2]});
             Windy:CreateGroupComponent(VSettings.ESPBHVR, AutoData.ESP, "ESP");
@@ -1629,6 +2119,12 @@ return {
             MobLib:Init();
             FishLib:Init();
             CombatLib:Init();
+            LevelLib:Init();
+            EggLib:Init();
+            TreasureLib:Init();
+            if Config.Automations.Level and (Config.Automations.Level.Bond or Config.Automations.Level.Riding) then
+                CoruTask.Handle("Unified-Leveling");
+            end;
             if Config.Automations.Fish and Config.Automations.Fish.AutoFish then
                 CoruTask.Handle("Unified-Fishing");
             end;
