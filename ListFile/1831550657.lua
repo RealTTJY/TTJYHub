@@ -25,6 +25,7 @@ local fromRGB = Color3.fromRGB;
 local ReplicatedStorage = game:GetService("ReplicatedStorage");
 local Lighting = game:GetService("Lighting");
 local Players = game:GetService("Players");
+local RunService = game:GetService("RunService");
 local Stats = game:GetService("Stats");
 local Workspace = game:GetService("Workspace");
 
@@ -86,18 +87,20 @@ local GetFiles = function(Folder, Read)
 end;
 
 return {
-    Version = "TTJYStudioERA@1831550657#1.4";
+    Version = "TTJYStudioERA@1831550657#1.5";
     Function = function(rxsa,...)
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.0");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
         local ESPLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/ESP.lua", "ESP.lua", "TTJYStudioERA@ESP#1.0");
         local QuestLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/CoSQuest.lua", "CoSQuest.lua", "TTJYStudioERA@CoSQuest#1.1");
+        local CoSMasLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/CoSMas.lua", "CoSMas.lua", "TTJYStudioERA@CoSMas#1.0");
         local WindyLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "UILibrary/Windy.lua", "Windy.lua", "Windy1.7.0");
 
         local CoruTask = CoruLib();
         local Client = ClientLib({Config = Config, CoruTask = CoruTask, AllowNoHumanoid = true});
         local ESP = ESPLib({Config = Config, Method = Config.Loader and Config.Loader.ESPMode});
         local Quest = QuestLib({Config = Config, CoruTask = CoruTask, Client = Client});
+        local CoSMas = CoSMasLib({Config = Config, CoruTask = CoruTask, Client = Client});
         local Windy, Window, CurrentConfig = nil, nil, "DefaultUniversal";
 
         GG.ESPF_ChangeMode = ESP.Method;
@@ -121,6 +124,13 @@ return {
 
         local selff = Client.Player;
         local PSG = WaitForChild(selff, "PlayerGui", 9e9);
+        local PSS = WaitForChild(selff, "PlayerScripts", 9e9);
+        local ControlModule = require(WaitForChild(WaitForChild(PSS, "PlayerModule", 9e9), "ControlModule", 9e9));
+        local VoidPart = Instance.new("Part");
+        VoidPart.Anchored = true;
+        VoidPart.Transparency = 1;
+        VoidPart.CanCollide = false;
+        local origGravity = Workspace.Gravity;
         local DataPing = Stats.Network.ServerStatsItem["Data Ping"];
         local Ping = 0.1;
         local hookfn = hookfunction or replaceclosure or hookfunc;
@@ -1052,20 +1062,62 @@ return {
                 if v >= 0 and v < 5 then Ping = v; end;
             end;
         end);
+        Client:AddOnHeartbeat(function(_, delta)
+            local char = Client.Char;
+            local cam = Workspace.CurrentCamera;
+            if Config.Client.EnableTeleportWalk and char and char.Parent and cam and cam.Parent then
+                local dir = ControlModule:GetMoveVector();
+                if dir.Magnitude > 0 then
+                    local moveDir = cam.CFrame.LookVector * -dir.Z + cam.CFrame.RightVector * dir.X;
+                    char:TranslateBy(moveDir * (Config.Client.TeleportWalkSpeed or 1) * delta * 10);
+                end;
+            end;
+        end);
         Client:AddOnCharacter(function(_, char)
             Util.AttachCharacter(char);
         end);
         Client:AddOnCleanup(function()
             if State.SkyPart then State.SkyPart:Destroy(); State.SkyPart = nil; end;
+            RunService:Set3dRenderingEnabled(true);
+            Workspace.Gravity = origGravity;
+            local cam = Workspace.CurrentCamera;
+            if cam and cam.CameraSubject == VoidPart then
+                cam.CameraSubject = FindFirstChild(cam, "CameraPart") or (Client.Root and Client.Root.Parent and Client.Root) or nil;
+            end;
             ESP.Cleanup();
         end);
 
-        Client.AutoData[11] = nil;
-        Client.AutoData[12] = nil;
-
         local AutoData = {
             Welcome = GG.WelcomeExport();
-            Clients = Client.AutoData;
+            Clients = {
+                {type = "Button", EN = "No Fog", EN2 = "Remove fog and atmosphere.", TH1 = "ปิดหมอก", TH2 = "ลบหมอกและบรรยากาศ", VN1 = "Tắt sương mù", VN2 = "Xóa sương mù và hiệu ứng khí quyển.", Callback = function()
+                    for _, v in ipairs(Lighting:GetDescendants()) do
+                        if v:IsA("Atmosphere") then
+                            v:Destroy();
+                        end;
+                    end;
+                    Lighting.FogEnd = 100000;
+                end};
+                {type = "Toggle", EN = "No Render", EN2 = "Change camera subject and disable 3D rendering.", TH1 = "ปิดการ Render", TH2 = "เปลี่ยนกล้องและปิดการ Render 3D", VN1 = "Tắt Render", VN2 = "Đổi camera và tắt kết xuất 3D.", Path = "NoRender", Indicator = "No Render", Callback = function(state)
+                    RunService:Set3dRenderingEnabled(not state);
+                    local cam = Workspace.CurrentCamera;
+                    if cam then
+                        cam.CameraSubject = state and VoidPart or (FindFirstChild(cam, "CameraPart") or (Client.Root and Client.Root.Parent and Client.Root) or nil);
+                    end;
+                end};
+                {type = "Toggle", EN = "Full Bright", EN2 = "Make the game brighter and easier to see.", TH1 = "แมพสว่าง", TH2 = "ทำให้แมพสว่างขึ้นและมองเห็นง่ายขึ้น", VN1 = "Sáng toàn map", VN2 = "Làm bản đồ sáng hơn và dễ nhìn hơn.", Path = "FullBright", Indicator = "Full Bright", Callback = function(state)
+                    Client.Actions.ApplyFullBright(state);
+                end};
+                {type = "Toggle", EN = "Float", EN2 = "Make your creature float in the air.", TH1 = "ลอย", TH2 = "ทำให้ตัวละครเดินบนอากาศได้", VN1 = "Đi trên không", VN2 = "Giúp sinh vật lơ lửng trên không.", Path = "Float", Indicator = "Float", Callback = function(state)
+                    if not state then Client.FloatPart.Parent = nil; end;
+                end};
+                {type = "Space"}; {type = "Divider"}; {type = "Space"};
+                {type = "Slider", EN = "Teleport Walk Speed", EN2 = "Change the speed of teleport walk.", TH1 = "ความเร็วในการเดินแบบวาร์ป", TH2 = "ปรับความเร็วในการเดินแบบวาร์ป", VN1 = "Tốc độ Teleport Walk", VN2 = "Điều chỉnh tốc độ đi bộ dịch chuyển.", Value = {Min = 1, Max = 50}, Path = "TeleportWalkSpeed"};
+                {type = "Toggle", EN = "Enable Teleport Walk", EN2 = "Enable teleport walk for creature.", TH1 = "เปิดใช้งานเดินแบบวาร์ป", TH2 = "เปิดใช้งานเดินโดยการวาร์ปไปเรื่อยๆ", VN1 = "Bật Teleport Walk", VN2 = "Bật đi bộ dịch chuyển cho sinh vật.", Path = "EnableTeleportWalk", Indicator = "Teleport Walk"};
+                {type = "Slider", EN = "Gravity", EN2 = "Change the workspace gravity.", TH1 = "แรงโน้มถ่วง", TH2 = "ปรับแรงโน้มถ่วงของแมพ", VN1 = "Trọng lực", VN2 = "Thay đổi trọng lực của thế giới.", Value = {Min = 0, Max = 192.8}, Step = 0.4, Path = "Gravity", Callback = function(value)
+                    Workspace.Gravity = value;
+                end};
+            };
             Creature = {
                 {type = "Dropdown", EN = "Select Food", EN2 = "Select food type to auto eat.", TH1 = "เลือกอาหาร", TH2 = "เลือกประเภทอาหารที่จะกิน", VN1 = "Chọn thức ăn", VN2 = "Chọn loại thức ăn để tự động ăn.", Path = "Life/SelectFood", Values = FoodList};
                 {type = "Toggle", EN = "Auto Eat", EN2 = "Teleport & eat selected food when hungry.", TH1 = "ออโต้กิน", TH2 = "วาปและกินอาหารอัตโนมัติ", VN1 = "Tự động ăn", VN2 = "Dịch chuyển và ăn thức ăn đã chọn khi đói.", Path = "Life/AutoEat", Indicator = "Auto Eat", Callback = function(state)
@@ -1360,7 +1412,10 @@ return {
             ESP.Method(Config.ESP.Mode);
 
             Client:InitConfig();
+            if Config.Client.NoRender == nil then Config.Client.NoRender = false; end;
+            if Config.Client.Gravity == nil then Config.Client.Gravity = origGravity; end;
             Quest:InitConfig();
+            CoSMas:InitConfig();
         end;
 
         local LSecureUI = function()
@@ -1369,7 +1424,7 @@ return {
 
             Window = Windy:CreateWindow({
                 Title = "Creatures of Sonaria";
-                Author = "-# TTJYStudioERA@1831550657#1.0 #-";
+                Author = "-# TTJYStudioERA@1831550657#1.5 #-";
                 Folder = "TTJYStudio";
                 Size = UDim2.new(0, 620, 0, 480);
                 MinSize = Vector2.new(560, 350);
@@ -1404,6 +1459,7 @@ return {
                 Welcome = Window:Tab({Title = "Welcome", Icon = "smile"});
                 VClients = Window:Section({Title = "Players", Icon = "layers", Opened = false});
                 VAutomation = Window:Section({Title = "Automations", Icon = "layers", Opened = false});
+                VEvents = Window:Section({Title = "Events", Icon = "sparkles", Opened = false});
                 LastDiv = Window:Divider();
                 VSettings = Window:Section({Title = "Settings", Icon = "layers", Opened = false});
             };
@@ -1422,6 +1478,10 @@ return {
                 ESP = Tabs.VAutomation:Tab({Title = "ESP", Icon = "eye"});
             };
 
+            local VEvents = {
+                Christmas = Tabs.VEvents:Tab({Title = "Christmas", Icon = "gift"});
+            };
+
             local VSettings = {
                 CoreBHVR = Tabs.VSettings:Tab({Title = "Core Settings", Icon = "settings", IconColor = Color3.fromHex("#ff003c")});
                 ESPBHVR = Tabs.VSettings:Tab({Title = "ESP Settings", Icon = "settings", IconColor = Color3.fromHex("#001aff")});
@@ -1437,6 +1497,7 @@ return {
             Windy:CreateComponent(VAutomations.AutoQuest, Quest.AutoData, "AutoQuest");
             Windy:CreateComponent(VAutomations.Teleport, AutoData.Teleport, "Teleport");
             Windy:CreateComponent(VAutomations.ESP, AutoData.ESPTab, "ESP");
+            Windy:CreateComponent(VEvents.Christmas, CoSMas.AutoData, "Christmas");
             Windy:CreateGroupComponent(VSettings.CoreBHVR, {AutoData.Core[1]}, "Core");
             Windy:CreateGroupComponent(VSettings.CoreBHVR, {AutoData.Core[2]});
             Windy:CreateGroupComponent(VSettings.ESPBHVR, AutoData.ESP, "ESP");
@@ -1499,7 +1560,14 @@ return {
             Util.ShrineValidate();
             Util.InitHooks();
             Client:Start(Windy);
+            Workspace.Gravity = Config.Client.Gravity or origGravity;
+            if Config.Client.NoRender then
+                RunService:Set3dRenderingEnabled(false);
+                local cam = Workspace.CurrentCamera;
+                if cam then cam.CameraSubject = VoidPart; end;
+            end;
             Quest:Bind({Util = Util, RE = RE, Mods = Mods, Nodes = Nodes, State = State});
+            CoSMas:Bind({Util = Util, RE = RE, Mods = Mods, Nodes = Nodes, State = State});
             if Client.Char and Client.Char.Parent then
                 Util.AttachCharacter(Client.Char);
             end;
@@ -1518,6 +1586,9 @@ return {
             end;
             if Config.AutoQuest and (Config.AutoQuest.Enabled or Config.AutoQuest.AutoSkipTutorial) and rxsa==201 then
                 CoruTask.Handle("CoS-Quest");
+            end;
+            if CoSMas.IsActive() then
+                CoruTask.Handle("CoSMas-Loop");
             end;
 
             if GG.LoadingSignal then GG.LoadingSignal:Fire(100); end;
