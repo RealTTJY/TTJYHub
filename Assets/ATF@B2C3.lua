@@ -348,18 +348,21 @@ local StartATF = function(Loader)
                 pcall(function()
                     local hitbox = FindFirstChild(GrinDemon, "Hitbox") or GrinDemonHRP;
                     if hitbox and hitbox.Position.Y > 30 and mazeDoors then
-                        while IsActive() and hitbox.Position.Y > 30 do
-                            local doors = GetChildren(mazeDoors);
-                            for i = 1, #doors do
-                                local main = FindFirstChild(doors[i], "MAIN");
-                                local prox = main and FindFirstChild(main, "ProximityPrompt");
-                                if prox and (main.Position - S1_STUCK_DOOR_POS).Magnitude <= 23 then
-                                    PivotCharacter(main.CFrame);
-                                    twait(0.3);
-                                    SafeFirePrompt(prox, 1);
-                                    break;
-                                end;
+                        local doors = GetChildren(mazeDoors);
+                        for i = 1, #doors do
+                            local door = doors[i];
+                            local main = FindFirstChild(door, "MAIN");
+                            local prox = main and FindFirstChild(main, "ProximityPrompt");
+                            local isOpen = (GetAttribute(door, "Open") == true) or (prox and prox.ActionText == "Close");
+                            if prox and not isOpen and (main.Position - S1_STUCK_DOOR_POS).Magnitude <= 23 then
+                                PivotCharacter(main.CFrame);
+                                twait(0.3);
+                                SafeFirePrompt(prox, 1);
+                                break;
                             end;
+                        end;
+                        local waitStart = osclock();
+                        while IsActive() and hitbox.Position.Y > 30 and (osclock() - waitStart) < 6 do
                             twait(0.3);
                         end;
                     end;
@@ -494,13 +497,11 @@ local StartATF = function(Loader)
     end;
     if not IsActive() then return; end;
 
-    Functions:B2C3Func("Train");
-    twait(0.3);
-    ClearFatherUIs(CamScript);
-
     local teleStart = WaitChild(GhostTrain, "TeleportStart");
     while IsActive() and teleStart and not FindFirstChild(GhostTrain, "TeleportEnd") do
         ClearFatherUIs(CamScript);
+        Functions:B2C3Func("Train");
+        twait(0.2);
         PivotCharacter(teleStart.CFrame);
         twait(0.5);
     end;
