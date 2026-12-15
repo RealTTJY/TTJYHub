@@ -1,5 +1,5 @@
 return {
-    Version = "TTJYStudioERA@DAMas#1.1";
+    Version = "TTJYStudioERA@DAMas#1.2";
     Function = function(ctx)
         ctx = ctx or {};
         local ReplicatedStorage = game:GetService("ReplicatedStorage");
@@ -462,50 +462,147 @@ return {
 
         local function fireGuiClick(btn)
             if not btn then return; end;
+            local target = btn:FindFirstChild("UpperLabel") or btn;
             if firesignal then
-                pcall(firesignal, btn.MouseButton1Click);
+                pcall(firesignal, target.MouseButton1Click);
                 return;
             end;
             if getconnections then
-                for _, conn in next, getconnections(btn.MouseButton1Click) do
+                for _, conn in next, getconnections(target.MouseButton1Click) do
                     pcall(conn.Fire, conn);
                 end;
             end;
         end;
 
-        local function setupAutoClaimReward()
-            if rewardHooked then return; end;
-            local pg = LocalPlayer and LocalPlayer:FindFirstChild("PlayerGui");
-            local mg = pg and pg:FindFirstChild("MinigamesGui");
-            local rewardFrame = mg and mg:FindFirstChild("RewardFrame");
-            local rewardsFrame = rewardFrame and rewardFrame:FindFirstChild("RewardsFrame");
-            if not rewardsFrame then return; end;
-            rewardHooked = true;
+        local rewardWatchers = {};
 
-            local function handleRewardChild(v)
-                if not anyEnabled() or (CoruTask and CoruTask.CoreDestroyed) then return; end;
-                task.delay(0.8 + getPing(), function()
-                    if not anyEnabled() or (CoruTask and CoruTask.CoreDestroyed) then return; end;
-                    if v and v.Parent and v:IsA("ImageButton") and v.Visible then
-                        local claimBtn = v:FindFirstChild("ClaimButton");
-                        if claimBtn and claimBtn.Visible then
-                            fireGuiClick(claimBtn:FindFirstChild("UpperLabel") or claimBtn);
+        local function getContainerCards(rewardsFrame, slotWrapped)
+            local list = {};
+            if not rewardsFrame then return list; end;
+            for _, child in ipairs(rewardsFrame:GetChildren()) do
+                if slotWrapped then
+                    if child:IsA("Frame") and child.Visible then
+                        for _, sub in ipairs(child:GetChildren()) do
+                            if sub:IsA("ImageButton") and sub.Visible then
+                                tinsert(list, sub);
+                            end;
                         end;
                     end;
-                    task.delay(0.8 + getPing(), function()
-                        if not rewardFrame.Visible then return; end;
-                        local closeBtn = rewardFrame:FindFirstChild("CloseButton");
-                        if closeBtn and closeBtn.Visible then
-                            fireGuiClick(closeBtn:FindFirstChild("UpperLabel") or closeBtn);
+                else
+                    if child:IsA("ImageButton") and child.Visible then
+                        tinsert(list, child);
+                    end;
+                end;
+            end;
+            return list;
+        end;
+
+        local function isCardUnclaimed(card)
+            if not (card and card.Parent and card.Visible) then return false; end;
+            local claimBtn = card:FindFirstChild("ClaimButton");
+            local claimedLbl = card:FindFirstChild("ClaimedLabel");
+            if claimedLbl and claimedLbl.Visible then return false; end;
+            return claimBtn ~= nil and claimBtn.Visible;
+        end;
+
+        local function watchRewardContainer(container, closeName, slotWrapped)
+            if not container or rewardWatchers[container] then return; end;
+            local rewardsFrame = container:FindFirstChild("RewardsFrame");
+            if not rewardsFrame then return; end;
+            rewardWatchers[container] = {busy = false};
+
+            local function processRewards()
+                local state = rewardWatchers[container];
+                if state.busy or not anyEnabled() or (CoruTask and CoruTask.CoreDestroyed) then return; end;
+                local cards = getContainerCards(rewardsFrame, slotWrapped);
+                if #cards == 0 then return; end;
+                state.busy = true;
+
+                task.spawn(function()
+                    local ping = getPing();
+                    twait(0.85 + ping);
+
+                    if anyEnabled() and not (CoruTask and CoruTask.CoreDestroyed) then
+                        local passCards = getContainerCards(rewardsFrame, slotWrapped);
+                        for i = 1, #passCards do
+                            local card = passCards[i];
+                            if isCardUnclaimed(card) then
+                                fireGuiClick(card:FindFirstChild("ClaimButton"));
+                                twait(0.18 + ping);
+                            end;
                         end;
-                    end);
+
+                        local deadline = os.clock() + 5;
+                        while os.clock() < deadline and anyEnabled() and not (CoruTask and CoruTask.CoreDestroyed) do
+                            local pending = false;
+                            local remCards = getContainerCards(rewardsFrame, slotWrapped);
+                            for i = 1, #remCards do
+                                if isCardUnclaimed(remCards[i]) then
+                                    pending = true;
+                                    break;
+                                end;
+                            end;
+                            local closeBtn = container:FindFirstChild(closeName);
+                            if not pending and (slotWrapped or (closeBtn and closeBtn.Visible)) then
+                                break;
+                            end;
+                            twait(0.15);
+                        end;
+
+                        if anyEnabled() and not (CoruTask and CoruTask.CoreDestroyed) then
+                            local closeBtn = container:FindFirstChild(closeName);
+                            if closeBtn and closeBtn.Visible then
+                                fireGuiClick(closeBtn);
+                                twait(0.35 + ping);
+                            end;
+                            local MRC = getSonarModule("MinigameRewardClient");
+                            if MRC and type(MRC.End) == "function" then
+                                local remCards = getContainerCards(rewardsFrame, slotWrapped);
+                                if #remCards > 0 and container.Visible then
+                                    pcall(MRC.End);
+                                end;
+                            end;
+                        end;
+                    end;
+
+                    state.busy = false;
                 end);
             end;
 
-            rewardsFrame.ChildAdded:Connect(handleRewardChild);
-            for _, child in ipairs(rewardsFrame:GetChildren()) do
-                handleRewardChild(child);
+            rewardsFrame.ChildAdded:Connect(function(child)
+                if child:IsA("GuiObject") then
+                    processRewards();
+                end;
+            end);
+
+            if #getContainerCards(rewardsFrame, slotWrapped) > 0 then
+                processRewards();
             end;
+        end;
+
+        local function setupAutoClaimReward()
+            local pg = LocalPlayer and LocalPlayer:FindFirstChild("PlayerGui");
+            if not pg then return; end;
+
+            local lc = pg:FindFirstChild("LootCardsGui");
+            local lootFrame = lc and lc:FindFirstChild("LootFrame");
+            if lootFrame then
+                watchRewardContainer(lootFrame, "LeaveButton", true);
+            end;
+
+            local mg = pg:FindFirstChild("MinigamesGui");
+            if mg then
+                local rewardFrame = mg:FindFirstChild("RewardFrame");
+                if rewardFrame then
+                    watchRewardContainer(rewardFrame, "CloseButton", false);
+                end;
+                local lbFrame = mg:FindFirstChild("LeaderboardRewardFrame");
+                if lbFrame then
+                    watchRewardContainer(lbFrame, "CloseButton", false);
+                end;
+            end;
+
+            rewardHooked = true;
         end;
 
         local function ensureScheduler()
