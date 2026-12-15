@@ -700,7 +700,7 @@ local StartATF = function(Loader)
 end;
 
 return {
-    Version = "TTJYStudioERA@ATFB2C3#1.0";
+    Version = "TTJYStudioERA@ATFB2C3#1.1";
     Function = function()
         return {
             Start = StartATF;
