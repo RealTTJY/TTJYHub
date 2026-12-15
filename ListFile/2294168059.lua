@@ -158,7 +158,7 @@ local ScriptData = {
 };
 
 return {
-    Version = "TTJYStudioERA@2294168059#1.1";
+    Version = "TTJYStudioERA@2294168059#1.2";
     Function = function(...)
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.0");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
@@ -329,7 +329,7 @@ return {
             twait(afterTime or 0);
         end;
         Functions.GetPing = function()
-            retur n DataPing:GetValue() / 1000;
+            return DataPing:GetValue() / 1000;
         end;
         Functions.GameValidate = function(self)
             local char = getChar();
