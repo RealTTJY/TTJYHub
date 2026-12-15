@@ -885,7 +885,7 @@ local FreeLoad, KeyLoad = {
     };
     [10774764208] = {
         File = "10774764208";
-        Version = "TTJYStudioERA@10774764208#1.2";
+        Version = "TTJYStudioERA@10774764208#1.3";
     };
 };
 
