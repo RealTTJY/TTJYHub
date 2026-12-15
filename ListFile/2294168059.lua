@@ -158,14 +158,14 @@ local ScriptData = {
 };
 
 return {
-    Version = "TTJYStudioERA@2294168059#1.2";
+    Version = "TTJYStudioERA@2294168059#1.3";
     Function = function(...)
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.0");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
         local ESPLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/ESP.lua", "ESP.lua", "TTJYStudioERA@ESP#1.0");
         local WindyLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "UILibrary/Windy.lua", "Windy.lua", "Windy1.7.0");
         local PaintingsLib = (PlaceId == 96354063422506) and LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/Paintings.lua", "Paintings.lua", "TTJYStudioERA@Paintings#1.0") or nil;
-        local ATFB2C3Lib = (PlaceId == 15962819441) and LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/ATF@B2C3.lua", "ATF@B2C3.lua", "TTJYStudioERA@ATFB2C3#1.0") or nil;
+        local ATFB2C3Lib = (PlaceId == 15962819441) and LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/ATF@B2C3.lua", "ATF@B2C3.lua", "TTJYStudioERA@ATFB2C3#1.1") or nil;
 
         local CoruTask = CoruLib();
         local Client = ClientLib({Config = Config, CoruTask = CoruTask});
@@ -506,7 +506,7 @@ return {
         Functions.RunATFB2C3 = function(self)
             if self.ATFB2C3Running or Chapter ~= "B2C3" then return; end;
             if not self.ATFB2C3 then
-                local lib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/ATF@B2C3.lua", "ATF@B2C3.lua", "TTJYStudioERA@ATFB2C3#1.0", false, true);
+                local lib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/ATF@B2C3.lua", "ATF@B2C3.lua", "TTJYStudioERA@ATFB2C3#1.1", false, true);
                 local data = lib and lib() or nil;
                 self.ATFB2C3 = data and data.Start or nil;
                 self.ATFB2C3Stop = data and data.Stop or nil;
@@ -4203,7 +4203,7 @@ return {
 
             Window = Windy:CreateWindow({
                 Title = "The Mimic";
-                Author = "-# TTJYStudioERA@2294168059#1.1 #-";
+                Author = "-# TTJYStudioERA@2294168059#1.3 #-";
                 Folder = "TTJYStudio";
                 Size = UDim2.new(0, 620, 0, 480);
                 MinSize = Vector2.new(560, 350);
