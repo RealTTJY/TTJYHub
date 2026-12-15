@@ -1,5 +1,5 @@
 return {
-    Version = "TTJYStudioERA@MultiAC#1.1";
+    Version = "TTJYStudioERA@MultiAC#1.2";
     Function = function(...)
         local UpperC = hookmetamethod;
         local LowerC = hookfunction or hookfunc;
@@ -7,6 +7,7 @@ return {
         
         local GameId = game.GameId;
         local PlaceId = game.PlaceId;
+        local selff = game:GetService("Players").LocalPlayer;
 
         local strfind = string.find;
 
@@ -24,7 +25,7 @@ return {
                     end;
                 end;
             end, function(...)
-                selff:Kick("TTJY_REM");
+                if selff then selff:Kick("TTJY_REM"); end;
             end);
         end;
 
