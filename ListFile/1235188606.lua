@@ -50,13 +50,13 @@ local GetFiles = function(Folder, Read)
 end;
 
 return {
-    Version = "TTJYStudioERA@1235188606#1.6";
+    Version = "TTJYStudioERA@1235188606#1.7";
     Function = function(...)
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.0");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
         local ESPLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/ESP.lua", "ESP.lua", "TTJYStudioERA@ESP#1.0");
         local DragonStatsLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/DragonStats.lua", "DragonStats.lua", "TTJYStudioERA@DragonStats#1.0");
-        local DAMasLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/DAMas.lua", "DAMas.lua", "TTJYStudioERA@DAMas#1.1");
+        local DAMasLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/DAMas.lua", "DAMas.lua", "TTJYStudioERA@DAMas#1.2");
         local WindyLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "UILibrary/Windy.lua", "Windy.lua", "Windy1.7.0");
 
         local CoruTask = CoruLib();
@@ -766,7 +766,7 @@ return {
                 return false;
             end;
             local waterY = downHit.Position.Y;
-            for dist = 20, 40, 10 do
+            for dist = 15, 25, 5 do
                 if not self:CheckWaterHit(V3(originCF.Position.X, waterY, originCF.Position.Z) + flatLook * dist, params) then
                     return false;
                 end;
@@ -777,16 +777,42 @@ return {
             local interactions = Workspace:FindFirstChild("Interactions");
             local nodes = interactions and interactions:FindFirstChild("Nodes");
             local folder = CachedObjects.Fishing or (nodes and nodes:FindFirstChild("Fishing"));
-            if not folder then return nil, false; end;
 
             local zones = {};
-            local desc = DesQueue(folder, "BasePart");
-            for i = 1, #desc do
-                local part = desc[i];
-                if part and part.Parent then
-                    tinsert(zones, {part = part, dist = (part.Position - fromPos).Magnitude});
+            if folder then
+                local desc = DesQueue(folder, "BasePart");
+                for i = 1, #desc do
+                    local part = desc[i];
+                    if part and part.Parent then
+                        tinsert(zones, {part = part, dist = (part.Position - fromPos).Magnitude});
+                    end;
                 end;
             end;
+
+            if #zones == 0 then
+                local waterParts = CollectionService:GetTagged("WaterPart");
+                for i = 1, #waterParts do
+                    local part = waterParts[i];
+                    if part and part:IsA("BasePart") and part.Parent then
+                        tinsert(zones, {part = part, dist = (part.Position - fromPos).Magnitude});
+                    end;
+                end;
+            end;
+
+            if #zones == 0 then
+                local ce = interactions and interactions:FindFirstChild("ChristmasEvent");
+                local ice = ce and ce:FindFirstChild("IceFishing");
+                if ice then
+                    local desc = DesQueue(ice, "BasePart");
+                    for i = 1, #desc do
+                        local part = desc[i];
+                        if part and part.Parent and (part.Name == "Water" or part.Name == "FishingZone") then
+                            tinsert(zones, {part = part, dist = (part.Position - fromPos).Magnitude});
+                        end;
+                    end;
+                end;
+            end;
+
             if #zones == 0 then return nil, false; end;
             tsort(zones, function(a, b) return a.dist < b.dist; end);
 
@@ -807,6 +833,13 @@ return {
                                 local dir = dirs[d];
                                 if self:CheckWaterHit(downHit.Position + dir * 25, params) then
                                     local stand = downHit.Position + V3(0, 8, 0);
+                                    return CFrame.lookAt(stand, stand + dir);
+                                end;
+                            end;
+                            for d = 1, #dirs do
+                                local dir = dirs[d];
+                                if self:CheckWaterHit(downHit.Position + dir * 12, params) and self:CheckWaterHit(downHit.Position - dir * 12, params) then
+                                    local stand = downHit.Position - dir * 12 + V3(0, 8, 0);
                                     return CFrame.lookAt(stand, stand + dir);
                                 end;
                             end;
