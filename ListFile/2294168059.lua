@@ -158,19 +158,21 @@ local ScriptData = {
 };
 
 return {
-    Version = "TTJYStudioERA@2294168059#1.0";
+    Version = "TTJYStudioERA@2294168059#1.1";
     Function = function(...)
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.0");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
         local ESPLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/ESP.lua", "ESP.lua", "TTJYStudioERA@ESP#1.0");
         local WindyLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "UILibrary/Windy.lua", "Windy.lua", "Windy1.7.0");
         local PaintingsLib = (PlaceId == 96354063422506) and LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/Paintings.lua", "Paintings.lua", "TTJYStudioERA@Paintings#1.0") or nil;
-        local PaintingsData = PaintingsLib and PaintingsLib() or nil;
+        local ATFB2C3Lib = (PlaceId == 15962819441) and LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/ATF@B2C3.lua", "ATF@B2C3.lua", "TTJYStudioERA@ATFB2C3#1.0") or nil;
 
         local CoruTask = CoruLib();
         local Client = ClientLib({Config = Config, CoruTask = CoruTask});
         local ESP = ESPLib({Config = Config, Method = Config.Loader and Config.Loader.ESPMode});
         local Windy, Window, CurrentConfig = nil, nil, "DefaultUniversal";
+        local PaintingsData = PaintingsLib and PaintingsLib() or nil;
+        local ATFB2C3Data = ATFB2C3Lib and ATFB2C3Lib() or nil;
 
         GG.ESPF_ChangeMode = ESP.Method;
 
@@ -283,27 +285,35 @@ return {
             end;
         end;
 
+        local QueueOnTp = queue_on_teleport or queueonteleport or queue_on_tp or queueontp or (syn and syn.queue_on_teleport);
+        local LOADER_URL = str.format("%q", HTTPSBASE .. GITBASE2 .. "APIs/Internal.lua");
+        local LAST_QUEUE_CHUNK = nil;
         local QueueInfo = function(flags)
-            local QueueOnTp = queue_on_teleport or queueonteleport or queue_on_tp or queueontp or (syn and syn.queue_on_teleport);
             if not QueueOnTp then return; end;
-            local q = {};
-            for k, v in next, QUEUE_INFO do q[k] = v; end;
-            if type(flags) == "table" then
-                for k, v in next, flags do q[k] = v; end;
-            end;
+            local sens = Config.Loader and Config.Loader.SensitivePackage;
+            if sens and sens.AllowQueue == false then return; end;
+            local q = (type(flags) == "table") and flags or QUEUE_INFO;
             local okCfg, encCfg = pcall(HttpService.JSONEncode, HttpService, Config);
             local okQ, encQ = pcall(HttpService.JSONEncode, HttpService, q);
+            local hasCfg = okCfg and type(encCfg) == "string";
+            local hasQ = okQ and type(encQ) == "string";
             local chunk = "if not game:IsLoaded() then game.Loaded:Wait(); end;\n"
-                .. "local _G2 = (getgenv and getgenv()) or _G;\n"
-                .. ((okCfg and type(encCfg) == "string") and ("_G2.Configs = game:GetService(\"HttpService\"):JSONDecode(" .. str.format("%q", encCfg) .. ");\n") or "")
-                .. ((okQ and type(encQ) == "string") and ("_G2.QUEUE_INFO = game:GetService(\"HttpService\"):JSONDecode(" .. str.format("%q", encQ) .. ");\n") or "")
-                .. "loadstring(game:HttpGet(" .. str.format("%q", HTTPSBASE .. GITBASE2 .. "APIs/Internal.lua") .. "))();";
+                .. "local _G2 = (getgenv and getgenv()) or _G or shared;\n"
+                .. "if _G2._TTJY_Q then return; end; _G2._TTJY_Q = true;\n"
+                .. ((hasCfg or hasQ) and "local _HS = game:GetService(\"HttpService\");\n" or "")
+                .. (hasCfg and ("local _oc, _dc = pcall(_HS.JSONDecode, _HS, " .. str.format("%q", encCfg) .. "); if _oc then _G2.Configs = _dc; end;\n") or "")
+                .. (hasQ and ("local _oq, _dq = pcall(_HS.JSONDecode, _HS, " .. str.format("%q", encQ) .. "); if _oq then _G2.QUEUE_INFO = _dq; end;\n") or "")
+                .. "loadstring(game:HttpGet(" .. LOADER_URL .. "))();";
+            if chunk == LAST_QUEUE_CHUNK then return; end;
+            LAST_QUEUE_CHUNK = chunk;
             pcall(QueueOnTp, chunk);
         end;
 
         local Functions = {
             Paints = PaintingsData and PaintingsData.Paints or nil;
             PaintPoses = PaintingsData and PaintingsData.Poses or nil;
+            ATFB2C3 = ATFB2C3Data and ATFB2C3Data.Start or nil;
+            ATFB2C3Stop = ATFB2C3Data and ATFB2C3Data.Stop or nil;
         };
 
         Functions.SKey = function(_, key)
@@ -319,7 +329,7 @@ return {
             twait(afterTime or 0);
         end;
         Functions.GetPing = function()
-            return DataPing:GetValue() / 1000;
+            retur n DataPing:GetValue() / 1000;
         end;
         Functions.GameValidate = function(self)
             local char = getChar();
@@ -492,6 +502,43 @@ return {
                 Mode = Config.AFKPlays.NightmareMode and "Nightmare" or "Normal",
             });
             twait(10);
+        end;
+        Functions.RunATFB2C3 = function(self)
+            if self.ATFB2C3Running or Chapter ~= "B2C3" then return; end;
+            if not self.ATFB2C3 then
+                local lib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/ATF@B2C3.lua", "ATF@B2C3.lua", "TTJYStudioERA@ATFB2C3#1.0", false, true);
+                local data = lib and lib() or nil;
+                self.ATFB2C3 = data and data.Start or nil;
+                self.ATFB2C3Stop = data and data.Stop or nil;
+            end;
+            if not self.ATFB2C3 then
+                notify("<font color='rgb(255,255,0)'>Full Auto Play</font>", "Failed to load ATF@B2C3 asset.", "circle-alert", 6);
+                return;
+            end;
+            self.ATFB2C3Running = true;
+            local ok, err = pcall(self.ATFB2C3, {
+                Client = Client;
+                CoruTask = CoruTask;
+                Functions = self;
+                Config = Config;
+                QUEUE_INFO = QUEUE_INFO;
+                PSG = PSG;
+                Windy = Windy;
+                Tp = Tp;
+                dist = dist;
+                getRoot = getRoot;
+                getHum = getHum;
+                getChar = getChar;
+                getBP = getBP;
+                QueueInfo = QueueInfo;
+                SetForceFloat = function(val) ForceFloat = val; end;
+                IsRunning = function()
+                    return not CoruTask.CoreDestroyed and ((Config.AFKPlays and Config.AFKPlays.FullAutoPlay) or QUEUE_INFO.J3 == true);
+                end;
+            });
+            self.ATFB2C3Running = false;
+            ForceFloat = "None";
+            if not ok then warn("[ATFB2C3]", err); end;
         end;
         Functions.GetGameProcess = function(self)
             if self.AlwaysFalseProcess then return false; end;
@@ -1229,15 +1276,22 @@ return {
             if where == "Gozu" then
                 Tp(root, CF(-582, 38, 417));
             elseif where == "Heart/Talk" then
-                Tp(root, CF(-138, 45, 79));
+                local s1 = FindFirstChild(Workspace, "Section1");
+                local npc = s1 and FindFirstChild(s1, "NPC");
+                local trig = npc and FindFirstChild(npc, "Trigger");
+                Tp(root, trig and trig.CFrame or CF(-132.16, 45, 92.32));
             elseif where == "Heart/Auto" then
-                local Hearts = GetChildren(Workspace.Section1.Puzzle.Hearts);
+                local s1 = FindFirstChild(Workspace, "Section1");
+                local puz = s1 and FindFirstChild(s1, "Puzzle");
+                local heartsFolder = puz and FindFirstChild(puz, "Hearts");
+                local Hearts = heartsFolder and GetChildren(heartsFolder) or {};
                 for i = 1, #Hearts do
                     local v = Hearts[i];
                     local Prox = v.Parent and FindFirstChild(v, "ProximityPrompt");
                     if Prox and Prox.Enabled then Tp(root, v.Heart.CFrame, 0.3); fireproximityprompt(Prox); end;
                 end;
-                local CHs = GetChildren(Workspace.Section1.Puzzle.SpinModel);
+                local spinModel = puz and FindFirstChild(puz, "SpinModel");
+                local CHs = spinModel and GetChildren(spinModel) or {};
                 for i = 1, #CHs do
                     local arm = CHs[i];
                     if arm.Parent and arm.ClassName == "Model" then
@@ -1256,8 +1310,23 @@ return {
                 local Chase = ... or Workspace.Section1.Chase;
                 local GhostOrb = Chase and FindFirstChild(Chase, "GhostOrb");
                 if GhostOrb then
-                    Tp(root, GhostOrb.CFrame, 0.5);
-                    Tp(root, GhostOrb.CFrame * CF(0, 10, 0));
+                    local char = getChar();
+                    local hum = getHum();
+                    local bp = getBP();
+                    local tool = (char and FindFirstChildWhichIsA(char, "Tool")) or (bp and FindFirstChildWhichIsA(bp, "Tool"));
+                    if hum and tool then
+                        if tool.Parent == char then
+                            hum:UnequipTools();
+                            twait(0.1);
+                        end;
+                        HumanoidEquip(hum, tool);
+                    end;
+                    Tp(root, GhostOrb.CFrame, 0.4);
+                    if hum and char and FindFirstChildWhichIsA(char, "Tool") then
+                        hum:UnequipTools();
+                        twait(0.1);
+                    end;
+                    Tp(root, GhostOrb.CFrame * CF(0, 10, 0), 0.1);
                 end;
             elseif where == "Heart/Run" then
                 ForceFloat = true;
@@ -1475,24 +1544,46 @@ return {
                 end;
                 return false;
             elseif where == "Father/Isamu" then
-                Workspace.Section3.IsamuAI.Hitbox.CanTouch = false;
+                local s3 = FindFirstChild(Workspace, "Section3");
+                local isamu = s3 and FindFirstChild(s3, "IsamuAI");
+                local hb = isamu and FindFirstChild(isamu, "Hitbox");
+                if hb then hb.CanTouch = false; end;
+            elseif where == "Father/Fix" then
+                local ps = FindFirstChild(PSG, "PlayerScripts");
+                local camScript = ps and FindFirstChild(ps, "Camera");
+                local h03 = FindFirstChild(PSG, "03_Handler");
+                if camScript then camScript.Enabled = false; end;
+                if h03 then h03.Enabled = not h03.Enabled; end;
+                if camScript then camScript.Enabled = true; end;
             elseif where == "Father/Auto" then
                 Tp(root, CF(1136, 30, -2400));
             elseif where == "Train" then
-                Tp(root, Workspace["Section3.5"].GhostTrain.TrainTrigger.CFrame);
+                local s35 = FindFirstChild(Workspace, "Section3.5");
+                local gt = s35 and FindFirstChild(s35, "GhostTrain");
+                local trig = gt and FindFirstChild(gt, "TrainTrigger");
+                if trig then Tp(root, trig.CFrame); end;
             elseif where == "Larves" then
-                local Dog = Workspace.Section4.DogWall.RootPart.ProximityPrompt;
-                local CHs = GetChildren(Workspace.Section4.HotPotato.Givers);
+                local s4 = FindFirstChild(Workspace, "Section4");
+                local hp = s4 and FindFirstChild(s4, "HotPotato");
+                local givers = hp and FindFirstChild(hp, "Givers");
+                local CHs = givers and GetChildren(givers) or {};
                 for i = 1, #CHs do
                     local v = CHs[i];
                     local Root = v.Parent and FindFirstChild(v, "RootPart");
                     local Prox = Root and FindFirstChild(Root, "ProximityPrompt");
                     if Prox and Prox.Enabled then Tp(root, Root.CFrame, 0.3); fireproximityprompt(Prox); break; end;
                 end;
-                Tp(root, Dog.Parent.CFrame, 0.3);
-                fireproximityprompt(Dog);
+                local dogWall = s4 and FindFirstChild(s4, "DogWall");
+                local dogRoot = dogWall and FindFirstChild(dogWall, "RootPart");
+                local Dog = dogRoot and FindFirstChild(dogRoot, "ProximityPrompt");
+                if Dog and Dog.Parent then
+                    Tp(root, Dog.Parent.CFrame, 0.3);
+                    fireproximityprompt(Dog);
+                end;
             elseif where == "Mud" then
-                Tp(root, Workspace["Section4.5"].TeleportToSection5.CFrame);
+                local s45 = FindFirstChild(Workspace, "Section4.5");
+                local tpPart = s45 and FindFirstChild(s45, "TeleportToSection5");
+                if tpPart then Tp(root, tpPart.CFrame); end;
             elseif where == "Yurei/House" then
                 self.OneRunHouseClicked = {};
                 local CHs = GetChildren(Workspace.Section5.ISPY.Houses);
@@ -1566,9 +1657,11 @@ return {
             elseif where == "Hell/Run" then
                 Tp(root, CF(-1697, 246, 7806));
             elseif where == "Heart/ForceSpin" then
-                local Puzzle = Workspace.Section1.Puzzle;
-                local Door = FindFirstChild(Puzzle, "OpenDoor");
-                local SpinModel = FindFirstChild(Puzzle, "SpinModel");
+                local s1 = FindFirstChild(Workspace, "Section1");
+                local Puzzle = s1 and WaitForChild(s1, "Puzzle", 10);
+                if not Puzzle then return; end;
+                local Door = WaitForChild(Puzzle, "OpenDoor", 10);
+                local SpinModel = WaitForChild(Puzzle, "SpinModel", 10);
                 while SpinModel and SpinModel.Parent do
                     local arm = FindFirstChild(SpinModel, "armscare2");
                     local hasBeatingHeart = arm and FindFirstChild(arm, "BeatingHeart");
@@ -2987,10 +3080,16 @@ return {
 
             add("Automations", "sparkles", "Full Auto Play", "play", "AFKPlays", {
                 {type = "Dropdown", EN = "Select Chapter", EN2 = "Select a chapter to do a full auto play.", TH1 = "เลือกด่าน", TH2 = "เลือกด่านที่จะออโต้เล่น", VN1 = "Chọn chương", VN2 = "Chọn chương để tự động chơi.", Path = "SelectChapter", Values = {"C1", "C2", "C3", "C4", "J3"}};
+                {type = "Slider", EN = "Loading Time", EN2 = "Extra wait time (seconds) for slow loading between sections.", TH1 = "เวลาโหลดเพิ่ม", TH2 = "เวลาหน่วงเพิ่มเติม (วินาที) ระหว่างเปลี่ยนด่าน", VN1 = "Thời gian tải thêm", VN2 = "Thời gian chờ thêm (giây) giữa các khu vực.", Value = {Min = 0, Max = 30}, Path = "LoadingTime"};
                 {type = "Toggle", EN = "Make It Nightmare", EN2 = "Play in nightmare mode.", TH1 = "สลับเป็นฝันร้าย", TH2 = "เริ่มเกมด้วยโหมดฝันร้าย", VN1 = "Chế độ Ác Mộng", VN2 = "Chơi ở chế độ Nightmare.", Path = "NightmareMode", Indicator = "Nightmare Mode"};
                 {type = "Toggle", EN = "Auto Join Chapter", EN2 = "Auto start the game in singleplayer mode.", TH1 = "ออโต้เริ่มเกม", TH2 = "ออโต้เข้าด่านนั้นๆแบบผู้เล่นเดี่ยว", VN1 = "Tự động vào chương", VN2 = "Tự động bắt đầu chế độ chơi đơn.", Path = "AutoJoinChapter", Indicator = "Auto Join Chapter"};
                 {type = "Toggle", EN = "Full Auto Play", EN2 = "Auto play the game and you can afk.", TH1 = "ออโต้เล่นเกม", TH2 = "ออโต้ทำทุกอย่าง", VN1 = "Tự động chơi toàn bộ", VN2 = "Tự động hoàn thành màn chơi khi AFK.", Path = "FullAutoPlay", Indicator = "Full Auto Play", Callback = function(state)
-                    if state then CoruTask.Handle("ATF@Global"); end;
+                    if state then
+                        CoruTask.Handle("ATF@Global");
+                    else
+                        QUEUE_INFO.J3 = nil;
+                        if Functions.ATFB2C3Stop then Functions.ATFB2C3Stop(); end;
+                    end;
                 end};
             });
 
@@ -3281,6 +3380,7 @@ return {
                     {type = "Button", EN = "Auto Complete", EN2 = "Auto interact with Enzukai.", TH1 = "ออโต้ผ่านด่าน", TH2 = "ออโต้คุยกับผีตอนอยู่บนแพ", VN1 = "Tự động hoàn thành", VN2 = "Tự động tương tác với Enzukai.", Callback = function() Functions:B2C3Func("Enzukai/Auto"); end};
                 });
                 add("Chapter", "book-open", "Father", "book-open", "B2C3", {
+                    {type = "Button", EN = "Fix Black Screen", EN2 = "Hide the black screen UI bug.", TH1 = "แก้บัคหน้าจอดำ", TH2 = "ซ่อนหน้าจอดำที่ค้าง", VN1 = "Sửa lỗi màn hình đen", VN2 = "Ẩn màn hình đen bị kẹt.", Callback = function() Functions:B2C3Func("Father/Fix"); end};
                     {type = "Button", EN = "Disable Isamu", EN2 = "Disable Isamu hitbox.", TH1 = "เพิกเฉยต่อการโจมตีของ Isamu", TH2 = "ปิด hitbox ของ Isamu", VN1 = "Vô hiệu hóa Isamu", VN2 = "Tắt hitbox của Isamu.", Callback = function() Functions:B2C3Func("Father/Isamu"); end};
                     {type = "Button", EN = "Teleport To Safe Spot", EN2 = "Teleport to safe spot.", TH1 = "วาปไปจุดที่ปลอดภัย", TH2 = "วาปไปจุดปลอดภัย", VN1 = "Đến nơi an toàn", VN2 = "Dịch chuyển đến vị trí an toàn.", Callback = function() Functions:B2C3Func("Father/Auto"); end};
                 });
@@ -3494,6 +3594,8 @@ return {
                     if Config.AFKPlays.AutoJoinChapter then
                         Functions.JoinChapter(Config.AFKPlays.SelectChapter, true);
                     end;
+                elseif Chapter == "B2C3" and (QUEUE_INFO.ATFPlay or QUEUE_INFO.J3 or Config.AFKPlays.FullAutoPlay) then
+                    Functions:RunATFB2C3();
                 elseif QUEUE_INFO.ATFPlay then
                     if Chapter == "B1C1" or Chapter == "B1C2" or Chapter == "B1C3" then
                         local Session = Functions:GetGameProcess();
@@ -3754,6 +3856,7 @@ return {
                 if not (Config.B2C3 and Config.B2C3.Boss and Config.B2C3.Boss.AutoKillYurei) or CoruTask.CoreDestroyed then
                     Functions:FreeCam(false);
                     if dist(BZONE) < 600 then Tp(getRoot(), CF(BZONE), 0.3); end;
+                    ForceFloat = "None";
                     CoruTask.Close("B2C3@Yurei");
                     continue;
                 end;
@@ -3777,11 +3880,11 @@ return {
                                 Functions:ToolActive("Katana");
                             end;
                             Functions:FreeCam(false);
-                            ForceFloat = "None";
                         end;
                     end;
                 else
                     Tp(getRoot(), CF(BZONE), 0.3);
+                    ForceFloat = "None";
                 end;
                 twait(0.1);
             end;
@@ -4041,6 +4144,7 @@ return {
             Config.Yen = Config.Yen or {};
             Config.AFKPlays = Config.AFKPlays or {};
             if Config.AFKPlays.SelectChapter == nil then Config.AFKPlays.SelectChapter = "C1"; end;
+            if Config.AFKPlays.LoadingTime == nil then Config.AFKPlays.LoadingTime = 0; end;
             if Config.AFKPlays.NightmareMode == nil then Config.AFKPlays.NightmareMode = false; end;
             if Config.AFKPlays.AutoJoinChapter == nil then Config.AFKPlays.AutoJoinChapter = false; end;
             if Config.AFKPlays.FullAutoPlay == nil then Config.AFKPlays.FullAutoPlay = false; end;
@@ -4099,7 +4203,7 @@ return {
 
             Window = Windy:CreateWindow({
                 Title = "The Mimic";
-                Author = "-# TTJYStudioERA@2294168059#1.0 #-";
+                Author = "-# TTJYStudioERA@2294168059#1.1 #-";
                 Folder = "TTJYStudio";
                 Size = UDim2.new(0, 620, 0, 480);
                 MinSize = Vector2.new(560, 350);
@@ -4238,6 +4342,7 @@ return {
             Client:AddOnCleanup(function()
                 ForceFloat = "None";
                 CAMERAOBJECT = EMPTY_OBJECT;
+                if Functions.ATFB2C3Stop then Functions.ATFB2C3Stop(); end;
                 RunService:Set3dRenderingEnabled(true);
                 ESP.Cleanup();
             end);
@@ -4271,6 +4376,8 @@ return {
                     Functions.EgaoFunc("AutoFind");
                 elseif QUEUE_INFO.C4 then
                     Functions.SAMASPAWN = V3(1089, 142, 1499);
+                elseif QUEUE_INFO.J3 and Chapter == "B2C3" then
+                    Functions:RunATFB2C3();
                 end;
             end);
 
