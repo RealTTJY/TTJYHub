@@ -417,7 +417,7 @@ GG.WelcomeExport = WelcomeExport;
 GG.LoadWithVersion = LoadWithVersion;
 
 if not Config.Loader.SkipBypass and not Config.Core.SkipBypass then
-    local acInit = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/MultiAC.lua", "MultiAC.lua", "TTJYStudioERA@MultiAC#1.1");
+    local acInit = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/MultiAC.lua", "MultiAC.lua", "TTJYStudioERA@MultiAC#1.2");
     if not acInit or not acInit() then
         return ErrorKick("TTJYD_AC");
     end;
@@ -870,10 +870,14 @@ local FreeLoad, KeyLoad = {
         File = "Universal";
         Version = "OptzSnapshot2";
     };
+    [5527989791] = {
+        File = "5527989791";
+        Version = "TTJYStudioERA@5527989791#1.0";
+    };
 }, {
     [2294168059] = {
         File = "2294168059";
-        Version = "TTJYStudioERA@2294168059#1.2";
+        Version = "TTJYStudioERA@2294168059#1.3";
     };
     [1235188606] = {
         File = "1235188606";
@@ -884,12 +888,20 @@ local FreeLoad, KeyLoad = {
         Version = "TTJYStudioERA@1831550657#1.5";
     };
     [10774764208] = {
-        File = "10774764208";
+        File = "1077476420p8";
         Version = "TTJYStudioERA@10774764208#1.3";
     };
     [3647333358] = {
         File = "3647333358";
         Version = "TTJYStudioERA@3647333358#1.0";
+    };
+    [9294074907] = {
+        File = "9294074907";
+        Version = "TTJYStudioERA@9294074907#1.0";
+    };
+    [5995470825] = {
+        File = "5995470825";
+        Version = "TTJYStudioERA@5995470825#1.0";
     };
 };
 
