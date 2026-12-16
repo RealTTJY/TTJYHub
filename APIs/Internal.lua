@@ -872,32 +872,32 @@ local FreeLoad, KeyLoad = {
     };
     [5527989791] = {
         File = "5527989791";
-        Version = "TTJYStudioERA@5527989791#1.0";
+        Version = "TTJYStudioERA@5527989791#1.1";
     };
 }, {
     [2294168059] = {
         File = "2294168059";
-        Version = "TTJYStudioERA@2294168059#1.3";
+        Version = "TTJYStudioERA@2294168059#1.4";
     };
     [1235188606] = {
         File = "1235188606";
-        Version = "TTJYStudioERA@1235188606#1.7"
+        Version = "TTJYStudioERA@1235188606#1.8"
     };
     [1831550657] = {
         File = "1831550657";
-        Version = "TTJYStudioERA@1831550657#1.5";
+        Version = "TTJYStudioERA@1831550657#1.6";
     };
     [10774764208] = {
         File = "10774764208";
-        Version = "TTJYStudioERA@10774764208#1.3";
+        Version = "TTJYStudioERA@10774764208#1.4";
     };
     [3647333358] = {
         File = "3647333358";
-        Version = "TTJYStudioERA@3647333358#1.0";
+        Version = "TTJYStudioERA@3647333358#1.1";
     };
     [9294074907] = {
         File = "9294074907";
-        Version = "TTJYStudioERA@9294074907#1.0";
+        Version = "TTJYStudioERA@9294074907#1.1";
     };
     [5995470825] = {
         File = "5995470825";

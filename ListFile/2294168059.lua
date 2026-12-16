@@ -158,7 +158,7 @@ local ScriptData = {
 };
 
 return {
-    Version = "TTJYStudioERA@2294168059#1.3";
+    Version = "TTJYStudioERA@2294168059#1.4";
     Function = function(...)
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.1");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
@@ -4203,7 +4203,7 @@ return {
 
             Window = Windy:CreateWindow({
                 Title = "The Mimic";
-                Author = "-# TTJYStudioERA@2294168059#1.3 #-";
+                Author = "-# TTJYStudioERA@2294168059#1.4 #-";
                 Folder = "TTJYStudio";
                 Size = UDim2.new(0, 620, 0, 480);
                 MinSize = Vector2.new(560, 350);

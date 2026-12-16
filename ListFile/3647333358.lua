@@ -53,7 +53,7 @@ local GetFiles = function(Folder, Read)
 end;
 
 return {
-    Version = "TTJYStudioERA@3647333358#1.0";
+    Version = "TTJYStudioERA@3647333358#1.1";
     Function = function(...)
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.1");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
@@ -1081,7 +1081,7 @@ return {
 
             Window = Windy:CreateWindow({
                 Title = "Evade";
-                Author = "-# TTJYStudioERA@3647333358#1.0 #-";
+                Author = "-# TTJYStudioERA@3647333358#1.1 #-";
                 Folder = "TTJYStudio";
                 Size = UDim2.new(0, 620, 0, 480);
                 MinSize = Vector2.new(560, 350);
