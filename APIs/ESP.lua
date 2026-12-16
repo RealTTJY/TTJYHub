@@ -1,5 +1,5 @@
 return {
-    Version = "TTJYStudioERA@ESP#1.0";
+    Version = "TTJYStudioERA@ESP#1.1";
     Function = function(opts)
         opts = opts or {};
 
@@ -656,16 +656,16 @@ return {
                         TH1 = head.TH1;
                         Open = head.Open == true;
                         dat = {
-                            {type = "Toggle", EN = "Show Text", EN2 = "Show object's text label.", TH1 = "แสดงข้อความ", TH2 = "แสดงข้อความบนวัตถุนั้นๆ", Bindable = "+", Path = head.TextPath, Callback = function(state)
+                            {type = "Toggle", EN = "Show Text", EN2 = "Show object's text label.", TH1 = "à¹à¸ªà¸”à¸‡à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡", TH2 = "à¹à¸ªà¸”à¸‡à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡à¸šà¸™à¸§à¸±à¸•à¸–à¸¸à¸™à¸±à¹‰à¸™à¹†", Bindable = "+", Path = head.TextPath, Callback = function(state)
                                 ESP.ShowText(cls, state);
                             end};
-                            {type = "Slider", EN = "Text Size", EN2 = "Change object's text size.", TH1 = "ขนาดข้อความ", TH2 = "แก้ไขขนาดข้อความที่อยู่บนวัตถุ", Value = {Min = 8, Max = 30}, Path = head.SizePath, Callback = function(val)
+                            {type = "Slider", EN = "Text Size", EN2 = "Change object's text size.", TH1 = "à¸‚à¸™à¸²à¸”à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡", TH2 = "à¹à¸à¹‰à¹„à¸‚à¸‚à¸™à¸²à¸”à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡à¸—à¸µà¹ˆà¸­à¸¢à¸¹à¹ˆà¸šà¸™à¸§à¸±à¸•à¸–à¸¸", Value = {Min = 8, Max = 30}, Path = head.SizePath, Callback = function(val)
                                 ESP.Size(cls, val);
                             end};
-                            {type = "Toggle", EN = "Text Scale", EN2 = "Scale label automatically with distance.", TH1 = "สเกลข้อความ", TH2 = "ปรับขนาดข้อความอัตโนมัติ", Path = head.ScalePath, Callback = function(state)
+                            {type = "Toggle", EN = "Text Scale", EN2 = "Scale label automatically with distance.", TH1 = "à¸ªà¹€à¸à¸¥à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡", TH2 = "à¸›à¸£à¸±à¸šà¸‚à¸™à¸²à¸”à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´", Path = head.ScalePath, Callback = function(state)
                                 ESP.Scale(cls, state);
                             end};
-                            {type = "Colorpicker", EN = "Text Color", EN2 = "Change ESP and text color.", TH1 = "สีข้อความ", TH2 = "แก้ไขสีของ ESP และข้อความ", Path = head.ColorPath, Callback = function(color)
+                            {type = "Colorpicker", EN = "Text Color", EN2 = "Change ESP and text color.", TH1 = "à¸ªà¸µà¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡", TH2 = "à¹à¸à¹‰à¹„à¸‚à¸ªà¸µà¸‚à¸­à¸‡ ESP à¹à¸¥à¸°à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡", Path = head.ColorPath, Callback = function(color)
                                 if typeof(color) == "Color3" then ESP.Color(cls, color); end;
                             end};
                         };
