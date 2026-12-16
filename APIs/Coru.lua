@@ -7,10 +7,23 @@ return {
         local coruy = coroutine.yield;
         local tfind = table.find;
         local twait = task.wait;
+        local tspawn = task.spawn;
         local setid = setthreadidentity or (syn and syn.set_thread_identity);
         local PlaceId = game.PlaceId;
 
-        local suspendedRoute, Routines = {}, {};
+        local suspendedRoute, pendingRoute, Routines = {}, {}, {};
+
+        local resumeRoutine = function(name)
+            local co = Routines[name];
+            if co and corus(co) == "suspended" then
+                suspendedRoute[name] = nil;
+                local ok, err = corur(co);
+                if not ok then
+                    warn("[CoruTask] " .. tostring(name) .. ": " .. tostring(err));
+                end;
+                return ok, err;
+            end;
+        end;
 
         return {
             New = function(name, fn)
@@ -25,12 +38,7 @@ return {
                 if not suspendedRoute[m] then return; end;
                 local co = Routines[m];
                 if co and corus(co) == "suspended" then
-                    suspendedRoute[m] = nil;
-                    local ok, err = corur(co);
-                    if not ok then
-                        warn("[CoruTask] " .. tostring(m) .. ": " .. tostring(err));
-                    end;
-                    return ok, err;
+                    pendingRoute[m] = true;
                 end;
             end;
             Close = function(name)
@@ -61,7 +69,20 @@ return {
                     if not ok then
                         warn("[CoruTask] " .. tostring(name) .. ": " .. tostring(err));
                     end;
-                end; self.CoreReady = true;
+                end;
+                self.CoreReady = true;
+                tspawn(function()
+                    if setid then setid(8); end;
+                    while not self.CoreDestroyed do
+                        if next(pendingRoute) then
+                            for name in next, pendingRoute do
+                                pendingRoute[name] = nil;
+                                resumeRoutine(name);
+                            end;
+                        end;
+                        twait(0.05);
+                    end;
+                end);
             end;
         };
     end;
