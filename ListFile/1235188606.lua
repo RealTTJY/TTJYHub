@@ -1734,7 +1734,7 @@ return {
         Client.AutoData[12] = nil;
 
         local DragonTabData = {
-            {type = "Toggle", EN = "Godmode", EN2 = "Immune to mobs and bosses.", TH1 = "Ã Â¸Â­Ã Â¸Â¡Ã Â¸â€¢Ã Â¸Â°", TH2 = "Ã Â¸Â¡Ã Â¸Â­Ã Â¸â„¢Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Å¡Ã Â¸Â­Ã Â¸ÂªÃ Â¸Å¡Ã Â¸Â²Ã Â¸â€¡Ã Â¸â€¢Ã Â¸Â±Ã Â¸Â§Ã Â¸â€¢Ã Â¸ÂµÃ Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¹â‚¬Ã Â¸â€šÃ Â¹â€°Ã Â¸Â²", VN1 = "BÃ¡ÂºÂ¥t tÃ¡Â»Â­", VN2 = "MiÃ¡Â»â€¦n nhiÃ¡Â»â€¦m sÃƒÂ¡t thÃ†Â°Ã†Â¡ng tÃ¡Â»Â« quÃƒÂ¡i vÃƒÂ  boss.", Path = "Godmode", Indicator = "Godmode"};
+            {type = "Toggle", EN = "Godmode", EN2 = "Immune to mobs and bosses.", TH1 = "อมตะ", TH2 = "มอนและบอสบางตัวตีไม่เข้า", VN1 = "Bất tử", VN2 = "Miễn nhiễm sát thương từ quái và boss.", Path = "Godmode", Indicator = "Godmode"};
         };
         for i = 1, #DragonStats.AutoData do
             DragonTabData[#DragonTabData + 1] = DragonStats.AutoData[i];
@@ -1745,21 +1745,21 @@ return {
             Clients = Client.AutoData;
             Dragon = DragonTabData;
             Fish = {
-                {type = "Button", EN = "Teleport To Fishing Zone", EN2 = "Fly to the nearest fishing zone water.", TH1 = "Ã Â¸Â§Ã Â¸Â²Ã Â¸â€ºÃ Â¹â€žÃ Â¸â€ºÃ Â¹â€šÃ Â¸â€¹Ã Â¸â„¢Ã Â¸â€¢Ã Â¸ÂÃ Â¸â€ºÃ Â¸Â¥Ã Â¸Â²", TH2 = "Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¹â€žÃ Â¸â€ºÃ Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹ÂÃ Â¸Â«Ã Â¸Â¥Ã Â¹Ë†Ã Â¸â€¡Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â³Ã Â¸ÂªÃ Â¸Â³Ã Â¸Â«Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€¢Ã Â¸ÂÃ Â¸â€ºÃ Â¸Â¥Ã Â¸Â²Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¹Æ’Ã Â¸ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸ÂªÃ Â¸Â¸Ã Â¸â€", VN1 = "DÃ¡Â»â€¹ch chuyÃ¡Â»Æ’n Ã„â€˜Ã¡ÂºÂ¿n khu cÃƒÂ¢u cÃƒÂ¡", VN2 = "Bay Ã„â€˜Ã¡ÂºÂ¿n vÃƒÂ¹ng nÃ†Â°Ã¡Â»â€ºc cÃƒÂ¢u cÃƒÂ¡ gÃ¡ÂºÂ§n nhÃ¡ÂºÂ¥t.", Callback = function()
+                {type = "Button", EN = "Teleport To Fishing Zone", EN2 = "Fly to the nearest fishing zone water.", TH1 = "วาปไปโซนตกปลา", TH2 = "บินไปยังแหล่งน้ำสำหรับตกปลาที่ใกล้ที่สุด", VN1 = "Dịch chuyển đến khu câu cá", VN2 = "Bay đến vùng nước câu cá gần nhất.", Callback = function()
                     task.spawn(function() FishLib:GoToZone(Config.Automations and Config.Automations.Fish, true); end);
                 end};
-                {type = "Toggle", EN = "Auto Fish", EN2 = "Automatically equip rod, cast, reel, and catch.", TH1 = "Ã Â¸â€¢Ã Â¸ÂÃ Â¸â€ºÃ Â¸Â¥Ã Â¸Â²Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", TH2 = "Ã Â¸â€“Ã Â¸Â·Ã Â¸Â­Ã Â¹â‚¬Ã Â¸Å¡Ã Â¹â€¡Ã Â¸â€ Ã Â¸â€¢Ã Â¸ÂÃ Â¹â‚¬Ã Â¸Å¡Ã Â¹â€¡Ã Â¸â€ Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸Ë†Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€ºÃ Â¸Â¥Ã Â¸Â²Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", VN1 = "TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng cÃƒÂ¢u cÃƒÂ¡", VN2 = "TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng cÃ¡ÂºÂ§m cÃ¡ÂºÂ§n, thÃ¡ÂºÂ£ cÃƒÂ¢u, kÃƒÂ©o cÃ¡ÂºÂ§n vÃƒÂ  bÃ¡ÂºÂ¯t cÃƒÂ¡.", Path = "AutoFish", Indicator = "Auto Fish", Callback = function(state)
+                {type = "Toggle", EN = "Auto Fish", EN2 = "Automatically equip rod, cast, reel, and catch.", TH1 = "ตกปลาอัตโนมัติ", TH2 = "ถือเบ็ด ตกเบ็ด และจับปลาอัตโนมัติ", VN1 = "Tự động câu cá", VN2 = "Tự động cầm cần, thả câu, kéo cần và bắt cá.", Path = "AutoFish", Indicator = "Auto Fish", Callback = function(state)
                     if state then
                         CoruTask.Handle("Unified-Fishing");
                     else
                         FishLib:Stop();
                     end;
                 end};
-                {type = "Toggle", EN = "Legendary Potion Only", EN2 = "Only reel in Legendary Potions and skip other catches.", TH1 = "Ã Â¸â€¢Ã Â¸ÂÃ Â¹â‚¬Ã Â¸â€°Ã Â¸Å¾Ã Â¸Â²Ã Â¸Â°Ã Â¹â€šÃ Â¸Å¾Ã Â¸Å Ã Â¸Â±Ã Â¹Ë†Ã Â¸â„¢Ã Â¸Â£Ã Â¸Â°Ã Â¸â€Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€¢Ã Â¸Â³Ã Â¸â„¢Ã Â¸Â²Ã Â¸â„¢", TH2 = "Ã Â¸Ë†Ã Â¸Â±Ã Â¸Å¡Ã Â¹â‚¬Ã Â¸â€°Ã Â¸Å¾Ã Â¸Â²Ã Â¸Â°Ã Â¹â€šÃ Â¸Å¾Ã Â¸Å Ã Â¸Â±Ã Â¹Ë†Ã Â¸â„¢Ã Â¸Â£Ã Â¸Â°Ã Â¸â€Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€¢Ã Â¸Â³Ã Â¸â„¢Ã Â¸Â²Ã Â¸â„¢Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸â€šÃ Â¹â€°Ã Â¸Â²Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â²Ã Â¸Â¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Â­Ã Â¸Â·Ã Â¹Ë†Ã Â¸â„¢", VN1 = "ChÃ¡Â»â€° cÃƒÂ¢u ThuÃ¡Â»â€˜c HuyÃ¡Â»Ân ThoÃ¡ÂºÂ¡i", VN2 = "ChÃ¡Â»â€° kÃƒÂ©o ThuÃ¡Â»â€˜c HuyÃ¡Â»Ân ThoÃ¡ÂºÂ¡i vÃƒÂ  bÃ¡Â»Â qua cÃƒÂ¡c mÃ¡Â»Â¥c khÃƒÂ¡c.", Path = "LegendPotionOnly"};
-                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed when moving to fishing zone (max 300).", TH1 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢", TH2 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¹â€žÃ Â¸â€ºÃ Â¹â€šÃ Â¸â€¹Ã Â¸â„¢Ã Â¸â€¢Ã Â¸ÂÃ Â¸â€ºÃ Â¸Â¥Ã Â¸Â² (Ã Â¸ÂªÃ Â¸Â¹Ã Â¸â€¡Ã Â¸ÂªÃ Â¸Â¸Ã Â¸â€ 300)", VN1 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay", VN2 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay khi di chuyÃ¡Â»Æ’n Ã„â€˜Ã¡ÂºÂ¿n khu cÃƒÂ¢u cÃƒÂ¡ (tÃ¡Â»â€˜i Ã„â€˜a 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
+                {type = "Toggle", EN = "Legendary Potion Only", EN2 = "Only reel in Legendary Potions and skip other catches.", TH1 = "ตกเฉพาะโพชั่นระดับตำนาน", TH2 = "จับเฉพาะโพชั่นระดับตำนานและข้ามรายการอื่น", VN1 = "Chỉ câu Thuốc Huyền Thoại", VN2 = "Chỉ kéo Thuốc Huyền Thoại và bỏ qua các mục khác.", Path = "LegendPotionOnly"};
+                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed when moving to fishing zone (max 300).", TH1 = "ความเร็วในการบิน", TH2 = "ความเร็วในการบินไปโซนตกปลา (สูงสุด 300)", VN1 = "Tốc độ bay", VN2 = "Tốc độ bay khi di chuyển đến khu câu cá (tối đa 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
             };
             Mobs = {
-                {type = "Toggle", EN = "Auto Farm Mobs", EN2 = "Fly to nearby mobs, attack them, and collect drops.", TH1 = "Ã Â¸Å¸Ã Â¸Â²Ã Â¸Â£Ã Â¹Å’Ã Â¸Â¡Ã Â¸Â¡Ã Â¸Â­Ã Â¸â„¢Ã Â¸ÂªÃ Â¹â‚¬Ã Â¸â€¢Ã Â¸Â­Ã Â¸Â£Ã Â¹Å’Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", TH2 = "Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¹â€žÃ Â¸â€ºÃ Â¸â€¢Ã Â¸ÂµÃ Â¸Â¡Ã Â¸Â­Ã Â¸â„¢Ã Â¸ÂªÃ Â¹â‚¬Ã Â¸â€¢Ã Â¸Â­Ã Â¸Â£Ã Â¹Å’Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸Å¡Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸â€Ã Â¸Â£Ã Â¸Â­Ã Â¸â€ºÃ Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", VN1 = "TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng farm quÃƒÂ¡i", VN2 = "Bay Ã„â€˜Ã¡ÂºÂ¿n quÃƒÂ¡i gÃ¡ÂºÂ§n Ã„â€˜ÃƒÂ³, tÃ¡ÂºÂ¥n cÃƒÂ´ng vÃƒÂ  nhÃ¡ÂºÂ·t vÃ¡ÂºÂ­t phÃ¡ÂºÂ©m rÃ†Â¡i.", Path = "AutoCollect", Indicator = "Auto Farm Mobs", Callback = function(state)
+                {type = "Toggle", EN = "Auto Farm Mobs", EN2 = "Fly to nearby mobs, attack them, and collect drops.", TH1 = "ฟาร์มมอนสเตอร์อัตโนมัติ", TH2 = "บินไปตีมอนสเตอร์และเก็บของดรอปอัตโนมัติ", VN1 = "Tự động farm quái", VN2 = "Bay đến quái gần đó, tấn công và nhặt vật phẩm rơi.", Path = "AutoCollect", Indicator = "Auto Farm Mobs", Callback = function(state)
                     if state then
                         CoruTask.Handle("Shared-Automation");
                     elseif not isAnyAutomation() then
@@ -1767,8 +1767,8 @@ return {
                         if dragon then DragonLib:SetBreath(dragon, false); end;
                     end;
                 end};
-                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while farming mobs (max 300).", TH1 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢", TH2 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¸â€šÃ Â¸â€œÃ Â¸Â°Ã Â¸Å¸Ã Â¸Â²Ã Â¸Â£Ã Â¹Å’Ã Â¸Â¡Ã Â¸Â¡Ã Â¸Â­Ã Â¸â„¢Ã Â¸ÂªÃ Â¹â‚¬Ã Â¸â€¢Ã Â¸Â­Ã Â¸Â£Ã Â¹Å’ (Ã Â¸ÂªÃ Â¸Â¹Ã Â¸â€¡Ã Â¸ÂªÃ Â¸Â¸Ã Â¸â€ 300)", VN1 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay", VN2 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay khi farm quÃƒÂ¡i (tÃ¡Â»â€˜i Ã„â€˜a 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
-                {type = "Toggle", EN = "Mobs ESP", EN2 = "Highlight alive mobs.", TH1 = "ESP Ã Â¸Â¡Ã Â¸Â­Ã Â¸â„¢Ã Â¸ÂªÃ Â¹â‚¬Ã Â¸â€¢Ã Â¸Â­Ã Â¸Â£Ã Â¹Å’", TH2 = "Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¸â€¢Ã Â¸Â³Ã Â¹ÂÃ Â¸Â«Ã Â¸â„¢Ã Â¹Ë†Ã Â¸â€¡Ã Â¸Â¡Ã Â¸Â­Ã Â¸â„¢Ã Â¸ÂªÃ Â¹â‚¬Ã Â¸â€¢Ã Â¸Â­Ã Â¸Â£Ã Â¹Å’Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸â€¢Ã Â¸Â²Ã Â¸Â¢", VN1 = "ESP QuÃƒÂ¡i", VN2 = "Ã„ÂÃƒÂ¡nh dÃ¡ÂºÂ¥u quÃƒÂ¡i cÃƒÂ²n sÃ¡Â»â€˜ng.", Path = "ESP", Indicator = "Mobs ESP", Callback = function(state)
+                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while farming mobs (max 300).", TH1 = "ความเร็วในการบิน", TH2 = "ความเร็วในการบินขณะฟาร์มมอนสเตอร์ (สูงสุด 300)", VN1 = "Tốc độ bay", VN2 = "Tốc độ bay khi farm quái (tối đa 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
+                {type = "Toggle", EN = "Mobs ESP", EN2 = "Highlight alive mobs.", TH1 = "ESP มอนสเตอร์", TH2 = "แสดงตำแหน่งมอนสเตอร์ที่ยังไม่ตาย", VN1 = "ESP Quái", VN2 = "Đánh dấu quái còn sống.", Path = "ESP", Indicator = "Mobs ESP", Callback = function(state)
                     if state then
                         CoruTask.Handle("Shared-ESP");
                     else
@@ -1777,7 +1777,7 @@ return {
                 end};
             };
             Food = {
-                {type = "Toggle", EN = "Auto Farm Food", EN2 = "Fly to nearby food nodes, break them, and collect drops.", TH1 = "Ã Â¸Å¸Ã Â¸Â²Ã Â¸Â£Ã Â¹Å’Ã Â¸Â¡Ã Â¸Â­Ã Â¸Â²Ã Â¸Â«Ã Â¸Â²Ã Â¸Â£Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", TH2 = "Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¹â€žÃ Â¸â€ºÃ Â¸â€¢Ã Â¸ÂµÃ Â¹â€šÃ Â¸Â«Ã Â¸â„¢Ã Â¸â€Ã Â¸Â­Ã Â¸Â²Ã Â¸Â«Ã Â¸Â²Ã Â¸Â£Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸Å¡Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸â€Ã Â¸Â£Ã Â¸Â­Ã Â¸â€ºÃ Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", VN1 = "TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng farm thÃ¡Â»Â©c Ã„Æ’n", VN2 = "Bay Ã„â€˜Ã¡ÂºÂ¿n Ã„â€˜iÃ¡Â»Æ’m thÃ¡Â»Â©c Ã„Æ’n gÃ¡ÂºÂ§n Ã„â€˜ÃƒÂ³, phÃƒÂ¡ hÃ¡Â»Â§y vÃƒÂ  nhÃ¡ÂºÂ·t vÃ¡ÂºÂ­t phÃ¡ÂºÂ©m rÃ†Â¡i.", Path = "AutoCollect", Indicator = "Auto Farm Food", Callback = function(state)
+                {type = "Toggle", EN = "Auto Farm Food", EN2 = "Fly to nearby food nodes, break them, and collect drops.", TH1 = "ฟาร์มอาหารอัตโนมัติ", TH2 = "บินไปตีโหนดอาหารและเก็บของดรอปอัตโนมัติ", VN1 = "Tự động farm thức ăn", VN2 = "Bay đến điểm thức ăn gần đó, phá hủy và nhặt vật phẩm rơi.", Path = "AutoCollect", Indicator = "Auto Farm Food", Callback = function(state)
                     if state then
                         CoruTask.Handle("Shared-Automation");
                     elseif not isAnyAutomation() then
@@ -1785,8 +1785,8 @@ return {
                         if dragon then DragonLib:SetBreath(dragon, false); end;
                     end;
                 end};
-                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while farming food (max 300).", TH1 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢", TH2 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¸â€šÃ Â¸â€œÃ Â¸Â°Ã Â¸Å¸Ã Â¸Â²Ã Â¸Â£Ã Â¹Å’Ã Â¸Â¡Ã Â¸Â­Ã Â¸Â²Ã Â¸Â«Ã Â¸Â²Ã Â¸Â£ (Ã Â¸ÂªÃ Â¸Â¹Ã Â¸â€¡Ã Â¸ÂªÃ Â¸Â¸Ã Â¸â€ 300)", VN1 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay", VN2 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay khi farm thÃ¡Â»Â©c Ã„Æ’n (tÃ¡Â»â€˜i Ã„â€˜a 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
-                {type = "Toggle", EN = "Food ESP", EN2 = "Highlight alive food nodes.", TH1 = "ESP Ã Â¸Â­Ã Â¸Â²Ã Â¸Â«Ã Â¸Â²Ã Â¸Â£", TH2 = "Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¸â€¢Ã Â¸Â³Ã Â¹ÂÃ Â¸Â«Ã Â¸â„¢Ã Â¹Ë†Ã Â¸â€¡Ã Â¹â€šÃ Â¸Â«Ã Â¸â„¢Ã Â¸â€Ã Â¸Â­Ã Â¸Â²Ã Â¸Â«Ã Â¸Â²Ã Â¸Â£Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸â€¢Ã Â¸Â²Ã Â¸Â¢", VN1 = "ESP ThÃ¡Â»Â©c Ã„Æ’n", VN2 = "Ã„ÂÃƒÂ¡nh dÃ¡ÂºÂ¥u cÃƒÂ¡c Ã„â€˜iÃ¡Â»Æ’m thÃ¡Â»Â©c Ã„Æ’n chÃ†Â°a bÃ¡Â»â€¹ phÃƒÂ¡.", Path = "ESP", Indicator = "Food ESP", Callback = function(state)
+                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while farming food (max 300).", TH1 = "ความเร็วในการบิน", TH2 = "ความเร็วในการบินขณะฟาร์มอาหาร (สูงสุด 300)", VN1 = "Tốc độ bay", VN2 = "Tốc độ bay khi farm thức ăn (tối đa 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
+                {type = "Toggle", EN = "Food ESP", EN2 = "Highlight alive food nodes.", TH1 = "ESP อาหาร", TH2 = "แสดงตำแหน่งโหนดอาหารที่ยังไม่ตาย", VN1 = "ESP Thức ăn", VN2 = "Đánh dấu các điểm thức ăn chưa bị phá.", Path = "ESP", Indicator = "Food ESP", Callback = function(state)
                     if state then
                         CoruTask.Handle("Shared-ESP");
                     else
@@ -1795,7 +1795,7 @@ return {
                 end};
             };
             Resources = {
-                {type = "Toggle", EN = "Auto Farm Resources", EN2 = "Fly to nearby resources nodes, break them, and collect drops.", TH1 = "Ã Â¸Å¸Ã Â¸Â²Ã Â¸Â£Ã Â¹Å’Ã Â¸Â¡Ã Â¸â€”Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¾Ã Â¸Â¢Ã Â¸Â²Ã Â¸ÂÃ Â¸Â£Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", TH2 = "Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¹â€žÃ Â¸â€ºÃ Â¸â€¢Ã Â¸ÂµÃ Â¹â€šÃ Â¸Â«Ã Â¸â„¢Ã Â¸â€Ã Â¸â€”Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¾Ã Â¸Â¢Ã Â¸Â²Ã Â¸ÂÃ Â¸Â£Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸Å¡Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸â€Ã Â¸Â£Ã Â¸Â­Ã Â¸â€ºÃ Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", VN1 = "TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng farm tÃƒÂ i nguyÃƒÂªn", VN2 = "Bay Ã„â€˜Ã¡ÂºÂ¿n Ã„â€˜iÃ¡Â»Æ’m tÃƒÂ i nguyÃƒÂªn gÃ¡ÂºÂ§n Ã„â€˜ÃƒÂ³, phÃƒÂ¡ hÃ¡Â»Â§y vÃƒÂ  nhÃ¡ÂºÂ·t vÃ¡ÂºÂ­t phÃ¡ÂºÂ©m rÃ†Â¡i.", Path = "AutoCollect", Indicator = "Auto Farm Resources", Callback = function(state)
+                {type = "Toggle", EN = "Auto Farm Resources", EN2 = "Fly to nearby resources nodes, break them, and collect drops.", TH1 = "ฟาร์มทรัพยากรอัตโนมัติ", TH2 = "บินไปตีโหนดทรัพยากรและเก็บของดรอปอัตโนมัติ", VN1 = "Tự động farm tài nguyên", VN2 = "Bay đến điểm tài nguyên gần đó, phá hủy và nhặt vật phẩm rơi.", Path = "AutoCollect", Indicator = "Auto Farm Resources", Callback = function(state)
                     if state then
                         CoruTask.Handle("Shared-Automation");
                     elseif not isAnyAutomation() then
@@ -1803,8 +1803,8 @@ return {
                         if dragon then DragonLib:SetBreath(dragon, false); end;
                     end;
                 end};
-                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while farming resources (max 300).", TH1 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢", TH2 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¸â€šÃ Â¸â€œÃ Â¸Â°Ã Â¸Å¸Ã Â¸Â²Ã Â¸Â£Ã Â¹Å’Ã Â¸Â¡Ã Â¸â€”Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¾Ã Â¸Â¢Ã Â¸Â²Ã Â¸ÂÃ Â¸Â£ (Ã Â¸ÂªÃ Â¸Â¹Ã Â¸â€¡Ã Â¸ÂªÃ Â¸Â¸Ã Â¸â€ 300)", VN1 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay", VN2 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay khi farm tÃƒÂ i nguyÃƒÂªn (tÃ¡Â»â€˜i Ã„â€˜a 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
-                {type = "Toggle", EN = "Resources ESP", EN2 = "Highlight alive resources nodes.", TH1 = "ESP Ã Â¸â€”Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¾Ã Â¸Â¢Ã Â¸Â²Ã Â¸ÂÃ Â¸Â£", TH2 = "Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¸â€¢Ã Â¸Â³Ã Â¹ÂÃ Â¸Â«Ã Â¸â„¢Ã Â¹Ë†Ã Â¸â€¡Ã Â¹â€šÃ Â¸Â«Ã Â¸â„¢Ã Â¸â€Ã Â¸â€”Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¾Ã Â¸Â¢Ã Â¸Â²Ã Â¸ÂÃ Â¸Â£Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸â€¢Ã Â¸Â²Ã Â¸Â¢", VN1 = "ESP TÃƒÂ i nguyÃƒÂªn", VN2 = "Ã„ÂÃƒÂ¡nh dÃ¡ÂºÂ¥u cÃƒÂ¡c Ã„â€˜iÃ¡Â»Æ’m tÃƒÂ i nguyÃƒÂªn chÃ†Â°a bÃ¡Â»â€¹ phÃƒÂ¡.", Path = "ESP", Indicator = "Resources ESP", Callback = function(state)
+                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while farming resources (max 300).", TH1 = "ความเร็วในการบิน", TH2 = "ความเร็วในการบินขณะฟาร์มทรัพยากร (สูงสุด 300)", VN1 = "Tốc độ bay", VN2 = "Tốc độ bay khi farm tài nguyên (tối đa 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
+                {type = "Toggle", EN = "Resources ESP", EN2 = "Highlight alive resources nodes.", TH1 = "ESP ทรัพยากร", TH2 = "แสดงตำแหน่งโหนดทรัพยากรที่ยังไม่ตาย", VN1 = "ESP Tài nguyên", VN2 = "Đánh dấu các điểm tài nguyên chưa bị phá.", Path = "ESP", Indicator = "Resources ESP", Callback = function(state)
                     if state then
                         CoruTask.Handle("Shared-ESP");
                     else
@@ -1813,7 +1813,7 @@ return {
                 end};
             };
             BoneMeal = {
-                {type = "Toggle", EN = "Auto Farm Bone Meal", EN2 = "Fly to nearby bone meal nodes, break them, and collect drops.", TH1 = "Ã Â¸Å¸Ã Â¸Â²Ã Â¸Â£Ã Â¹Å’Ã Â¸Â¡Ã Â¸ÂÃ Â¸Â£Ã Â¸Â°Ã Â¸â€Ã Â¸Â¹Ã Â¸ÂÃ Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", TH2 = "Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¹â€žÃ Â¸â€ºÃ Â¸â€¢Ã Â¸ÂµÃ Â¹â€šÃ Â¸Â«Ã Â¸â„¢Ã Â¸â€Ã Â¸ÂÃ Â¸Â£Ã Â¸Â°Ã Â¸â€Ã Â¸Â¹Ã Â¸ÂÃ Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸Å¡Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸â€Ã Â¸Â£Ã Â¸Â­Ã Â¸â€ºÃ Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", VN1 = "TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng farm bÃ¡Â»â„¢t xÃ†Â°Ã†Â¡ng", VN2 = "Bay Ã„â€˜Ã¡ÂºÂ¿n Ã„â€˜iÃ¡Â»Æ’m bÃ¡Â»â„¢t xÃ†Â°Ã†Â¡ng gÃ¡ÂºÂ§n Ã„â€˜ÃƒÂ³, phÃƒÂ¡ hÃ¡Â»Â§y vÃƒÂ  nhÃ¡ÂºÂ·t vÃ¡ÂºÂ­t phÃ¡ÂºÂ©m rÃ†Â¡i.", Path = "AutoCollect", Indicator = "Auto Farm Bone Meal", Callback = function(state)
+                {type = "Toggle", EN = "Auto Farm Bone Meal", EN2 = "Fly to nearby bone meal nodes, break them, and collect drops.", TH1 = "ฟาร์มกระดูกอัตโนมัติ", TH2 = "บินไปตีโหนดกระดูกและเก็บของดรอปอัตโนมัติ", VN1 = "Tự động farm bột xương", VN2 = "Bay đến điểm bột xương gần đó, phá hủy và nhặt vật phẩm rơi.", Path = "AutoCollect", Indicator = "Auto Farm Bone Meal", Callback = function(state)
                     if state then
                         CoruTask.Handle("Shared-Automation");
                     elseif not isAnyAutomation() then
@@ -1821,8 +1821,8 @@ return {
                         if dragon then DragonLib:SetBreath(dragon, false); end;
                     end;
                 end};
-                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while farming bone meal (max 300).", TH1 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢", TH2 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¸â€šÃ Â¸â€œÃ Â¸Â°Ã Â¸Å¸Ã Â¸Â²Ã Â¸Â£Ã Â¹Å’Ã Â¸Â¡Ã Â¸ÂÃ Â¸Â£Ã Â¸Â°Ã Â¸â€Ã Â¸Â¹Ã Â¸Â (Ã Â¸ÂªÃ Â¸Â¹Ã Â¸â€¡Ã Â¸ÂªÃ Â¸Â¸Ã Â¸â€ 300)", VN1 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay", VN2 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay khi farm bÃ¡Â»â„¢t xÃ†Â°Ã†Â¡ng (tÃ¡Â»â€˜i Ã„â€˜a 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
-                {type = "Toggle", EN = "Bone Meal ESP", EN2 = "Highlight alive bone meal nodes.", TH1 = "ESP Ã Â¸ÂÃ Â¸Â£Ã Â¸Â°Ã Â¸â€Ã Â¸Â¹Ã Â¸Â", TH2 = "Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¸â€¢Ã Â¸Â³Ã Â¹ÂÃ Â¸Â«Ã Â¸â„¢Ã Â¹Ë†Ã Â¸â€¡Ã Â¹â€šÃ Â¸Â«Ã Â¸â„¢Ã Â¸â€Ã Â¸ÂÃ Â¸Â£Ã Â¸Â°Ã Â¸â€Ã Â¸Â¹Ã Â¸ÂÃ Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸â€¢Ã Â¸Â²Ã Â¸Â¢", VN1 = "ESP BÃ¡Â»â„¢t xÃ†Â°Ã†Â¡ng", VN2 = "Ã„ÂÃƒÂ¡nh dÃ¡ÂºÂ¥u cÃƒÂ¡c Ã„â€˜iÃ¡Â»Æ’m bÃ¡Â»â„¢t xÃ†Â°Ã†Â¡ng chÃ†Â°a bÃ¡Â»â€¹ phÃƒÂ¡.", Path = "ESP", Indicator = "Bone Meal ESP", Callback = function(state)
+                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while farming bone meal (max 300).", TH1 = "ความเร็วในการบิน", TH2 = "ความเร็วในการบินขณะฟาร์มกระดูก (สูงสุด 300)", VN1 = "Tốc độ bay", VN2 = "Tốc độ bay khi farm bột xương (tối đa 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
+                {type = "Toggle", EN = "Bone Meal ESP", EN2 = "Highlight alive bone meal nodes.", TH1 = "ESP กระดูก", TH2 = "แสดงตำแหน่งโหนดกระดูกที่ยังไม่ตาย", VN1 = "ESP Bột xương", VN2 = "Đánh dấu các điểm bột xương chưa bị phá.", Path = "ESP", Indicator = "Bone Meal ESP", Callback = function(state)
                     if state then
                         CoruTask.Handle("Shared-ESP");
                     else
@@ -1831,13 +1831,13 @@ return {
                 end};
             };
             Eggs = {
-                {type = "Toggle", EN = "Auto Collect Eggs", EN2 = "Fly to nearby egg nests and collect them (skips 10/10 full egg types).", TH1 = "Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸Å¡Ã Â¹â€žÃ Â¸â€šÃ Â¹Ë†Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", TH2 = "Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¹â€žÃ Â¸â€ºÃ Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸Å¡Ã Â¹â€žÃ Â¸â€šÃ Â¹Ë†Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´ (Ã Â¸â€šÃ Â¹â€°Ã Â¸Â²Ã Â¸Â¡Ã Â¸Å Ã Â¸â„¢Ã Â¸Â´Ã Â¸â€Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸â€žÃ Â¸Â£Ã Â¸Å¡ 10/10 Ã Â¹ÂÃ Â¸Â¥Ã Â¹â€°Ã Â¸Â§)", VN1 = "TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng nhÃ¡ÂºÂ·t trÃ¡Â»Â©ng", VN2 = "Bay Ã„â€˜Ã¡ÂºÂ¿n cÃƒÂ¡c Ã¡Â»â€¢ trÃ¡Â»Â©ng gÃ¡ÂºÂ§n Ã„â€˜ÃƒÂ³ vÃƒÂ  nhÃ¡ÂºÂ·t (bÃ¡Â»Â qua loÃ¡ÂºÂ¡i Ã„â€˜ÃƒÂ£ Ã„â€˜Ã¡Â»Â§ 10/10).", Path = "AutoCollect", Indicator = "Auto Collect Eggs", Callback = function(state)
+                {type = "Toggle", EN = "Auto Collect Eggs", EN2 = "Fly to nearby egg nests and collect them (skips 10/10 full egg types).", TH1 = "เก็บไข่อัตโนมัติ", TH2 = "บินไปเก็บไข่อัตโนมัติ (ข้ามชนิดที่ครบ 10/10 แล้ว)", VN1 = "Tự động nhặt trứng", VN2 = "Bay đến các ổ trứng gần đó và nhặt (bỏ qua loại đã đủ 10/10).", Path = "AutoCollect", Indicator = "Auto Collect Eggs", Callback = function(state)
                     if state then
                         CoruTask.Handle("Shared-Automation");
                     end;
                 end};
-                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while collecting eggs (max 300).", TH1 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢", TH2 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¸â€šÃ Â¸â€œÃ Â¸Â°Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸Å¡Ã Â¹â€žÃ Â¸â€šÃ Â¹Ë† (Ã Â¸ÂªÃ Â¸Â¹Ã Â¸â€¡Ã Â¸ÂªÃ Â¸Â¸Ã Â¸â€ 300)", VN1 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay", VN2 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay khi nhÃ¡ÂºÂ·t trÃ¡Â»Â©ng (tÃ¡Â»â€˜i Ã„â€˜a 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
-                {type = "Toggle", EN = "Eggs ESP", EN2 = "Highlight active egg nests.", TH1 = "ESP Ã Â¹â€žÃ Â¸â€šÃ Â¹Ë†", TH2 = "Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¸â€¢Ã Â¸Â³Ã Â¹ÂÃ Â¸Â«Ã Â¸â„¢Ã Â¹Ë†Ã Â¸â€¡Ã Â¸Â£Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸â€šÃ Â¹Ë†Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸â€“Ã Â¸Â¹Ã Â¸ÂÃ Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸Å¡", VN1 = "ESP TrÃ¡Â»Â©ng", VN2 = "Ã„ÂÃƒÂ¡nh dÃ¡ÂºÂ¥u cÃƒÂ¡c Ã¡Â»â€¢ trÃ¡Â»Â©ng Ã„â€˜ang hoÃ¡ÂºÂ¡t Ã„â€˜Ã¡Â»â„¢ng.", Path = "ESP", Indicator = "Eggs ESP", Callback = function(state)
+                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while collecting eggs (max 300).", TH1 = "ความเร็วในการบิน", TH2 = "ความเร็วในการบินขณะเก็บไข่ (สูงสุด 300)", VN1 = "Tốc độ bay", VN2 = "Tốc độ bay khi nhặt trứng (tối đa 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
+                {type = "Toggle", EN = "Eggs ESP", EN2 = "Highlight active egg nests.", TH1 = "ESP ไข่", TH2 = "แสดงตำแหน่งรังไข่ที่ยังไม่ถูกเก็บ", VN1 = "ESP Trứng", VN2 = "Đánh dấu các ổ trứng đang hoạt động.", Path = "ESP", Indicator = "Eggs ESP", Callback = function(state)
                     if state then
                         CoruTask.Handle("Shared-ESP");
                     else
@@ -1846,13 +1846,13 @@ return {
                 end};
             };
             Treasure = {
-                {type = "Toggle", EN = "Auto Collect Treasures", EN2 = "Fly to nearby treasure chests, unlock them, and collect drops.", TH1 = "Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸Å¡Ã Â¸ÂªÃ Â¸Â¡Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", TH2 = "Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¹â€žÃ Â¸â€ºÃ Â¹â‚¬Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¸Â«Ã Â¸ÂµÃ Â¸Å¡Ã Â¸ÂªÃ Â¸Â¡Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸Å¡Ã Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸â€Ã Â¸Â£Ã Â¸Â­Ã Â¸â€ºÃ Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", VN1 = "TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng nhÃ¡ÂºÂ·t kho bÃƒÂ¡u", VN2 = "Bay Ã„â€˜Ã¡ÂºÂ¿n rÃ†Â°Ã†Â¡ng kho bÃƒÂ¡u gÃ¡ÂºÂ§n Ã„â€˜ÃƒÂ³, mÃ¡Â»Å¸ khÃƒÂ³a vÃƒÂ  nhÃ¡ÂºÂ·t vÃ¡ÂºÂ­t phÃ¡ÂºÂ©m rÃ†Â¡i.", Path = "AutoCollect", Indicator = "Auto Collect Treasures", Callback = function(state)
+                {type = "Toggle", EN = "Auto Collect Treasures", EN2 = "Fly to nearby treasure chests, unlock them, and collect drops.", TH1 = "เก็บสมบัติอัตโนมัติ", TH2 = "บินไปเปิดหีบสมบัติและเก็บของดรอปอัตโนมัติ", VN1 = "Tự động nhặt kho báu", VN2 = "Bay đến rương kho báu gần đó, mở khóa và nhặt vật phẩm rơi.", Path = "AutoCollect", Indicator = "Auto Collect Treasures", Callback = function(state)
                     if state then
                         CoruTask.Handle("Shared-Automation");
                     end;
                 end};
-                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while collecting treasures (max 300).", TH1 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢", TH2 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸Â£Ã Â¹â€¡Ã Â¸Â§Ã Â¹Æ’Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¡Ã Â¸Â´Ã Â¸â„¢Ã Â¸â€šÃ Â¸â€œÃ Â¸Â°Ã Â¹â‚¬Ã Â¸ÂÃ Â¹â€¡Ã Â¸Å¡Ã Â¸ÂªÃ Â¸Â¡Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´ (Ã Â¸ÂªÃ Â¸Â¹Ã Â¸â€¡Ã Â¸ÂªÃ Â¸Â¸Ã Â¸â€ 300)", VN1 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay", VN2 = "TÃ¡Â»â€˜c Ã„â€˜Ã¡Â»â„¢ bay khi nhÃ¡ÂºÂ·t kho bÃƒÂ¡u (tÃ¡Â»â€˜i Ã„â€˜a 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
-                {type = "Toggle", EN = "Treasures ESP", EN2 = "Highlight active treasure chests.", TH1 = "ESP Ã Â¸ÂªÃ Â¸Â¡Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", TH2 = "Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¸â€¢Ã Â¸Â³Ã Â¹ÂÃ Â¸Â«Ã Â¸â„¢Ã Â¹Ë†Ã Â¸â€¡Ã Â¸Â«Ã Â¸ÂµÃ Â¸Å¡Ã Â¸ÂªÃ Â¸Â¡Ã Â¸Å¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸Â¢Ã Â¸Â±Ã Â¸â€¡Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸â€“Ã Â¸Â¹Ã Â¸ÂÃ Â¹â‚¬Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€", VN1 = "ESP Kho bÃƒÂ¡u", VN2 = "Ã„ÂÃƒÂ¡nh dÃ¡ÂºÂ¥u cÃƒÂ¡c rÃ†Â°Ã†Â¡ng kho bÃƒÂ¡u Ã„â€˜ang hoÃ¡ÂºÂ¡t Ã„â€˜Ã¡Â»â„¢ng.", Path = "ESP", Indicator = "Treasures ESP", Callback = function(state)
+                {type = "Slider", EN = "Fly Speed", EN2 = "Flight speed while collecting treasures (max 300).", TH1 = "ความเร็วในการบิน", TH2 = "ความเร็วในการบินขณะเก็บสมบัติ (สูงสุด 300)", VN1 = "Tốc độ bay", VN2 = "Tốc độ bay khi nhặt kho báu (tối đa 300).", Value = {Min = 50, Max = 300}, Path = "FlySpeed"};
+                {type = "Toggle", EN = "Treasures ESP", EN2 = "Highlight active treasure chests.", TH1 = "ESP สมบัติ", TH2 = "แสดงตำแหน่งหีบสมบัติที่ยังไม่ถูกเปิด", VN1 = "ESP Kho báu", VN2 = "Đánh dấu các rương kho báu đang hoạt động.", Path = "ESP", Indicator = "Treasures ESP", Callback = function(state)
                     if state then
                         CoruTask.Handle("Shared-ESP");
                     else
@@ -1861,106 +1861,106 @@ return {
                 end};
             };
             Level = {
-                {type = "Toggle", EN = "Auto Bond", EN2 = "Automatically bond with your current dragon for Bond EXP (no petting mode required).", TH1 = "Ã Â¹â‚¬Ã Â¸Å¾Ã Â¸Â´Ã Â¹Ë†Ã Â¸Â¡Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸Å“Ã Â¸Â¹Ã Â¸ÂÃ Â¸Å¾Ã Â¸Â±Ã Â¸â„¢Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", TH2 = "Ã Â¹â‚¬Ã Â¸Å¾Ã Â¸Â´Ã Â¹Ë†Ã Â¸Â¡Ã Â¸â€žÃ Â¹Ë†Ã Â¸Â²Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸Å“Ã Â¸Â¹Ã Â¸ÂÃ Â¸Å¾Ã Â¸Â±Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â±Ã Â¸Å¡Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¡Ã Â¸ÂÃ Â¸Â£Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´ (Ã Â¹â€žÃ Â¸Â¡Ã Â¹Ë†Ã Â¸â€¢Ã Â¹â€°Ã Â¸Â­Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€šÃ Â¹â€°Ã Â¸Â²Ã Â¹â€šÃ Â¸Â«Ã Â¸Â¡Ã Â¸â€Ã Â¸Â¥Ã Â¸Â¹Ã Â¸Å¡Ã Â¸Â«Ã Â¸Â±Ã Â¸Â§)", VN1 = "TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng gÃ¡ÂºÂ¯n kÃ¡ÂºÂ¿t", VN2 = "TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng tÃ„Æ’ng Ã„â€˜iÃ¡Â»Æ’m gÃ¡ÂºÂ¯n kÃ¡ÂºÂ¿t vÃ¡Â»â€ºi rÃ¡Â»â€œng hiÃ¡Â»â€¡n tÃ¡ÂºÂ¡i (khÃƒÂ´ng cÃ¡ÂºÂ§n vÃƒÂ o chÃ¡ÂºÂ¿ Ã„â€˜Ã¡Â»â„¢ vuÃ¡Â»â€˜t ve).", Path = "Bond", Indicator = "Auto Bond", Callback = function(state)
+                {type = "Toggle", EN = "Auto Bond", EN2 = "Automatically bond with your current dragon for Bond EXP (no petting mode required).", TH1 = "เพิ่มความผูกพันอัตโนมัติ", TH2 = "เพิ่มค่าความผูกพันกับมังกรอัตโนมัติ (ไม่ต้องเข้าโหมดลูบหัว)", VN1 = "Tự động gắn kết", VN2 = "Tự động tăng điểm gắn kết với rồng hiện tại (không cần vào chế độ vuốt ve).", Path = "Bond", Indicator = "Auto Bond", Callback = function(state)
                     if state then
                         CoruTask.Handle("Unified-Leveling");
                     else
                         LevelLib:StopBond();
                     end;
                 end};
-                {type = "Dropdown", EN = "Riding Mode", EN2 = "Select ring type for Auto Riding.", TH1 = "Ã Â¹â€šÃ Â¸Â«Ã Â¸Â¡Ã Â¸â€Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€šÃ Â¸ÂµÃ Â¹Ë†", TH2 = "Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¹â‚¬Ã Â¸Â Ã Â¸â€”Ã Â¸Â§Ã Â¸â€¡Ã Â¹ÂÃ Â¸Â«Ã Â¸Â§Ã Â¸â„¢Ã Â¸ÂªÃ Â¸Â³Ã Â¸Â«Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€šÃ Â¸ÂµÃ Â¹Ë†Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", VN1 = "ChÃ¡ÂºÂ¿ Ã„â€˜Ã¡Â»â„¢ cÃ†Â°Ã¡Â»Â¡i", VN2 = "ChÃ¡Â»Ân loÃ¡ÂºÂ¡i vÃƒÂ²ng cho TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng cÃ†Â°Ã¡Â»Â¡i.", Values = {"Flying", "Ground"}, Path = "RidingMode"};
-                {type = "Toggle", EN = "Auto Riding", EN2 = "Instantly teleport through riding rings for Riding EXP.", TH1 = "Ã Â¹â‚¬Ã Â¸Å¾Ã Â¸Â´Ã Â¹Ë†Ã Â¸Â¡Ã Â¸Â£Ã Â¸Â°Ã Â¸â€Ã Â¸Â±Ã Â¸Å¡Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€šÃ Â¸ÂµÃ Â¹Ë†Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´", TH2 = "Ã Â¸Â§Ã Â¸Â²Ã Â¸â€ºÃ Â¸Å“Ã Â¹Ë†Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â§Ã Â¸â€¡Ã Â¹ÂÃ Â¸Â«Ã Â¸Â§Ã Â¸â„¢Ã Â¸Â­Ã Â¸Â±Ã Â¸â€¢Ã Â¹â€šÃ Â¸â„¢Ã Â¸Â¡Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´Ã Â¹â‚¬Ã Â¸Å¾Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¹â‚¬Ã Â¸Å¾Ã Â¸Â´Ã Â¹Ë†Ã Â¸Â¡Ã Â¸â€žÃ Â¹Ë†Ã Â¸Â² Riding", VN1 = "TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng cÃ†Â°Ã¡Â»Â¡i", VN2 = "TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng dÃ¡Â»â€¹ch chuyÃ¡Â»Æ’n qua vÃƒÂ²ng cÃ†Â°Ã¡Â»Â¡i Ã„â€˜Ã¡Â»Æ’ nhÃ¡ÂºÂ­n EXP Riding.", Path = "Riding", Indicator = "Auto Riding", Callback = function(state)
+                {type = "Dropdown", EN = "Riding Mode", EN2 = "Select ring type for Auto Riding.", TH1 = "โหมดการขี่", TH2 = "เลือกประเภทวงแหวนสำหรับขี่อัตโนมัติ", VN1 = "Chế độ cưỡi", VN2 = "Chọn loại vòng cho Tự động cưỡi.", Values = {"Flying", "Ground"}, Path = "RidingMode"};
+                {type = "Toggle", EN = "Auto Riding", EN2 = "Instantly teleport through riding rings for Riding EXP.", TH1 = "เพิ่มระดับการขี่อัตโนมัติ", TH2 = "วาปผ่านวงแหวนอัตโนมัติเพื่อเพิ่มค่า Riding", VN1 = "Tự động cưỡi", VN2 = "Tự động dịch chuyển qua vòng cưỡi để nhận EXP Riding.", Path = "Riding", Indicator = "Auto Riding", Callback = function(state)
                     if state then CoruTask.Handle("Unified-Leveling"); end;
                 end};
             };
             Core = {
-                {Title = "General", EN = "General", TH1 = "Ã Â¸â€¢Ã Â¸Â±Ã Â¹â€°Ã Â¸â€¡Ã Â¸â€žÃ Â¹Ë†Ã Â¸Â²Ã Â¸â€”Ã Â¸Â±Ã Â¹Ë†Ã Â¸Â§Ã Â¹â€žÃ Â¸â€º", VN1 = "CÃƒÂ i Ã„â€˜Ã¡ÂºÂ·t chung", Open = true, dat = {
-                    {type = "Dropdown", EN = "Language", EN2 = "Switch UI display language", TH1 = "Ã Â¸Â Ã Â¸Â²Ã Â¸Â©Ã Â¸Â²", TH2 = "Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â¥Ã Â¸ÂµÃ Â¹Ë†Ã Â¸Â¢Ã Â¸â„¢Ã Â¸Â Ã Â¸Â²Ã Â¸Â©Ã Â¸Â²Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¸Å¡Ã Â¸â„¢ UI", VN1 = "NgÃƒÂ´n ngÃ¡Â»Â¯", VN2 = "ChuyÃ¡Â»Æ’n Ã„â€˜Ã¡Â»â€¢i ngÃƒÂ´n ngÃ¡Â»Â¯ hiÃ¡Â»Æ’n thÃ¡Â»â€¹ giao diÃ¡Â»â€¡n", Values = {"English (US)", "Thai", "Vietnamese"}, Path = "Language", Callback = function(lang)
+                {Title = "General", EN = "General", TH1 = "ตั้งค่าทั่วไป", VN1 = "Cài đặt chung", Open = true, dat = {
+                    {type = "Dropdown", EN = "Language", EN2 = "Switch UI display language", TH1 = "ภาษา", TH2 = "เปลี่ยนภาษาที่แสดงบน UI", VN1 = "Ngôn ngữ", VN2 = "Chuyển đổi ngôn ngữ hiển thị giao diện", Values = {"English (US)", "Thai", "Vietnamese"}, Path = "Language", Callback = function(lang)
                         if Window and Window.SetLanguage then
                             Window:SetLanguage(lang);
                         elseif Windy and Windy.SetLanguage then
                             Windy:SetLanguage(lang);
                         end;
                     end};
-                    {type = "Keybind", EN = "UI Toggle Key", EN2 = "Key to hide/show the menu.", TH1 = "Ã Â¸â€ºÃ Â¸Â¸Ã Â¹Ë†Ã Â¸Â¡Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€/Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¹â‚¬Ã Â¸Â¡Ã Â¸â„¢Ã Â¸Â¹", TH2 = "Ã Â¸â€ºÃ Â¸Â¸Ã Â¹Ë†Ã Â¸Â¡Ã Â¸ÂªÃ Â¸Â³Ã Â¸Â«Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¸â€¹Ã Â¹Ë†Ã Â¸Â­Ã Â¸â„¢Ã Â¸Â«Ã Â¸Â£Ã Â¸Â·Ã Â¸Â­Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸Â¡Ã Â¸â„¢Ã Â¸Â¹", VN1 = "PhÃƒÂ­m bÃ¡ÂºÂ­t/tÃ¡ÂºÂ¯t menu", VN2 = "PhÃƒÂ­m Ã„â€˜Ã¡Â»Æ’ Ã¡ÂºÂ©n hoÃ¡ÂºÂ·c hiÃ¡Â»â€¡n menu.", Path = "UIKeybind", Callback = function(key)
+                    {type = "Keybind", EN = "UI Toggle Key", EN2 = "Key to hide/show the menu.", TH1 = "ปุ่มเปิด/ปิดเมนู", TH2 = "ปุ่มสำหรับซ่อนหรือแสดงเมนู", VN1 = "Phím bật/tắt menu", VN2 = "Phím để ẩn hoặc hiện menu.", Path = "UIKeybind", Callback = function(key)
                         if Window and Window.SetToggleKey then
                             Window:SetToggleKey(Enum.KeyCode[key] or Enum.KeyCode.RightControl);
                         end;
                     end};
-                    {type = "Toggle", EN = "Streamer Mode", EN2 = "Hiding your name from CoreGuis", TH1 = "Ã Â¸ÂªÃ Â¸â€¢Ã Â¸Â£Ã Â¸ÂµÃ Â¸Â¡Ã Â¹â‚¬Ã Â¸Â¡Ã Â¸Â­Ã Â¸Â£Ã Â¹Å’Ã Â¹â€šÃ Â¸Â«Ã Â¸Â¡Ã Â¸â€", TH2 = "Ã Â¸â€¹Ã Â¹Ë†Ã Â¸Â­Ã Â¸â„¢Ã Â¸Å Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸Ë†Ã Â¸Â²Ã Â¸Â CoreGuis", VN1 = "ChÃ¡ÂºÂ¿ Ã„â€˜Ã¡Â»â„¢ Streamer", VN2 = "Ã¡ÂºÂ¨n tÃƒÂªn cÃ¡Â»Â§a bÃ¡ÂºÂ¡n khÃ¡Â»Âi CoreGuis", Path = "StreamerMode", Indicator = "Streamer Mode", Callback = function(state)
+                    {type = "Toggle", EN = "Streamer Mode", EN2 = "Hiding your name from CoreGuis", TH1 = "สตรีมเมอร์โหมด", TH2 = "ซ่อนชื่อจาก CoreGuis", VN1 = "Chế độ Streamer", VN2 = "Ẩn tên của bạn khỏi CoreGuis", Path = "StreamerMode", Indicator = "Streamer Mode", Callback = function(state)
                         if SetStreamerMode then SetStreamerMode(state); end;
                     end};
-                    {type = "Toggle", EN = "Log Errors", EN2 = "Write script warnings and errors to error.log", TH1 = "Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸ÂÃ Â¸â€šÃ Â¹â€°Ã Â¸Â­Ã Â¸Å“Ã Â¸Â´Ã Â¸â€Ã Â¸Å¾Ã Â¸Â¥Ã Â¸Â²Ã Â¸â€", TH2 = "Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸ÂÃ Â¸â€ºÃ Â¸Â£Ã Â¸Â°Ã Â¸Â§Ã Â¸Â±Ã Â¸â€¢Ã Â¸Â´Ã Â¸â€šÃ Â¹â€°Ã Â¸Â­Ã Â¸Å“Ã Â¸Â´Ã Â¸â€Ã Â¸Å¾Ã Â¸Â¥Ã Â¸Â²Ã Â¸â€Ã Â¸Â¥Ã Â¸â€¡Ã Â¹â€žÃ Â¸Å¸Ã Â¸Â¥Ã Â¹Å’ error.log", VN1 = "Ghi nhÃ¡ÂºÂ­t kÃƒÂ½ lÃ¡Â»â€”i", VN2 = "Ghi cÃ¡ÂºÂ£nh bÃƒÂ¡o vÃƒÂ  lÃ¡Â»â€”i script vÃƒÂ o error.log", Path = "LogErrors"};
-                    {type = "Toggle", EN = "Kick On Fatal Error", EN2 = "Kick player instead of warning when fatal loader errors occur", TH1 = "Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â°Ã Â¹â‚¬Ã Â¸Â¡Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¹â‚¬Ã Â¸ÂÃ Â¸Â´Ã Â¸â€Ã Â¸â€šÃ Â¹â€°Ã Â¸Â­Ã Â¸Å“Ã Â¸Â´Ã Â¸â€Ã Â¸Å¾Ã Â¸Â¥Ã Â¸Â²Ã Â¸â€Ã Â¸Â£Ã Â¹â€°Ã Â¸Â²Ã Â¸Â¢Ã Â¹ÂÃ Â¸Â£Ã Â¸â€¡", TH2 = "Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â°Ã Â¸Å“Ã Â¸Â¹Ã Â¹â€°Ã Â¹â‚¬Ã Â¸Â¥Ã Â¹Ë†Ã Â¸â„¢Ã Â¹ÂÃ Â¸â€”Ã Â¸â„¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¹ÂÃ Â¸Ë†Ã Â¹â€°Ã Â¸â€¡Ã Â¹â‚¬Ã Â¸â€¢Ã Â¸Â·Ã Â¸Â­Ã Â¸â„¢Ã Â¹â‚¬Ã Â¸Â¡Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸Å¾Ã Â¸Å¡Ã Â¸â€šÃ Â¹â€°Ã Â¸Â­Ã Â¸Å“Ã Â¸Â´Ã Â¸â€Ã Â¸Å¾Ã Â¸Â¥Ã Â¸Â²Ã Â¸â€Ã Â¸Â£Ã Â¹â€°Ã Â¸Â²Ã Â¸Â¢Ã Â¹ÂÃ Â¸Â£Ã Â¸â€¡", VN1 = "Kick khi gÃ¡ÂºÂ·p lÃ¡Â»â€”i nghiÃƒÂªm trÃ¡Â»Âng", VN2 = "Kick ngÃ†Â°Ã¡Â»Âi chÃ†Â¡i thay vÃƒÂ¬ cÃ¡ÂºÂ£nh bÃƒÂ¡o khi xÃ¡ÂºÂ£y ra lÃ¡Â»â€”i nghiÃƒÂªm trÃ¡Â»Âng", Path = "KickOnError"};
+                    {type = "Toggle", EN = "Log Errors", EN2 = "Write script warnings and errors to error.log", TH1 = "บันทึกข้อผิดพลาด", TH2 = "บันทึกประวัติข้อผิดพลาดลงไฟล์ error.log", VN1 = "Ghi nhật ký lỗi", VN2 = "Ghi cảnh báo và lỗi script vào error.log", Path = "LogErrors"};
+                    {type = "Toggle", EN = "Kick On Fatal Error", EN2 = "Kick player instead of warning when fatal loader errors occur", TH1 = "เตะเมื่อเกิดข้อผิดพลาดร้ายแรง", TH2 = "เตะผู้เล่นแทนการแจ้งเตือนเมื่อพบข้อผิดพลาดร้ายแรง", VN1 = "Kick khi gặp lỗi nghiêm trọng", VN2 = "Kick người chơi thay vì cảnh báo khi xảy ra lỗi nghiêm trọng", Path = "KickOnError"};
                 }};
-                {Title = "Configs", EN = "Configs", TH1 = "Ã Â¸Ë†Ã Â¸Â±Ã Â¸â€Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€žÃ Â¸Â­Ã Â¸â„¢Ã Â¸Å¸Ã Â¸Â´Ã Â¸Â", VN1 = "QuÃ¡ÂºÂ£n lÃƒÂ½ cÃ¡ÂºÂ¥u hÃƒÂ¬nh", Open = true, dat = {
-                    {type = "Dropdown", EN = "Saved Configs", EN2 = "Select a config from " .. FOLBASE .. "Configs", TH1 = "Ã Â¸â€žÃ Â¸Â­Ã Â¸â„¢Ã Â¸Å¸Ã Â¸Â´Ã Â¸ÂÃ Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸ÂÃ Â¹â€žÃ Â¸Â§Ã Â¹â€°", TH2 = "Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¸â€žÃ Â¸Â­Ã Â¸â„¢Ã Â¸Å¸Ã Â¸Â´Ã Â¸ÂÃ Â¸Ë†Ã Â¸Â²Ã Â¸Â " .. FOLBASE .. "Configs", VN1 = "CÃ¡ÂºÂ¥u hÃƒÂ¬nh Ã„â€˜ÃƒÂ£ lÃ†Â°u", VN2 = "ChÃ¡Â»Ân cÃ¡ÂºÂ¥u hÃƒÂ¬nh tÃ¡Â»Â« " .. FOLBASE .. "Configs", Global = "ConfigList", SearchBarEnabled = true, AllowNone = true, Values = GetFiles("Configs"), Flag = nil, Callback = function(v)
+                {Title = "Configs", EN = "Configs", TH1 = "จัดการคอนฟิก", VN1 = "Quản lý cấu hình", Open = true, dat = {
+                    {type = "Dropdown", EN = "Saved Configs", EN2 = "Select a config from " .. FOLBASE .. "Configs", TH1 = "คอนฟิกที่บันทึกไว้", TH2 = "เลือกคอนฟิกจาก " .. FOLBASE .. "Configs", VN1 = "Cấu hình đã lưu", VN2 = "Chọn cấu hình từ " .. FOLBASE .. "Configs", Global = "ConfigList", SearchBarEnabled = true, AllowNone = true, Values = GetFiles("Configs"), Flag = nil, Callback = function(v)
                         if not v or v == "" then return; end;
                         SetTargetConfig(v);
                         if Windy.ScriptCache.ConfigNameInput then Windy.ScriptCache.ConfigNameInput:Set(CurrentConfig); end;
-                    end, RECall = {EN = "Refresh Configs", TH1 = "Ã Â¸Â£Ã Â¸ÂµÃ Â¹â‚¬Ã Â¸Å¸Ã Â¸Â£Ã Â¸Å Ã Â¸Â£Ã Â¸Â²Ã Â¸Â¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸â€žÃ Â¸Â­Ã Â¸â„¢Ã Â¸Å¸Ã Â¸Â´Ã Â¸Â", VN1 = "LÃƒÂ m mÃ¡Â»â€ºi cÃ¡ÂºÂ¥u hÃƒÂ¬nh", Icon = "refresh-cw", Flag = nil, RECall = function()
+                    end, RECall = {EN = "Refresh Configs", TH1 = "รีเฟรชรายการคอนฟิก", VN1 = "Làm mới cấu hình", Icon = "refresh-cw", Flag = nil, RECall = function()
                         return RefreshConfigs(false);
                     end}};
                     {type = "Space"};
-                    {type = "Input", EN = "Config Name", EN2 = "Config name under " .. FOLBASE .. "Configs", TH1 = "Ã Â¸Å Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¹â€žÃ Â¸Å¸Ã Â¸Â¥Ã Â¹Å’Ã Â¸â€žÃ Â¸Â­Ã Â¸â„¢Ã Â¸Å¸Ã Â¸Â´Ã Â¸Â", TH2 = "Ã Â¸Å Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¹â€žÃ Â¸Å¸Ã Â¸Â¥Ã Â¹Å’Ã Â¸â€žÃ Â¸Â­Ã Â¸â„¢Ã Â¸Å¸Ã Â¸Â´Ã Â¸ÂÃ Â¸Â Ã Â¸Â²Ã Â¸Â¢Ã Â¹Æ’Ã Â¸â€¢Ã Â¹â€° " .. FOLBASE .. "Configs", VN1 = "TÃƒÂªn cÃ¡ÂºÂ¥u hÃƒÂ¬nh", VN2 = "TÃƒÂªn tÃ¡Â»â€¡p cÃ¡ÂºÂ¥u hÃƒÂ¬nh trong " .. FOLBASE .. "Configs", Global = "ConfigNameInput", Placeholder = "DefaultUniversal", Value = "DefaultUniversal", Flag = nil, Callback = function(v)
+                    {type = "Input", EN = "Config Name", EN2 = "Config name under " .. FOLBASE .. "Configs", TH1 = "ชื่อไฟล์คอนฟิก", TH2 = "ชื่อไฟล์คอนฟิกภายใต้ " .. FOLBASE .. "Configs", VN1 = "Tên cấu hình", VN2 = "Tên tệp cấu hình trong " .. FOLBASE .. "Configs", Global = "ConfigNameInput", Placeholder = "DefaultUniversal", Value = "DefaultUniversal", Flag = nil, Callback = function(v)
                         SetTargetConfig(v);
                     end};
-                    {type = "Toggle", EN = "Save & Load Bindable Keys", EN2 = "Include toggle keybinds when saving or loading config", TH1 = "Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸ÂÃ Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¹â€šÃ Â¸Â«Ã Â¸Â¥Ã Â¸â€Ã Â¸â€ºÃ Â¸Â¸Ã Â¹Ë†Ã Â¸Â¡Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€", TH2 = "Ã Â¸Â£Ã Â¸Â§Ã Â¸Â¡Ã Â¸â€ºÃ Â¸Â¸Ã Â¹Ë†Ã Â¸Â¡Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€Ã Â¹â‚¬Ã Â¸Â¡Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸ÂÃ Â¸Â«Ã Â¸Â£Ã Â¸Â·Ã Â¸Â­Ã Â¹â€šÃ Â¸Â«Ã Â¸Â¥Ã Â¸â€Ã Â¸â€žÃ Â¸Â­Ã Â¸â„¢Ã Â¸Å¸Ã Â¸Â´Ã Â¸Â", VN1 = "LÃ†Â°u & TÃ¡ÂºÂ£i phÃƒÂ­m tÃ¡ÂºÂ¯t", VN2 = "Bao gÃ¡Â»â€œm phÃƒÂ­m tÃ¡ÂºÂ¯t khi lÃ†Â°u hoÃ¡ÂºÂ·c tÃ¡ÂºÂ£i cÃ¡ÂºÂ¥u hÃƒÂ¬nh", Value = true, IsSaveBindableToggle = true, Flag = nil};
-                    {type = "Button", EN = "Save Config", TH1 = "Ã Â¸Å¡Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸Â¶Ã Â¸ÂÃ Â¸â€žÃ Â¸Â­Ã Â¸â„¢Ã Â¸Å¸Ã Â¸Â´Ã Â¸Â", VN1 = "LÃ†Â°u cÃ¡ÂºÂ¥u hÃƒÂ¬nh", Icon = "save", Justify = "Center", Color = "Green", IsConfigSave = true, Flag = nil, Callback = function()
+                    {type = "Toggle", EN = "Save & Load Bindable Keys", EN2 = "Include toggle keybinds when saving or loading config", TH1 = "บันทึกและโหลดปุ่มลัด", TH2 = "รวมปุ่มลัดเมื่อบันทึกหรือโหลดคอนฟิก", VN1 = "Lưu & Tải phím tắt", VN2 = "Bao gồm phím tắt khi lưu hoặc tải cấu hình", Value = true, IsSaveBindableToggle = true, Flag = nil};
+                    {type = "Button", EN = "Save Config", TH1 = "บันทึกคอนฟิก", VN1 = "Lưu cấu hình", Icon = "save", Justify = "Center", Color = "Green", IsConfigSave = true, Flag = nil, Callback = function()
                         RefreshConfigs(false);
                     end};
-                    {type = "Button", EN = "Load Config", TH1 = "Ã Â¹â€šÃ Â¸Â«Ã Â¸Â¥Ã Â¸â€Ã Â¸â€žÃ Â¸Â­Ã Â¸â„¢Ã Â¸Å¸Ã Â¸Â´Ã Â¸Â", VN1 = "TÃ¡ÂºÂ£i cÃ¡ÂºÂ¥u hÃƒÂ¬nh", Icon = "upload", Justify = "Center", Color = "Blue", IsConfigLoad = true, Flag = nil};
-                    {type = "Button", EN = "Delete Config", TH1 = "Ã Â¸Â¥Ã Â¸Å¡Ã Â¸â€žÃ Â¸Â­Ã Â¸â„¢Ã Â¸Å¸Ã Â¸Â´Ã Â¸Â", VN1 = "XÃƒÂ³a cÃ¡ÂºÂ¥u hÃƒÂ¬nh", Icon = "trash-2", Justify = "Center", Color = "Red", IsConfigDelete = true, Flag = nil, Callback = function()
+                    {type = "Button", EN = "Load Config", TH1 = "โหลดคอนฟิก", VN1 = "Tải cấu hình", Icon = "upload", Justify = "Center", Color = "Blue", IsConfigLoad = true, Flag = nil};
+                    {type = "Button", EN = "Delete Config", TH1 = "ลบคอนฟิก", VN1 = "Xóa cấu hình", Icon = "trash-2", Justify = "Center", Color = "Red", IsConfigDelete = true, Flag = nil, Callback = function()
                         RefreshConfigs(true);
                     end};
                 }};
             };
             ESP = {
-                {Title = "Global ESP", EN = "Global ESP", TH1 = "Ã Â¸â€¢Ã Â¸Â±Ã Â¹â€°Ã Â¸â€¡Ã Â¸â€žÃ Â¹Ë†Ã Â¸Â² ESP Ã Â¸â€”Ã Â¸Â±Ã Â¹Ë†Ã Â¸Â§Ã Â¹â€žÃ Â¸â€º", VN1 = "CÃƒÂ i Ã„â€˜Ã¡ÂºÂ·t ESP chung", Open = true, dat = {
-                    {type = "Dropdown", EN = "ESP Mode", EN2 = "Change global ESP rendering mode.", TH1 = "Ã Â¹â€šÃ Â¸Â«Ã Â¸Â¡Ã Â¸â€ ESP", TH2 = "Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â¥Ã Â¸ÂµÃ Â¹Ë†Ã Â¸Â¢Ã Â¸â„¢Ã Â¸Â£Ã Â¸Â¹Ã Â¸â€ºÃ Â¹ÂÃ Â¸Å¡Ã Â¸Å¡Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¸Å“Ã Â¸Â¥ ESP", VN1 = "ChÃ¡ÂºÂ¿ Ã„â€˜Ã¡Â»â„¢ ESP", VN2 = "Thay Ã„â€˜Ã¡Â»â€¢i chÃ¡ÂºÂ¿ Ã„â€˜Ã¡Â»â„¢ hiÃ¡Â»Æ’n thÃ¡Â»â€¹ ESP chung.", Values = {"Box", "Highlight", "2D"}, Path = "Mode", Callback = function(mode)
+                {Title = "Global ESP", EN = "Global ESP", TH1 = "ตั้งค่า ESP ทั่วไป", VN1 = "Cài đặt ESP chung", Open = true, dat = {
+                    {type = "Dropdown", EN = "ESP Mode", EN2 = "Change global ESP rendering mode.", TH1 = "โหมด ESP", TH2 = "เปลี่ยนรูปแบบการแสดงผล ESP", VN1 = "Chế độ ESP", VN2 = "Thay đổi chế độ hiển thị ESP chung.", Values = {"Box", "Highlight", "2D"}, Path = "Mode", Callback = function(mode)
                         if Config.Loader then Config.Loader.ESPMode = mode; end;
                         ESP.Method(mode);
                     end};
                 }};
             };
             ESPCustom = {
-                {Title = "Mobs",      EN = "Mobs",      TH1 = "Ã Â¸Â¡Ã Â¸Â­Ã Â¸â„¢Ã Â¸ÂªÃ Â¹â‚¬Ã Â¸â€¢Ã Â¸Â­Ã Â¸Â£Ã Â¹Å’", VN1 = "QuÃƒÂ¡i",      Class = "Mobs",      Pointer = "ESP", TextPath = "Mobs/ShowText",      SizePath = "Mobs/TextSize",      ScalePath = "Mobs/TextScale",      ColorPath = "Mobs/TextColor",      DefaultColor = NodeColors.Mobs,      Open = true};
-                {Title = "Food",      EN = "Food",      TH1 = "Ã Â¸Â­Ã Â¸Â²Ã Â¸Â«Ã Â¸Â²Ã Â¸Â£",     VN1 = "ThÃ¡Â»Â©c Ã„Æ’n",   Class = "Food",      Pointer = "ESP", TextPath = "Food/ShowText",      SizePath = "Food/TextSize",      ScalePath = "Food/TextScale",      ColorPath = "Food/TextColor",      DefaultColor = NodeColors.Food,      Open = false};
-                {Title = "Resources", EN = "Resources", TH1 = "Ã Â¸â€”Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¾Ã Â¸Â¢Ã Â¸Â²Ã Â¸ÂÃ Â¸Â£",  VN1 = "TÃƒÂ i nguyÃƒÂªn", Class = "Resources", Pointer = "ESP", TextPath = "Resources/ShowText", SizePath = "Resources/TextSize", ScalePath = "Resources/TextScale", ColorPath = "Resources/TextColor", DefaultColor = NodeColors.Resources, Open = false};
-                {Title = "Bone Meal", EN = "Bone Meal", TH1 = "Ã Â¸ÂÃ Â¸Â£Ã Â¸Â°Ã Â¸â€Ã Â¸Â¹Ã Â¸Â",    VN1 = "BÃ¡Â»â„¢t xÃ†Â°Ã†Â¡ng", Class = "BoneMeal",  Pointer = "ESP", TextPath = "BoneMeal/ShowText",  SizePath = "BoneMeal/TextSize",  ScalePath = "BoneMeal/TextScale",  ColorPath = "BoneMeal/TextColor",  DefaultColor = NodeColors.BoneMeal,  Open = false};
+                {Title = "Mobs",      EN = "Mobs",      TH1 = "มอนสเตอร์", VN1 = "Quái",      Class = "Mobs",      Pointer = "ESP", TextPath = "Mobs/ShowText",      SizePath = "Mobs/TextSize",      ScalePath = "Mobs/TextScale",      ColorPath = "Mobs/TextColor",      DefaultColor = NodeColors.Mobs,      Open = true};
+                {Title = "Food",      EN = "Food",      TH1 = "อาหาร",     VN1 = "Thức ăn",   Class = "Food",      Pointer = "ESP", TextPath = "Food/ShowText",      SizePath = "Food/TextSize",      ScalePath = "Food/TextScale",      ColorPath = "Food/TextColor",      DefaultColor = NodeColors.Food,      Open = false};
+                {Title = "Resources", EN = "Resources", TH1 = "ทรัพยากร",  VN1 = "Tài nguyên", Class = "Resources", Pointer = "ESP", TextPath = "Resources/ShowText", SizePath = "Resources/TextSize", ScalePath = "Resources/TextScale", ColorPath = "Resources/TextColor", DefaultColor = NodeColors.Resources, Open = false};
+                {Title = "Bone Meal", EN = "Bone Meal", TH1 = "กระดูก",    VN1 = "Bột xương", Class = "BoneMeal",  Pointer = "ESP", TextPath = "BoneMeal/ShowText",  SizePath = "BoneMeal/TextSize",  ScalePath = "BoneMeal/TextScale",  ColorPath = "BoneMeal/TextColor",  DefaultColor = NodeColors.BoneMeal,  Open = false};
             };
             UI = {
-                {Title = "Appearance", EN = "Appearance", TH1 = "Ã Â¸Â£Ã Â¸Â¹Ã Â¸â€ºÃ Â¸Â¥Ã Â¸Â±Ã Â¸ÂÃ Â¸Â©Ã Â¸â€œÃ Â¹Å’ UI", VN1 = "Giao diÃ¡Â»â€¡n UI", Open = true, dat = {
-                    {type = "Dropdown", EN = "Theme", EN2 = "Switch UI color theme", TH1 = "Ã Â¸ËœÃ Â¸ÂµÃ Â¸Â¡", TH2 = "Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â¥Ã Â¸ÂµÃ Â¹Ë†Ã Â¸Â¢Ã Â¸â„¢Ã Â¸ËœÃ Â¸ÂµÃ Â¸Â¡Ã Â¸ÂªÃ Â¸ÂµÃ Â¸â€šÃ Â¸Â­Ã Â¸â€¡ UI", VN1 = "ChÃ¡Â»Â§ Ã„â€˜Ã¡Â»Â", VN2 = "Ã„ÂÃ¡Â»â€¢i bÃ¡ÂºÂ£ng mÃƒÂ u giao diÃ¡Â»â€¡n UI", SearchBarEnabled = true, Values = {"Dark", "Light", "Rose", "Plant", "Red", "Indigo", "Sky", "Violet", "Amber", "Emerald", "Midnight", "Crimson", "Monokai Pro", "Cotton Candy", "Rainbow"}, Path = "Theme", Callback = function(themeName)
+                {Title = "Appearance", EN = "Appearance", TH1 = "รูปลักษณ์ UI", VN1 = "Giao diện UI", Open = true, dat = {
+                    {type = "Dropdown", EN = "Theme", EN2 = "Switch UI color theme", TH1 = "ธีม", TH2 = "เปลี่ยนธีมสีของ UI", VN1 = "Chủ đề", VN2 = "Đổi bảng màu giao diện UI", SearchBarEnabled = true, Values = {"Dark", "Light", "Rose", "Plant", "Red", "Indigo", "Sky", "Violet", "Amber", "Emerald", "Midnight", "Crimson", "Monokai Pro", "Cotton Candy", "Rainbow"}, Path = "Theme", Callback = function(themeName)
                         Windy:SetTheme(themeName);
                     end};
-                    {type = "Toggle", EN = "Window Transparency", EN2 = "Toggle frosted background transparency", TH1 = "Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¹â€šÃ Â¸â€ºÃ Â¸Â£Ã Â¹Ë†Ã Â¸â€¡Ã Â¹Æ’Ã Â¸ÂªÃ Â¸â€šÃ Â¸Â­Ã Â¸â€¡Ã Â¸Â«Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¢Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡", TH2 = "Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€/Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¸Å¾Ã Â¸Â·Ã Â¹â€°Ã Â¸â„¢Ã Â¸Â«Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸Â«Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¢Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡Ã Â¹ÂÃ Â¸Å¡Ã Â¸Å¡Ã Â¹â€šÃ Â¸â€ºÃ Â¸Â£Ã Â¹Ë†Ã Â¸â€¡Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€¡", VN1 = "Ã„ÂÃ¡Â»â„¢ trong suÃ¡Â»â€˜t cÃ¡Â»Â­a sÃ¡Â»â€¢", VN2 = "BÃ¡ÂºÂ­t/tÃ¡ÂºÂ¯t nÃ¡Â»Ân cÃ¡Â»Â­a sÃ¡Â»â€¢ trong suÃ¡Â»â€˜t", Global = "UITransparency", Path = "Transparent", Callback = function(state)
+                    {type = "Toggle", EN = "Window Transparency", EN2 = "Toggle frosted background transparency", TH1 = "ความโปร่งใสของหน้าต่าง", TH2 = "เปิด/ปิดพื้นหลังหน้าต่างแบบโปร่งแสง", VN1 = "Độ trong suốt cửa sổ", VN2 = "Bật/tắt nền cửa sổ trong suốt", Global = "UITransparency", Path = "Transparent", Callback = function(state)
                         Window:ToggleTransparency(state);
                     end};
-                    {type = "Toggle", EN = "Acrylic Blur", EN2 = "Toggle glass DepthOfField blur behind window", TH1 = "Ã Â¹â‚¬Ã Â¸Å¡Ã Â¸Â¥Ã Â¸Â­Ã Â¸Å¾Ã Â¸Â·Ã Â¹â€°Ã Â¸â„¢Ã Â¸Â«Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¹ÂÃ Â¸Å¡Ã Â¸Å¡ Acrylic", TH2 = "Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€/Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¹â‚¬Ã Â¸Â­Ã Â¸Å¸Ã Â¹â‚¬Ã Â¸Å¸Ã Â¸ÂÃ Â¸â€¢Ã Â¹Å’Ã Â¹â‚¬Ã Â¸Å¡Ã Â¸Â¥Ã Â¸Â­Ã Â¸â€Ã Â¹â€°Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â«Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€¡Ã Â¸Â«Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â²Ã Â¸â€¢Ã Â¹Ë†Ã Â¸Â²Ã Â¸â€¡", VN1 = "LÃƒÂ m mÃ¡Â»Â Acrylic", VN2 = "BÃ¡ÂºÂ­t/tÃ¡ÂºÂ¯t hiÃ¡Â»â€¡u Ã¡Â»Â©ng lÃƒÂ m mÃ¡Â»Â kÃƒÂ­nh phÃƒÂ­a sau cÃ¡Â»Â­a sÃ¡Â»â€¢", Path = "Acrylic", Callback = function(state)
+                    {type = "Toggle", EN = "Acrylic Blur", EN2 = "Toggle glass DepthOfField blur behind window", TH1 = "เบลอพื้นหลังแบบ Acrylic", TH2 = "เปิด/ปิดเอฟเฟกต์เบลอด้านหลังหน้าต่าง", VN1 = "Làm mờ Acrylic", VN2 = "Bật/tắt hiệu ứng làm mờ kính phía sau cửa sổ", Path = "Acrylic", Callback = function(state)
                         Windy:ToggleAcrylic(state);
                         if state and not Window.Transparent and Windy.ScriptCache.UITransparency then Windy.ScriptCache.UITransparency:Set(true); end;
                     end};
                 }};
-                {Title = "Indicator HUD", EN = "Indicator HUD", TH1 = "Ã Â¹ÂÃ Â¸Å“Ã Â¸â€¡Ã Â¸ÂªÃ Â¸â€“Ã Â¸Â²Ã Â¸â„¢Ã Â¸Â° Indicator", VN1 = "BÃ¡ÂºÂ£ng trÃ¡ÂºÂ¡ng thÃƒÂ¡i Indicator", Open = true, dat = {
-                    {type = "Toggle", EN = "Show Indicator", EN2 = "Display active toggles & keybind pills on screen", TH1 = "Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¹ÂÃ Â¸Å“Ã Â¸â€¡ Indicator", TH2 = "Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¸Â£Ã Â¸Â²Ã Â¸Â¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¸Ã Â¸Â±Ã Â¸â€¡Ã Â¸ÂÃ Â¹Å’Ã Â¸Å Ã Â¸Â±Ã Â¸â„¢Ã Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¹â‚¬Ã Â¸â€ºÃ Â¸Â´Ã Â¸â€Ã Â¹Æ’Ã Â¸Å Ã Â¹â€°Ã Â¸â€¡Ã Â¸Â²Ã Â¸â„¢Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸â€ºÃ Â¸Â¸Ã Â¹Ë†Ã Â¸Â¡Ã Â¸Â¥Ã Â¸Â±Ã Â¸â€Ã Â¸Å¡Ã Â¸â„¢Ã Â¸Â«Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â²Ã Â¸Ë†Ã Â¸Â­", VN1 = "HiÃ¡Â»â€¡n Indicator", VN2 = "HiÃ¡Â»Æ’n thÃ¡Â»â€¹ cÃƒÂ¡c tÃƒÂ­nh nÃ„Æ’ng Ã„â€˜ang bÃ¡ÂºÂ­t vÃƒÂ  phÃƒÂ­m tÃ¡ÂºÂ¯t trÃƒÂªn mÃƒÂ n hÃƒÂ¬nh", Path = "IndicatorEnabled", Callback = function(state)
+                {Title = "Indicator HUD", EN = "Indicator HUD", TH1 = "แผงสถานะ Indicator", VN1 = "Bảng trạng thái Indicator", Open = true, dat = {
+                    {type = "Toggle", EN = "Show Indicator", EN2 = "Display active toggles & keybind pills on screen", TH1 = "แสดงแผง Indicator", TH2 = "แสดงรายการฟังก์ชันที่เปิดใช้งานและปุ่มลัดบนหน้าจอ", VN1 = "Hiện Indicator", VN2 = "Hiển thị các tính năng đang bật và phím tắt trên màn hình", Path = "IndicatorEnabled", Callback = function(state)
                         Windy:SetIndicatorEnabled(state);
                     end};
-                    {type = "Dropdown", EN = "Indicator Position", EN2 = "Corner alignment for the active module list", TH1 = "Ã Â¸â€¢Ã Â¸Â³Ã Â¹ÂÃ Â¸Â«Ã Â¸â„¢Ã Â¹Ë†Ã Â¸â€¡ Indicator", TH2 = "Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¸Â¡Ã Â¸Â¸Ã Â¸Â¡Ã Â¸Â«Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â²Ã Â¸Ë†Ã Â¸Â­Ã Â¸ÂªÃ Â¸Â³Ã Â¸Â«Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¸Â£Ã Â¸Â²Ã Â¸Â¢Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¸Å¸Ã Â¸Â±Ã Â¸â€¡Ã Â¸ÂÃ Â¹Å’Ã Â¸Å Ã Â¸Â±Ã Â¸â„¢", VN1 = "VÃ¡Â»â€¹ trÃƒÂ­ Indicator", VN2 = "ChÃ¡Â»Ân gÃƒÂ³c mÃƒÂ n hÃƒÂ¬nh hiÃ¡Â»Æ’n thÃ¡Â»â€¹ danh sÃƒÂ¡ch tÃƒÂ­nh nÃ„Æ’ng", Values = {"TopRight", "TopLeft", "BottomRight", "BottomLeft"}, Path = "IndicatorPosition", Callback = function(pos)
+                    {type = "Dropdown", EN = "Indicator Position", EN2 = "Corner alignment for the active module list", TH1 = "ตำแหน่ง Indicator", TH2 = "เลือกมุมหน้าจอสำหรับแสดงรายการฟังก์ชัน", VN1 = "Vị trí Indicator", VN2 = "Chọn góc màn hình hiển thị danh sách tính năng", Values = {"TopRight", "TopLeft", "BottomRight", "BottomLeft"}, Path = "IndicatorPosition", Callback = function(pos)
                         Windy:SetIndicatorPosition(pos);
                     end};
                 }};
-                {Title = "Watermark HUD", EN = "Watermark HUD", TH1 = "Ã Â¸Â¥Ã Â¸Â²Ã Â¸Â¢Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â³ (Watermark)", VN1 = "HÃƒÂ¬nh mÃ¡Â»Â (Watermark)", Open = true, dat = {
-                    {type = "Toggle", EN = "Show Watermark", EN2 = "Show draggable developer HUD (FPS, Ping, User, Time)", TH1 = "Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¸Â¥Ã Â¸Â²Ã Â¸Â¢Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â³", TH2 = "Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¹ÂÃ Â¸â€“Ã Â¸Å¡Ã Â¸â€šÃ Â¹â€°Ã Â¸Â­Ã Â¸Â¡Ã Â¸Â¹Ã Â¸Â¥Ã Â¸Å“Ã Â¸Â¹Ã Â¹â€°Ã Â¸Å¾Ã Â¸Â±Ã Â¸â€™Ã Â¸â„¢Ã Â¸Â²Ã Â¹ÂÃ Â¸Å¡Ã Â¸Å¡Ã Â¸Â¥Ã Â¸Â²Ã Â¸ÂÃ Â¹â€žÃ Â¸â€Ã Â¹â€° (FPS, Ping, Ã Â¸Å Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­, Ã Â¹â‚¬Ã Â¸Â§Ã Â¸Â¥Ã Â¸Â²)", VN1 = "HiÃ¡Â»â€¡n Watermark", VN2 = "HiÃ¡Â»Æ’n thÃ¡Â»â€¹ thanh thÃƒÂ´ng tin cÃƒÂ³ thÃ¡Â»Æ’ kÃƒÂ©o (FPS, Ping, TÃƒÂªn, ThÃ¡Â»Âi gian)", Path = "WatermarkEnabled", Callback = function(state)
+                {Title = "Watermark HUD", EN = "Watermark HUD", TH1 = "ลายน้ำ (Watermark)", VN1 = "Hình mờ (Watermark)", Open = true, dat = {
+                    {type = "Toggle", EN = "Show Watermark", EN2 = "Show draggable developer HUD (FPS, Ping, User, Time)", TH1 = "แสดงลายน้ำ", TH2 = "แสดงแถบข้อมูลผู้พัฒนาแบบลากได้ (FPS, Ping, ชื่อ, เวลา)", VN1 = "Hiện Watermark", VN2 = "Hiển thị thanh thông tin có thể kéo (FPS, Ping, Tên, Thời gian)", Path = "WatermarkEnabled", Callback = function(state)
                         Windy:SetWatermarkEnabled(state);
                     end};
-                    {type = "Dropdown", EN = "Watermark Position", EN2 = "Corner alignment for the watermark bar", TH1 = "Ã Â¸â€¢Ã Â¸Â³Ã Â¹ÂÃ Â¸Â«Ã Â¸â„¢Ã Â¹Ë†Ã Â¸â€¡Ã Â¸Â¥Ã Â¸Â²Ã Â¸Â¢Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â³", TH2 = "Ã Â¹â‚¬Ã Â¸Â¥Ã Â¸Â·Ã Â¸Â­Ã Â¸ÂÃ Â¸Â¡Ã Â¸Â¸Ã Â¸Â¡Ã Â¸ÂªÃ Â¸Â³Ã Â¸Â«Ã Â¸Â£Ã Â¸Â±Ã Â¸Å¡Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¹ÂÃ Â¸â€“Ã Â¸Å¡Ã Â¸Â¥Ã Â¸Â²Ã Â¸Â¢Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â³", VN1 = "VÃ¡Â»â€¹ trÃƒÂ­ Watermark", VN2 = "ChÃ¡Â»Ân gÃƒÂ³c hiÃ¡Â»Æ’n thÃ¡Â»â€¹ thanh Watermark", Values = {"TopLeft", "TopRight", "BottomLeft", "BottomRight"}, Path = "WatermarkPosition", Callback = function(pos)
+                    {type = "Dropdown", EN = "Watermark Position", EN2 = "Corner alignment for the watermark bar", TH1 = "ตำแหน่งลายน้ำ", TH2 = "เลือกมุมสำหรับแสดงแถบลายน้ำ", VN1 = "Vị trí Watermark", VN2 = "Chọn góc hiển thị thanh Watermark", Values = {"TopLeft", "TopRight", "BottomLeft", "BottomRight"}, Path = "WatermarkPosition", Callback = function(pos)
                         Windy:SetWatermarkPosition(pos);
                     end};
-                    {type = "Input", EN = "Watermark Title", EN2 = "Custom label displayed on the watermark HUD", TH1 = "Ã Â¸Å Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸Å¡Ã Â¸â„¢Ã Â¸Â¥Ã Â¸Â²Ã Â¸Â¢Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â³", TH2 = "Ã Â¸â€šÃ Â¹â€°Ã Â¸Â­Ã Â¸â€žÃ Â¸Â§Ã Â¸Â²Ã Â¸Â¡Ã Â¸Â«Ã Â¸Â¥Ã Â¸Â±Ã Â¸ÂÃ Â¸â€”Ã Â¸ÂµÃ Â¹Ë†Ã Â¹ÂÃ Â¸ÂªÃ Â¸â€Ã Â¸â€¡Ã Â¸Å¡Ã Â¸â„¢Ã Â¹ÂÃ Â¸â€“Ã Â¸Å¡Ã Â¸Â¥Ã Â¸Â²Ã Â¸Â¢Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â³", VN1 = "TiÃƒÂªu Ã„â€˜Ã¡Â»Â Watermark", VN2 = "NhÃƒÂ£n tÃƒÂ¹y chÃ¡Â»â€°nh hiÃ¡Â»Æ’n thÃ¡Â»â€¹ trÃƒÂªn thanh Watermark", Placeholder = "TTJY Studio", Path = "WatermarkTitle", Callback = function(text)
+                    {type = "Input", EN = "Watermark Title", EN2 = "Custom label displayed on the watermark HUD", TH1 = "ชื่อบนลายน้ำ", TH2 = "ข้อความหลักที่แสดงบนแถบลายน้ำ", VN1 = "Tiêu đề Watermark", VN2 = "Nhãn tùy chỉnh hiển thị trên thanh Watermark", Placeholder = "TTJY Studio", Path = "WatermarkTitle", Callback = function(text)
                         Windy:SetWatermarkTitle(text);
                     end};
-                    {type = "Toggle", EN = "Record Mode (Hide Name)", EN2 = "Mask Roblox username on watermark and profile card", TH1 = "Ã Â¹â€šÃ Â¸Â«Ã Â¸Â¡Ã Â¸â€Ã Â¸Â­Ã Â¸Â±Ã Â¸â€Ã Â¸Â§Ã Â¸Â´Ã Â¸â€Ã Â¸ÂµÃ Â¹â€šÃ Â¸Â­ (Ã Â¸â€¹Ã Â¹Ë†Ã Â¸Â­Ã Â¸â„¢Ã Â¸Å Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­)", TH2 = "Ã Â¸â€¹Ã Â¹Ë†Ã Â¸Â­Ã Â¸â„¢Ã Â¸Å Ã Â¸Â·Ã Â¹Ë†Ã Â¸Â­Ã Â¸Å“Ã Â¸Â¹Ã Â¹â€°Ã Â¹Æ’Ã Â¸Å Ã Â¹â€° Roblox Ã Â¸Å¡Ã Â¸â„¢Ã Â¸Â¥Ã Â¸Â²Ã Â¸Â¢Ã Â¸â„¢Ã Â¹â€°Ã Â¸Â³Ã Â¹ÂÃ Â¸Â¥Ã Â¸Â°Ã Â¸ÂÃ Â¸Â²Ã Â¸Â£Ã Â¹Å’Ã Â¸â€Ã Â¹â€šÃ Â¸â€ºÃ Â¸Â£Ã Â¹â€žÃ Â¸Å¸Ã Â¸Â¥Ã Â¹Å’", VN1 = "ChÃ¡ÂºÂ¿ Ã„â€˜Ã¡Â»â„¢ quay video (Ã¡ÂºÂ¨n tÃƒÂªn)", VN2 = "Ã¡ÂºÂ¨n tÃƒÂªn ngÃ†Â°Ã¡Â»Âi dÃƒÂ¹ng Roblox trÃƒÂªn Watermark vÃƒÂ  thÃ¡ÂºÂ» hÃ¡Â»â€œ sÃ†Â¡", Path = "WatermarkRecordMode", Callback = function(state)
+                    {type = "Toggle", EN = "Record Mode (Hide Name)", EN2 = "Mask Roblox username on watermark and profile card", TH1 = "โหมดอัดวิดีโอ (ซ่อนชื่อ)", TH2 = "ซ่อนชื่อผู้ใช้ Roblox บนลายน้ำและการ์ดโปรไฟล์", VN1 = "Chế độ quay video (Ẩn tên)", VN2 = "Ẩn tên người dùng Roblox trên Watermark và thẻ hồ sơ", Path = "WatermarkRecordMode", Callback = function(state)
                         Windy:SetWatermarkRecordMode(state);
                         if Window.User and Window.User.SetAnonymous then Window.User:SetAnonymous(state); end;
                     end};
