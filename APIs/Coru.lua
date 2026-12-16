@@ -1,5 +1,5 @@
 return {
-    Version = "TTJYStudioERA@Coru#1.0";
+    Version = "TTJYStudioERA@Coru#1.1";
     Function = function()
         local corus = coroutine.status;
         local corur = coroutine.resume;
@@ -7,6 +7,7 @@ return {
         local coruy = coroutine.yield;
         local tfind = table.find;
         local twait = task.wait;
+        local setid = setthreadidentity or (syn and syn.set_thread_identity);
         local PlaceId = game.PlaceId;
 
         local suspendedRoute, Routines = {}, {};
@@ -14,7 +15,10 @@ return {
         return {
             New = function(name, fn)
                 if not Routines[name] then
-                    Routines[name] = coruc(fn);
+                    Routines[name] = coruc(function()
+                        if setid then setid(8); end;
+                        return fn();
+                    end);
                 end;
             end;
             Handle = function(m)
@@ -31,7 +35,8 @@ return {
             end;
             Close = function(name)
                 suspendedRoute[name] = true;
-                return coruy();
+                coruy();
+                if setid then setid(8); end;
             end;
             APC = function(mode, fn, pids, rfn)
                 local inList = tfind(pids, PlaceId) ~= nil;

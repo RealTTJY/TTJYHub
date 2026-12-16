@@ -89,7 +89,7 @@ end;
 return {
     Version = "TTJYStudioERA@1831550657#1.5";
     Function = function(rxsa,...)
-        local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.0");
+        local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.1");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
         local ESPLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/ESP.lua", "ESP.lua", "TTJYStudioERA@ESP#1.0");
         local QuestLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/CoSQuest.lua", "CoSQuest.lua", "TTJYStudioERA@CoSQuest#1.1");
@@ -1090,7 +1090,7 @@ return {
         local AutoData = {
             Welcome = GG.WelcomeExport();
             Clients = {
-                {type = "Button", EN = "No Fog", EN2 = "Remove fog and atmosphere.", TH1 = "ปิดหมอก", TH2 = "ลบหมอกและบรรยากาศ", VN1 = "Tắt sương mù", VN2 = "Xóa sương mù và hiệu ứng khí quyển.", Callback = function()
+                {type = "Button", EN = "No Fog", EN2 = "Remove fog and atmosphere.", TH1 = "à¸›à¸´à¸”à¸«à¸¡à¸­à¸", TH2 = "à¸¥à¸šà¸«à¸¡à¸­à¸à¹à¸¥à¸°à¸šà¸£à¸£à¸¢à¸²à¸à¸²à¸¨", VN1 = "Táº¯t sÆ°Æ¡ng mÃ¹", VN2 = "XÃ³a sÆ°Æ¡ng mÃ¹ vÃ  hiá»‡u á»©ng khÃ­ quyá»ƒn.", Callback = function()
                     for _, v in ipairs(Lighting:GetDescendants()) do
                         if v:IsA("Atmosphere") then
                             v:Destroy();
@@ -1098,75 +1098,75 @@ return {
                     end;
                     Lighting.FogEnd = 100000;
                 end};
-                {type = "Toggle", EN = "No Render", EN2 = "Change camera subject and disable 3D rendering.", TH1 = "ปิดการ Render", TH2 = "เปลี่ยนกล้องและปิดการ Render 3D", VN1 = "Tắt Render", VN2 = "Đổi camera và tắt kết xuất 3D.", Path = "NoRender", Indicator = "No Render", Callback = function(state)
+                {type = "Toggle", EN = "No Render", EN2 = "Change camera subject and disable 3D rendering.", TH1 = "à¸›à¸´à¸”à¸à¸²à¸£ Render", TH2 = "à¹€à¸›à¸¥à¸µà¹ˆà¸¢à¸™à¸à¸¥à¹‰à¸­à¸‡à¹à¸¥à¸°à¸›à¸´à¸”à¸à¸²à¸£ Render 3D", VN1 = "Táº¯t Render", VN2 = "Äá»•i camera vÃ  táº¯t káº¿t xuáº¥t 3D.", Path = "NoRender", Indicator = "No Render", Callback = function(state)
                     RunService:Set3dRenderingEnabled(not state);
                     local cam = Workspace.CurrentCamera;
                     if cam then
                         cam.CameraSubject = state and VoidPart or (FindFirstChild(cam, "CameraPart") or (Client.Root and Client.Root.Parent and Client.Root) or nil);
                     end;
                 end};
-                {type = "Toggle", EN = "Full Bright", EN2 = "Make the game brighter and easier to see.", TH1 = "แมพสว่าง", TH2 = "ทำให้แมพสว่างขึ้นและมองเห็นง่ายขึ้น", VN1 = "Sáng toàn map", VN2 = "Làm bản đồ sáng hơn và dễ nhìn hơn.", Path = "FullBright", Indicator = "Full Bright", Callback = function(state)
+                {type = "Toggle", EN = "Full Bright", EN2 = "Make the game brighter and easier to see.", TH1 = "à¹à¸¡à¸žà¸ªà¸§à¹ˆà¸²à¸‡", TH2 = "à¸—à¸³à¹ƒà¸«à¹‰à¹à¸¡à¸žà¸ªà¸§à¹ˆà¸²à¸‡à¸‚à¸¶à¹‰à¸™à¹à¸¥à¸°à¸¡à¸­à¸‡à¹€à¸«à¹‡à¸™à¸‡à¹ˆà¸²à¸¢à¸‚à¸¶à¹‰à¸™", VN1 = "SÃ¡ng toÃ n map", VN2 = "LÃ m báº£n Ä‘á»“ sÃ¡ng hÆ¡n vÃ  dá»… nhÃ¬n hÆ¡n.", Path = "FullBright", Indicator = "Full Bright", Callback = function(state)
                     Client.Actions.ApplyFullBright(state);
                 end};
-                {type = "Toggle", EN = "Float", EN2 = "Make your creature float in the air.", TH1 = "ลอย", TH2 = "ทำให้ตัวละครเดินบนอากาศได้", VN1 = "Đi trên không", VN2 = "Giúp sinh vật lơ lửng trên không.", Path = "Float", Indicator = "Float", Callback = function(state)
+                {type = "Toggle", EN = "Float", EN2 = "Make your creature float in the air.", TH1 = "à¸¥à¸­à¸¢", TH2 = "à¸—à¸³à¹ƒà¸«à¹‰à¸•à¸±à¸§à¸¥à¸°à¸„à¸£à¹€à¸”à¸´à¸™à¸šà¸™à¸­à¸²à¸à¸²à¸¨à¹„à¸”à¹‰", VN1 = "Äi trÃªn khÃ´ng", VN2 = "GiÃºp sinh váº­t lÆ¡ lá»­ng trÃªn khÃ´ng.", Path = "Float", Indicator = "Float", Callback = function(state)
                     if not state then Client.FloatPart.Parent = nil; end;
                 end};
                 {type = "Space"}; {type = "Divider"}; {type = "Space"};
-                {type = "Slider", EN = "Teleport Walk Speed", EN2 = "Change the speed of teleport walk.", TH1 = "ความเร็วในการเดินแบบวาร์ป", TH2 = "ปรับความเร็วในการเดินแบบวาร์ป", VN1 = "Tốc độ Teleport Walk", VN2 = "Điều chỉnh tốc độ đi bộ dịch chuyển.", Value = {Min = 1, Max = 50}, Path = "TeleportWalkSpeed"};
-                {type = "Toggle", EN = "Enable Teleport Walk", EN2 = "Enable teleport walk for creature.", TH1 = "เปิดใช้งานเดินแบบวาร์ป", TH2 = "เปิดใช้งานเดินโดยการวาร์ปไปเรื่อยๆ", VN1 = "Bật Teleport Walk", VN2 = "Bật đi bộ dịch chuyển cho sinh vật.", Path = "EnableTeleportWalk", Indicator = "Teleport Walk"};
-                {type = "Slider", EN = "Gravity", EN2 = "Change the workspace gravity.", TH1 = "แรงโน้มถ่วง", TH2 = "ปรับแรงโน้มถ่วงของแมพ", VN1 = "Trọng lực", VN2 = "Thay đổi trọng lực của thế giới.", Value = {Min = 0, Max = 192.8}, Step = 0.4, Path = "Gravity", Callback = function(value)
+                {type = "Slider", EN = "Teleport Walk Speed", EN2 = "Change the speed of teleport walk.", TH1 = "à¸„à¸§à¸²à¸¡à¹€à¸£à¹‡à¸§à¹ƒà¸™à¸à¸²à¸£à¹€à¸”à¸´à¸™à¹à¸šà¸šà¸§à¸²à¸£à¹Œà¸›", TH2 = "à¸›à¸£à¸±à¸šà¸„à¸§à¸²à¸¡à¹€à¸£à¹‡à¸§à¹ƒà¸™à¸à¸²à¸£à¹€à¸”à¸´à¸™à¹à¸šà¸šà¸§à¸²à¸£à¹Œà¸›", VN1 = "Tá»‘c Ä‘á»™ Teleport Walk", VN2 = "Äiá»u chá»‰nh tá»‘c Ä‘á»™ Ä‘i bá»™ dá»‹ch chuyá»ƒn.", Value = {Min = 1, Max = 50}, Path = "TeleportWalkSpeed"};
+                {type = "Toggle", EN = "Enable Teleport Walk", EN2 = "Enable teleport walk for creature.", TH1 = "à¹€à¸›à¸´à¸”à¹ƒà¸Šà¹‰à¸‡à¸²à¸™à¹€à¸”à¸´à¸™à¹à¸šà¸šà¸§à¸²à¸£à¹Œà¸›", TH2 = "à¹€à¸›à¸´à¸”à¹ƒà¸Šà¹‰à¸‡à¸²à¸™à¹€à¸”à¸´à¸™à¹‚à¸”à¸¢à¸à¸²à¸£à¸§à¸²à¸£à¹Œà¸›à¹„à¸›à¹€à¸£à¸·à¹ˆà¸­à¸¢à¹†", VN1 = "Báº­t Teleport Walk", VN2 = "Báº­t Ä‘i bá»™ dá»‹ch chuyá»ƒn cho sinh váº­t.", Path = "EnableTeleportWalk", Indicator = "Teleport Walk"};
+                {type = "Slider", EN = "Gravity", EN2 = "Change the workspace gravity.", TH1 = "à¹à¸£à¸‡à¹‚à¸™à¹‰à¸¡à¸–à¹ˆà¸§à¸‡", TH2 = "à¸›à¸£à¸±à¸šà¹à¸£à¸‡à¹‚à¸™à¹‰à¸¡à¸–à¹ˆà¸§à¸‡à¸‚à¸­à¸‡à¹à¸¡à¸ž", VN1 = "Trá»ng lá»±c", VN2 = "Thay Ä‘á»•i trá»ng lá»±c cá»§a tháº¿ giá»›i.", Value = {Min = 0, Max = 192.8}, Step = 0.4, Path = "Gravity", Callback = function(value)
                     Workspace.Gravity = value;
                 end};
             };
             Creature = {
-                {type = "Dropdown", EN = "Select Food", EN2 = "Select food type to auto eat.", TH1 = "เลือกอาหาร", TH2 = "เลือกประเภทอาหารที่จะกิน", VN1 = "Chọn thức ăn", VN2 = "Chọn loại thức ăn để tự động ăn.", Path = "Life/SelectFood", Values = FoodList};
-                {type = "Toggle", EN = "Auto Eat", EN2 = "Teleport & eat selected food when hungry.", TH1 = "ออโต้กิน", TH2 = "วาปและกินอาหารอัตโนมัติ", VN1 = "Tự động ăn", VN2 = "Dịch chuyển và ăn thức ăn đã chọn khi đói.", Path = "Life/AutoEat", Indicator = "Auto Eat", Callback = function(state)
+                {type = "Dropdown", EN = "Select Food", EN2 = "Select food type to auto eat.", TH1 = "à¹€à¸¥à¸·à¸­à¸à¸­à¸²à¸«à¸²à¸£", TH2 = "à¹€à¸¥à¸·à¸­à¸à¸›à¸£à¸°à¹€à¸ à¸—à¸­à¸²à¸«à¸²à¸£à¸—à¸µà¹ˆà¸ˆà¸°à¸à¸´à¸™", VN1 = "Chá»n thá»©c Äƒn", VN2 = "Chá»n loáº¡i thá»©c Äƒn Ä‘á»ƒ tá»± Ä‘á»™ng Äƒn.", Path = "Life/SelectFood", Values = FoodList};
+                {type = "Toggle", EN = "Auto Eat", EN2 = "Teleport & eat selected food when hungry.", TH1 = "à¸­à¸­à¹‚à¸•à¹‰à¸à¸´à¸™", TH2 = "à¸§à¸²à¸›à¹à¸¥à¸°à¸à¸´à¸™à¸­à¸²à¸«à¸²à¸£à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´", VN1 = "Tá»± Ä‘á»™ng Äƒn", VN2 = "Dá»‹ch chuyá»ƒn vÃ  Äƒn thá»©c Äƒn Ä‘Ã£ chá»n khi Ä‘Ã³i.", Path = "Life/AutoEat", Indicator = "Auto Eat", Callback = function(state)
                     if state then CoruTask.Handle("CoS-MainMove"); end;
                 end};
-                {type = "Toggle", EN = "Auto Drink", EN2 = "Drink water from the nearest lake automatically.", TH1 = "ออโต้ดื่มน้ำ", TH2 = "ดื่มน้ำอัตโนมัติ", VN1 = "Tự động uống nước", VN2 = "Tự động uống nước từ hồ gần nhất.", Path = "Life/AutoDrink", Indicator = "Auto Drink", Callback = function(state)
+                {type = "Toggle", EN = "Auto Drink", EN2 = "Drink water from the nearest lake automatically.", TH1 = "à¸­à¸­à¹‚à¸•à¹‰à¸”à¸·à¹ˆà¸¡à¸™à¹‰à¸³", TH2 = "à¸”à¸·à¹ˆà¸¡à¸™à¹‰à¸³à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´", VN1 = "Tá»± Ä‘á»™ng uá»‘ng nÆ°á»›c", VN2 = "Tá»± Ä‘á»™ng uá»‘ng nÆ°á»›c tá»« há»“ gáº§n nháº¥t.", Path = "Life/AutoDrink", Indicator = "Auto Drink", Callback = function(state)
                     if state then CoruTask.Handle("CoS-MainMove"); end;
                 end};
                 {type = "Space"}; {type = "Divider"}; {type = "Space"};
-                {type = "Toggle", EN = "Infinite Stamina", EN2 = "Prevent stamina loss.", TH1 = "สตามิน่าไม่จำกัด", TH2 = "ป้องกันการลดของสตามิน่า", VN1 = "Thể lực vô hạn", VN2 = "Ngăn không cho thể lực bị giảm.", Path = "Stats/InfStamina", Indicator = "Inf Stamina"};
-                {type = "Toggle", EN = "Infinite Oxygen", EN2 = "Prevent drowning underwater.", TH1 = "ออกซิเจนไม่จำกัด", TH2 = "หายใจใต้น้ำได้ไม่จำกัด", VN1 = "Oxy vô hạn", VN2 = "Ngăn chết đuối dưới nước.", Path = "Stats/InfOxygen", Indicator = "Inf Oxygen"};
-                {type = "Toggle", EN = "Infinite Charge", EN2 = "Prevent charge depletion.", TH1 = "ชาร์จไม่จำกัด", TH2 = "ป้องกันการลดของชาร์จ", VN1 = "Năng lượng vô hạn", VN2 = "Ngăn không cho thanh Charge bị giảm.", Path = "Stats/InfCharge", Indicator = "Inf Charge"};
-                {type = "Toggle", EN = "Infinite Moisture", EN2 = "Prevent moisture loss.", TH1 = "ความชื้นไม่จำกัด", TH2 = "ป้องกันการลดของความชื้น", VN1 = "Độ ẩm vô hạn", VN2 = "Ngăn không cho độ ẩm bị giảm.", Path = "Stats/InfMoisture", Indicator = "Inf Moisture"};
+                {type = "Toggle", EN = "Infinite Stamina", EN2 = "Prevent stamina loss.", TH1 = "à¸ªà¸•à¸²à¸¡à¸´à¸™à¹ˆà¸²à¹„à¸¡à¹ˆà¸ˆà¸³à¸à¸±à¸”", TH2 = "à¸›à¹‰à¸­à¸‡à¸à¸±à¸™à¸à¸²à¸£à¸¥à¸”à¸‚à¸­à¸‡à¸ªà¸•à¸²à¸¡à¸´à¸™à¹ˆà¸²", VN1 = "Thá»ƒ lá»±c vÃ´ háº¡n", VN2 = "NgÄƒn khÃ´ng cho thá»ƒ lá»±c bá»‹ giáº£m.", Path = "Stats/InfStamina", Indicator = "Inf Stamina"};
+                {type = "Toggle", EN = "Infinite Oxygen", EN2 = "Prevent drowning underwater.", TH1 = "à¸­à¸­à¸à¸‹à¸´à¹€à¸ˆà¸™à¹„à¸¡à¹ˆà¸ˆà¸³à¸à¸±à¸”", TH2 = "à¸«à¸²à¸¢à¹ƒà¸ˆà¹ƒà¸•à¹‰à¸™à¹‰à¸³à¹„à¸”à¹‰à¹„à¸¡à¹ˆà¸ˆà¸³à¸à¸±à¸”", VN1 = "Oxy vÃ´ háº¡n", VN2 = "NgÄƒn cháº¿t Ä‘uá»‘i dÆ°á»›i nÆ°á»›c.", Path = "Stats/InfOxygen", Indicator = "Inf Oxygen"};
+                {type = "Toggle", EN = "Infinite Charge", EN2 = "Prevent charge depletion.", TH1 = "à¸Šà¸²à¸£à¹Œà¸ˆà¹„à¸¡à¹ˆà¸ˆà¸³à¸à¸±à¸”", TH2 = "à¸›à¹‰à¸­à¸‡à¸à¸±à¸™à¸à¸²à¸£à¸¥à¸”à¸‚à¸­à¸‡à¸Šà¸²à¸£à¹Œà¸ˆ", VN1 = "NÄƒng lÆ°á»£ng vÃ´ háº¡n", VN2 = "NgÄƒn khÃ´ng cho thanh Charge bá»‹ giáº£m.", Path = "Stats/InfCharge", Indicator = "Inf Charge"};
+                {type = "Toggle", EN = "Infinite Moisture", EN2 = "Prevent moisture loss.", TH1 = "à¸„à¸§à¸²à¸¡à¸Šà¸·à¹‰à¸™à¹„à¸¡à¹ˆà¸ˆà¸³à¸à¸±à¸”", TH2 = "à¸›à¹‰à¸­à¸‡à¸à¸±à¸™à¸à¸²à¸£à¸¥à¸”à¸‚à¸­à¸‡à¸„à¸§à¸²à¸¡à¸Šà¸·à¹‰à¸™", VN1 = "Äá»™ áº©m vÃ´ háº¡n", VN2 = "NgÄƒn khÃ´ng cho Ä‘á»™ áº©m bá»‹ giáº£m.", Path = "Stats/InfMoisture", Indicator = "Inf Moisture"};
                 {type = "Space"}; {type = "Divider"}; {type = "Space"};
-                {type = "Toggle", EN = "Admin Buff (Godmode)", EN2 = "Apply AdminImmunity attribute.", TH1 = "อมตะ (Admin Buff)", TH2 = "เปิดใช้งานบัพอมตะ", VN1 = "Bất tử (Admin Buff)", VN2 = "Áp dụng thuộc tính miễn nhiễm sát thương.", Path = "Godmode/AdminImmunity", Indicator = "Godmode", Callback = function(state)
+                {type = "Toggle", EN = "Admin Buff (Godmode)", EN2 = "Apply AdminImmunity attribute.", TH1 = "à¸­à¸¡à¸•à¸° (Admin Buff)", TH2 = "à¹€à¸›à¸´à¸”à¹ƒà¸Šà¹‰à¸‡à¸²à¸™à¸šà¸±à¸žà¸­à¸¡à¸•à¸°", VN1 = "Báº¥t tá»­ (Admin Buff)", VN2 = "Ãp dá»¥ng thuá»™c tÃ­nh miá»…n nhiá»…m sÃ¡t thÆ°Æ¡ng.", Path = "Godmode/AdminImmunity", Indicator = "Godmode", Callback = function(state)
                     if state then CoruTask.Handle("CoS-Passive"); end;
                 end};
-                {type = "Toggle", EN = "Auto Cower", EN2 = "Keep Cower mood active.", TH1 = "ออโต้ Cower", TH2 = "คงสถานะ Cower ตลอดเวลา", VN1 = "Tự động Cower", VN2 = "Luôn giữ trạng thái Cower.", Path = "Mood/Cower", Indicator = "Auto Cower", Callback = function(state)
+                {type = "Toggle", EN = "Auto Cower", EN2 = "Keep Cower mood active.", TH1 = "à¸­à¸­à¹‚à¸•à¹‰ Cower", TH2 = "à¸„à¸‡à¸ªà¸–à¸²à¸™à¸° Cower à¸•à¸¥à¸­à¸”à¹€à¸§à¸¥à¸²", VN1 = "Tá»± Ä‘á»™ng Cower", VN2 = "LuÃ´n giá»¯ tráº¡ng thÃ¡i Cower.", Path = "Mood/Cower", Indicator = "Auto Cower", Callback = function(state)
                     if state then CoruTask.Handle("CoS-Passive"); end;
                 end};
-                {type = "Toggle", EN = "Auto Aggressive", EN2 = "Keep Aggression mood active.", TH1 = "ออโต้ Aggressive", TH2 = "คงสถานะ Aggressive ตลอดเวลา", VN1 = "Tự động Aggressive", VN2 = "Luôn giữ trạng thái Aggressive.", Path = "Mood/Aggressive", Indicator = "Auto Aggressive", Callback = function(state)
+                {type = "Toggle", EN = "Auto Aggressive", EN2 = "Keep Aggression mood active.", TH1 = "à¸­à¸­à¹‚à¸•à¹‰ Aggressive", TH2 = "à¸„à¸‡à¸ªà¸–à¸²à¸™à¸° Aggressive à¸•à¸¥à¸­à¸”à¹€à¸§à¸¥à¸²", VN1 = "Tá»± Ä‘á»™ng Aggressive", VN2 = "LuÃ´n giá»¯ tráº¡ng thÃ¡i Aggressive.", Path = "Mood/Aggressive", Indicator = "Auto Aggressive", Callback = function(state)
                     if state then CoruTask.Handle("CoS-Passive"); end;
                 end};
-                {type = "Toggle", EN = "Auto Hide Scent", EN2 = "Keep HideScent buff active.", TH1 = "ออโต้ซ่อนกลิ่น", TH2 = "เปิดบัพซ่อนกลิ่นอัตโนมัติ", VN1 = "Tự động ẩn mùi", VN2 = "Luôn giữ hiệu ứng ẩn mùi.", Path = "Mood/HideScent", Indicator = "Hide Scent", Callback = function(state)
+                {type = "Toggle", EN = "Auto Hide Scent", EN2 = "Keep HideScent buff active.", TH1 = "à¸­à¸­à¹‚à¸•à¹‰à¸‹à¹ˆà¸­à¸™à¸à¸¥à¸´à¹ˆà¸™", TH2 = "à¹€à¸›à¸´à¸”à¸šà¸±à¸žà¸‹à¹ˆà¸­à¸™à¸à¸¥à¸´à¹ˆà¸™à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´", VN1 = "Tá»± Ä‘á»™ng áº©n mÃ¹i", VN2 = "LuÃ´n giá»¯ hiá»‡u á»©ng áº©n mÃ¹i.", Path = "Mood/HideScent", Indicator = "Hide Scent", Callback = function(state)
                     if state then CoruTask.Handle("CoS-Passive"); end;
                 end};
             };
             Automation = {
-                {type = "Toggle", EN = "Auto Collect Shooms", EN2 = "Teleport & collect shoom piles.", TH1 = "ออโต้เก็บ Shooms", TH2 = "วาปและเก็บกอง Shooms", VN1 = "Tự động nhặt Shooms", VN2 = "Dịch chuyển và nhặt Shooms.", Path = "Shooms", Indicator = "Auto Shooms", Callback = function(state)
+                {type = "Toggle", EN = "Auto Collect Shooms", EN2 = "Teleport & collect shoom piles.", TH1 = "à¸­à¸­à¹‚à¸•à¹‰à¹€à¸à¹‡à¸š Shooms", TH2 = "à¸§à¸²à¸›à¹à¸¥à¸°à¹€à¸à¹‡à¸šà¸à¸­à¸‡ Shooms", VN1 = "Tá»± Ä‘á»™ng nháº·t Shooms", VN2 = "Dá»‹ch chuyá»ƒn vÃ  nháº·t Shooms.", Path = "Shooms", Indicator = "Auto Shooms", Callback = function(state)
                     if state then CoruTask.Handle("CoS-MainMove"); end;
                 end};
-                {type = "Toggle", EN = "Auto Collect Gacha Tokens", EN2 = "Collect nearby Gacha tokens.", TH1 = "ออโต้เก็บโทเคน Gacha", TH2 = "เก็บโทเคน Gacha อัตโนมัติ", VN1 = "Tự động nhặt Gacha Token", VN2 = "Tự động nhặt Gacha Token gần đó.", Path = "GachaTokens", Indicator = "Auto Tokens", Callback = function(state)
+                {type = "Toggle", EN = "Auto Collect Gacha Tokens", EN2 = "Collect nearby Gacha tokens.", TH1 = "à¸­à¸­à¹‚à¸•à¹‰à¹€à¸à¹‡à¸šà¹‚à¸—à¹€à¸„à¸™ Gacha", TH2 = "à¹€à¸à¹‡à¸šà¹‚à¸—à¹€à¸„à¸™ Gacha à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´", VN1 = "Tá»± Ä‘á»™ng nháº·t Gacha Token", VN2 = "Tá»± Ä‘á»™ng nháº·t Gacha Token gáº§n Ä‘Ã³.", Path = "GachaTokens", Indicator = "Auto Tokens", Callback = function(state)
                     if state then CoruTask.Handle("CoS-Passive"); end;
                 end};
-                {type = "Button", EN = "Stream Map Entities (Once)", EN2 = "One-shot RequestStreamAroundAsync for unrendered foods & players.", TH1 = "โหลดโหนดอาหารและผู้เล่น", TH2 = "โหลดตำแหน่งอาหารและผู้เล่นครั้งเดียว (ลดปัญหาบัคโหลดแมพ)", VN1 = "Tải thực thể bản đồ (1 lần)", VN2 = "Tải một lần các điểm thức ăn và người chơi chưa render.", Callback = function()
+                {type = "Button", EN = "Stream Map Entities (Once)", EN2 = "One-shot RequestStreamAroundAsync for unrendered foods & players.", TH1 = "à¹‚à¸«à¸¥à¸”à¹‚à¸«à¸™à¸”à¸­à¸²à¸«à¸²à¸£à¹à¸¥à¸°à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™", TH2 = "à¹‚à¸«à¸¥à¸”à¸•à¸³à¹à¸«à¸™à¹ˆà¸‡à¸­à¸²à¸«à¸²à¸£à¹à¸¥à¸°à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™à¸„à¸£à¸±à¹‰à¸‡à¹€à¸”à¸µà¸¢à¸§ (à¸¥à¸”à¸›à¸±à¸à¸«à¸²à¸šà¸±à¸„à¹‚à¸«à¸¥à¸”à¹à¸¡à¸ž)", VN1 = "Táº£i thá»±c thá»ƒ báº£n Ä‘á»“ (1 láº§n)", VN2 = "Táº£i má»™t láº§n cÃ¡c Ä‘iá»ƒm thá»©c Äƒn vÃ  ngÆ°á»i chÆ¡i chÆ°a render.", Callback = function()
                     tspawn(FarmLib.StreamEntitiesOnce);
                 end};
                 {type = "Space"}; {type = "Divider"}; {type = "Space"};
-                {type = "Dropdown", EN = "Select Farm Food", EN2 = "Select food types to farm or donate.", TH1 = "เลือกอาหารสำหรับฟาร์ม", TH2 = "เลือกประเภทอาหารที่จะฟาร์มหรือโดเนท", VN1 = "Chọn thức ăn farm", VN2 = "Chọn các loại thức ăn để farm hoặc hiến tế.", Path = "Farm/SelectFood", Multi = true, Values = FarmFoodList};
-                {type = "Toggle", EN = "Auto Farm Food", EN2 = "Grab selected food and drop at start position.", TH1 = "ออโต้ฟาร์มอาหาร", TH2 = "เก็บอาหารที่เลือกมาวางไว้จุดเริ่มต้น", VN1 = "Tự động farm thức ăn", VN2 = "Nhặt thức ăn đã chọn và thả tại vị trí ban đầu.", Path = "Farm/AutoFarm", Indicator = "Auto Farm", Callback = function(state)
+                {type = "Dropdown", EN = "Select Farm Food", EN2 = "Select food types to farm or donate.", TH1 = "à¹€à¸¥à¸·à¸­à¸à¸­à¸²à¸«à¸²à¸£à¸ªà¸³à¸«à¸£à¸±à¸šà¸Ÿà¸²à¸£à¹Œà¸¡", TH2 = "à¹€à¸¥à¸·à¸­à¸à¸›à¸£à¸°à¹€à¸ à¸—à¸­à¸²à¸«à¸²à¸£à¸—à¸µà¹ˆà¸ˆà¸°à¸Ÿà¸²à¸£à¹Œà¸¡à¸«à¸£à¸·à¸­à¹‚à¸”à¹€à¸™à¸—", VN1 = "Chá»n thá»©c Äƒn farm", VN2 = "Chá»n cÃ¡c loáº¡i thá»©c Äƒn Ä‘á»ƒ farm hoáº·c hiáº¿n táº¿.", Path = "Farm/SelectFood", Multi = true, Values = FarmFoodList};
+                {type = "Toggle", EN = "Auto Farm Food", EN2 = "Grab selected food and drop at start position.", TH1 = "à¸­à¸­à¹‚à¸•à¹‰à¸Ÿà¸²à¸£à¹Œà¸¡à¸­à¸²à¸«à¸²à¸£", TH2 = "à¹€à¸à¹‡à¸šà¸­à¸²à¸«à¸²à¸£à¸—à¸µà¹ˆà¹€à¸¥à¸·à¸­à¸à¸¡à¸²à¸§à¸²à¸‡à¹„à¸§à¹‰à¸ˆà¸¸à¸”à¹€à¸£à¸´à¹ˆà¸¡à¸•à¹‰à¸™", VN1 = "Tá»± Ä‘á»™ng farm thá»©c Äƒn", VN2 = "Nháº·t thá»©c Äƒn Ä‘Ã£ chá»n vÃ  tháº£ táº¡i vá»‹ trÃ­ ban Ä‘áº§u.", Path = "Farm/AutoFarm", Indicator = "Auto Farm", Callback = function(state)
                     if state then CoruTask.Handle("CoS-MainMove"); end;
                 end};
-                {type = "Toggle", EN = "Auto Donate Shrine", EN2 = "Grab food and donate to available Warden Shrines.", TH1 = "ออโต้โดเนท Shrine", TH2 = "เก็บอาหารไปโดเนทที่ Shrine อัตโนมัติ", VN1 = "Tự động hiến tế Shrine", VN2 = "Nhặt thức ăn và hiến tế cho các Warden Shrine.", Path = "Farm/AutoDonateShrine", Indicator = "Auto Donate", Callback = function(state)
+                {type = "Toggle", EN = "Auto Donate Shrine", EN2 = "Grab food and donate to available Warden Shrines.", TH1 = "à¸­à¸­à¹‚à¸•à¹‰à¹‚à¸”à¹€à¸™à¸— Shrine", TH2 = "à¹€à¸à¹‡à¸šà¸­à¸²à¸«à¸²à¸£à¹„à¸›à¹‚à¸”à¹€à¸™à¸—à¸—à¸µà¹ˆ Shrine à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´", VN1 = "Tá»± Ä‘á»™ng hiáº¿n táº¿ Shrine", VN2 = "Nháº·t thá»©c Äƒn vÃ  hiáº¿n táº¿ cho cÃ¡c Warden Shrine.", Path = "Farm/AutoDonateShrine", Indicator = "Auto Donate", Callback = function(state)
                     if state then CoruTask.Handle("CoS-MainMove"); end;
                 end};
             };
             Combat = {
-                {type = "Dropdown", EN = "Select Target", EN2 = "Select target for Damage Aura.", TH1 = "เลือกเป้าหมาย", TH2 = "เลือกเป้าหมายสำหรับดาเมจออร่า", VN1 = "Chọn mục tiêu", VN2 = "Chọn mục tiêu cho Damage Aura.", Global = "TargetDropdown", Path = "DMGAura/SelectTarget", Values = {"All"}, RECall = {
-                    EN = "Refresh"; TH1 = "รีเฟรช"; VN1 = "Làm mới"; RECall = function()
+                {type = "Dropdown", EN = "Select Target", EN2 = "Select target for Damage Aura.", TH1 = "à¹€à¸¥à¸·à¸­à¸à¹€à¸›à¹‰à¸²à¸«à¸¡à¸²à¸¢", TH2 = "à¹€à¸¥à¸·à¸­à¸à¹€à¸›à¹‰à¸²à¸«à¸¡à¸²à¸¢à¸ªà¸³à¸«à¸£à¸±à¸šà¸”à¸²à¹€à¸¡à¸ˆà¸­à¸­à¸£à¹ˆà¸²", VN1 = "Chá»n má»¥c tiÃªu", VN2 = "Chá»n má»¥c tiÃªu cho Damage Aura.", Global = "TargetDropdown", Path = "DMGAura/SelectTarget", Values = {"All"}, RECall = {
+                    EN = "Refresh"; TH1 = "à¸£à¸µà¹€à¸Ÿà¸£à¸Š"; VN1 = "LÃ m má»›i"; RECall = function()
                         local tbl = {"All"};
                         for _, plr in ipairs(Players:GetPlayers()) do
                             if plr ~= selff then tinsert(tbl, plr.Name); end;
@@ -1174,18 +1174,18 @@ return {
                         return tbl;
                     end;
                 }};
-                {type = "Slider", EN = "Damage Aura Range (Creatures)", EN2 = "Attack range for creatures.", TH1 = "ระยะดาเมจออร่า (สัตว์)", TH2 = "ระยะโจมตีสัตว์รอบตัว", VN1 = "Phạm vi Damage Aura (Sinh vật)", VN2 = "Phạm vi tấn công sinh vật.", Path = "DMGAura/CreatureRange", Value = {Min = 1, Max = 300}};
-                {type = "Slider", EN = "Damage Aura Range (Resources)", EN2 = "Attack range for resources.", TH1 = "ระยะดาเมจออร่า (ทรัพยากร)", TH2 = "ระยะตีทรัพยากรรอบตัว", VN1 = "Phạm vi Damage Aura (Tài nguyên)", VN2 = "Phạm vi phá tài nguyên.", Path = "DMGAura/ResourceRange", Value = {Min = 1, Max = 300}};
-                {type = "Toggle", EN = "Damage Aura Creatures", EN2 = "Damage selected targets within range.", TH1 = "ดาเมจออร่าสัตว์", TH2 = "ทำดาเมจใส่เป้าหมายในระยะ", VN1 = "Damage Aura Sinh vật", VN2 = "Gây sát thương mục tiêu đã chọn trong phạm vi.", Path = "DMGAura/EnableCreatures", Indicator = "DMG Aura", Callback = function(state)
+                {type = "Slider", EN = "Damage Aura Range (Creatures)", EN2 = "Attack range for creatures.", TH1 = "à¸£à¸°à¸¢à¸°à¸”à¸²à¹€à¸¡à¸ˆà¸­à¸­à¸£à¹ˆà¸² (à¸ªà¸±à¸•à¸§à¹Œ)", TH2 = "à¸£à¸°à¸¢à¸°à¹‚à¸ˆà¸¡à¸•à¸µà¸ªà¸±à¸•à¸§à¹Œà¸£à¸­à¸šà¸•à¸±à¸§", VN1 = "Pháº¡m vi Damage Aura (Sinh váº­t)", VN2 = "Pháº¡m vi táº¥n cÃ´ng sinh váº­t.", Path = "DMGAura/CreatureRange", Value = {Min = 1, Max = 300}};
+                {type = "Slider", EN = "Damage Aura Range (Resources)", EN2 = "Attack range for resources.", TH1 = "à¸£à¸°à¸¢à¸°à¸”à¸²à¹€à¸¡à¸ˆà¸­à¸­à¸£à¹ˆà¸² (à¸—à¸£à¸±à¸žà¸¢à¸²à¸à¸£)", TH2 = "à¸£à¸°à¸¢à¸°à¸•à¸µà¸—à¸£à¸±à¸žà¸¢à¸²à¸à¸£à¸£à¸­à¸šà¸•à¸±à¸§", VN1 = "Pháº¡m vi Damage Aura (TÃ i nguyÃªn)", VN2 = "Pháº¡m vi phÃ¡ tÃ i nguyÃªn.", Path = "DMGAura/ResourceRange", Value = {Min = 1, Max = 300}};
+                {type = "Toggle", EN = "Damage Aura Creatures", EN2 = "Damage selected targets within range.", TH1 = "à¸”à¸²à¹€à¸¡à¸ˆà¸­à¸­à¸£à¹ˆà¸²à¸ªà¸±à¸•à¸§à¹Œ", TH2 = "à¸—à¸³à¸”à¸²à¹€à¸¡à¸ˆà¹ƒà¸ªà¹ˆà¹€à¸›à¹‰à¸²à¸«à¸¡à¸²à¸¢à¹ƒà¸™à¸£à¸°à¸¢à¸°", VN1 = "Damage Aura Sinh váº­t", VN2 = "GÃ¢y sÃ¡t thÆ°Æ¡ng má»¥c tiÃªu Ä‘Ã£ chá»n trong pháº¡m vi.", Path = "DMGAura/EnableCreatures", Indicator = "DMG Aura", Callback = function(state)
                     if state then CoruTask.Handle("CoS-Passive"); end;
                 end};
-                {type = "Toggle", EN = "Damage Aura Resources", EN2 = "Damage resources within range.", TH1 = "ดาเมจออร่าทรัพยากร", TH2 = "ทำดาเมจใส่ทรัพยากรในระยะ", VN1 = "Damage Aura Tài nguyên", VN2 = "Gây sát thương tài nguyên trong phạm vi.", Path = "DMGAura/EnableResources", Indicator = "Resource Aura", Callback = function(state)
+                {type = "Toggle", EN = "Damage Aura Resources", EN2 = "Damage resources within range.", TH1 = "à¸”à¸²à¹€à¸¡à¸ˆà¸­à¸­à¸£à¹ˆà¸²à¸—à¸£à¸±à¸žà¸¢à¸²à¸à¸£", TH2 = "à¸—à¸³à¸”à¸²à¹€à¸¡à¸ˆà¹ƒà¸ªà¹ˆà¸—à¸£à¸±à¸žà¸¢à¸²à¸à¸£à¹ƒà¸™à¸£à¸°à¸¢à¸°", VN1 = "Damage Aura TÃ i nguyÃªn", VN2 = "GÃ¢y sÃ¡t thÆ°Æ¡ng tÃ i nguyÃªn trong pháº¡m vi.", Path = "DMGAura/EnableResources", Indicator = "Resource Aura", Callback = function(state)
                     if state then CoruTask.Handle("CoS-Passive"); end;
                 end};
                 {type = "Space"}; {type = "Divider"}; {type = "Space"};
-                {type = "Slider", EN = "Escape Health %", EN2 = "HP % threshold to escape to sky.", TH1 = "% เลือดสำหรับหนี", TH2 = "วาปหนีขึ้นฟ้าเมื่อเลือดต่ำกว่า % นี้", VN1 = "% Máu thoát hiểm", VN2 = "Ngưỡng % máu để dịch chuyển lên trời.", Path = "Death/Escape", Value = {Min = 1, Max = 100}};
-                {type = "Slider", EN = "Return Health %", EN2 = "HP % threshold to return back.", TH1 = "% เลือดสำหรับกลับ", TH2 = "วาปกลับเมื่อเลือดฟื้นเกิน % นี้", VN1 = "% Máu quay lại", VN2 = "Ngưỡng % máu để quay về vị trí cũ.", Path = "Death/Return", Value = {Min = 1, Max = 100}};
-                {type = "Toggle", EN = "Anti Death", EN2 = "Teleport to safety when low HP and return when healed.", TH1 = "กันตาย", TH2 = "วาปหนีเมื่อเลือดต่ำและกลับเมื่อเลือดเต็ม", VN1 = "Chống chết", VN2 = "Dịch chuyển lên cao khi yếu máu và quay lại khi hồi.", Path = "Death/AntiDeath", Indicator = "Anti Death", Callback = function(state)
+                {type = "Slider", EN = "Escape Health %", EN2 = "HP % threshold to escape to sky.", TH1 = "% à¹€à¸¥à¸·à¸­à¸”à¸ªà¸³à¸«à¸£à¸±à¸šà¸«à¸™à¸µ", TH2 = "à¸§à¸²à¸›à¸«à¸™à¸µà¸‚à¸¶à¹‰à¸™à¸Ÿà¹‰à¸²à¹€à¸¡à¸·à¹ˆà¸­à¹€à¸¥à¸·à¸­à¸”à¸•à¹ˆà¸³à¸à¸§à¹ˆà¸² % à¸™à¸µà¹‰", VN1 = "% MÃ¡u thoÃ¡t hiá»ƒm", VN2 = "NgÆ°á»¡ng % mÃ¡u Ä‘á»ƒ dá»‹ch chuyá»ƒn lÃªn trá»i.", Path = "Death/Escape", Value = {Min = 1, Max = 100}};
+                {type = "Slider", EN = "Return Health %", EN2 = "HP % threshold to return back.", TH1 = "% à¹€à¸¥à¸·à¸­à¸”à¸ªà¸³à¸«à¸£à¸±à¸šà¸à¸¥à¸±à¸š", TH2 = "à¸§à¸²à¸›à¸à¸¥à¸±à¸šà¹€à¸¡à¸·à¹ˆà¸­à¹€à¸¥à¸·à¸­à¸”à¸Ÿà¸·à¹‰à¸™à¹€à¸à¸´à¸™ % à¸™à¸µà¹‰", VN1 = "% MÃ¡u quay láº¡i", VN2 = "NgÆ°á»¡ng % mÃ¡u Ä‘á»ƒ quay vá» vá»‹ trÃ­ cÅ©.", Path = "Death/Return", Value = {Min = 1, Max = 100}};
+                {type = "Toggle", EN = "Anti Death", EN2 = "Teleport to safety when low HP and return when healed.", TH1 = "à¸à¸±à¸™à¸•à¸²à¸¢", TH2 = "à¸§à¸²à¸›à¸«à¸™à¸µà¹€à¸¡à¸·à¹ˆà¸­à¹€à¸¥à¸·à¸­à¸”à¸•à¹ˆà¸³à¹à¸¥à¸°à¸à¸¥à¸±à¸šà¹€à¸¡à¸·à¹ˆà¸­à¹€à¸¥à¸·à¸­à¸”à¹€à¸•à¹‡à¸¡", VN1 = "Chá»‘ng cháº¿t", VN2 = "Dá»‹ch chuyá»ƒn lÃªn cao khi yáº¿u mÃ¡u vÃ  quay láº¡i khi há»“i.", Path = "Death/AntiDeath", Indicator = "Anti Death", Callback = function(state)
                     if state then
                         CoruTask.Handle("CoS-SafeNet");
                     elseif State.HealthSavedPosition then
@@ -1195,24 +1195,24 @@ return {
                     end;
                 end};
                 {type = "Space"}; {type = "Divider"}; {type = "Space"};
-                {type = "Toggle", EN = "Auto Farm Kills (Risky)", EN2 = "Teleport & kill players one by one (Bannable).", TH1 = "ออโต้ฟาร์มคิล (เสี่ยงแบน)", TH2 = "วาปไล่ตีผู้เล่นทีละคน (เสี่ยงโดนแบน)", VN1 = "Tự động farm Kill (Rủi ro)", VN2 = "Dịch chuyển và hạ từng người chơi (Có thể bị ban).", Path = "Kill/AutoKill", Indicator = "Auto Kill", Callback = function(state)
+                {type = "Toggle", EN = "Auto Farm Kills (Risky)", EN2 = "Teleport & kill players one by one (Bannable).", TH1 = "à¸­à¸­à¹‚à¸•à¹‰à¸Ÿà¸²à¸£à¹Œà¸¡à¸„à¸´à¸¥ (à¹€à¸ªà¸µà¹ˆà¸¢à¸‡à¹à¸šà¸™)", TH2 = "à¸§à¸²à¸›à¹„à¸¥à¹ˆà¸•à¸µà¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™à¸—à¸µà¸¥à¸°à¸„à¸™ (à¹€à¸ªà¸µà¹ˆà¸¢à¸‡à¹‚à¸”à¸™à¹à¸šà¸™)", VN1 = "Tá»± Ä‘á»™ng farm Kill (Rá»§i ro)", VN2 = "Dá»‹ch chuyá»ƒn vÃ  háº¡ tá»«ng ngÆ°á»i chÆ¡i (CÃ³ thá»ƒ bá»‹ ban).", Path = "Kill/AutoKill", Indicator = "Auto Kill", Callback = function(state)
                     if state then CoruTask.Handle("CoS-MainMove"); end;
                 end};
-                {type = "Toggle", EN = "Auto Kill Everyone (Risky)", EN2 = "Damage everyone in the server.", TH1 = "ออโต้ตีทุกคน (เสี่ยงแบน)", TH2 = "ทำดาเมจใส่ทุกคนในเซิร์ฟเวอร์", VN1 = "Đánh tất cả mọi người (Rủi ro)", VN2 = "Gây sát thương lên toàn bộ người chơi.", Path = "Kill/AutoKillEveryone", Callback = function(state)
+                {type = "Toggle", EN = "Auto Kill Everyone (Risky)", EN2 = "Damage everyone in the server.", TH1 = "à¸­à¸­à¹‚à¸•à¹‰à¸•à¸µà¸—à¸¸à¸à¸„à¸™ (à¹€à¸ªà¸µà¹ˆà¸¢à¸‡à¹à¸šà¸™)", TH2 = "à¸—à¸³à¸”à¸²à¹€à¸¡à¸ˆà¹ƒà¸ªà¹ˆà¸—à¸¸à¸à¸„à¸™à¹ƒà¸™à¹€à¸‹à¸´à¸£à¹Œà¸Ÿà¹€à¸§à¸­à¸£à¹Œ", VN1 = "ÄÃ¡nh táº¥t cáº£ má»i ngÆ°á»i (Rá»§i ro)", VN2 = "GÃ¢y sÃ¡t thÆ°Æ¡ng lÃªn toÃ n bá»™ ngÆ°á»i chÆ¡i.", Path = "Kill/AutoKillEveryone", Callback = function(state)
                     if state then CoruTask.Handle("CoS-Passive"); end;
                 end};
-                {type = "Toggle", EN = "Auto Destroy All Resources (Risky)", EN2 = "Damage all resources in the server.", TH1 = "ออโต้ตีทรัพยากรทั้งหมด (เสี่ยงแบน)", TH2 = "ทำดาเมจใส่ทรัพยากรทั้งหมดในแมพ", VN1 = "Phá toàn bộ tài nguyên (Rủi ro)", VN2 = "Gây sát thương lên toàn bộ tài nguyên.", Path = "Kill/AutoDestroyResources", Callback = function(state)
+                {type = "Toggle", EN = "Auto Destroy All Resources (Risky)", EN2 = "Damage all resources in the server.", TH1 = "à¸­à¸­à¹‚à¸•à¹‰à¸•à¸µà¸—à¸£à¸±à¸žà¸¢à¸²à¸à¸£à¸—à¸±à¹‰à¸‡à¸«à¸¡à¸” (à¹€à¸ªà¸µà¹ˆà¸¢à¸‡à¹à¸šà¸™)", TH2 = "à¸—à¸³à¸”à¸²à¹€à¸¡à¸ˆà¹ƒà¸ªà¹ˆà¸—à¸£à¸±à¸žà¸¢à¸²à¸à¸£à¸—à¸±à¹‰à¸‡à¸«à¸¡à¸”à¹ƒà¸™à¹à¸¡à¸ž", VN1 = "PhÃ¡ toÃ n bá»™ tÃ i nguyÃªn (Rá»§i ro)", VN2 = "GÃ¢y sÃ¡t thÆ°Æ¡ng lÃªn toÃ n bá»™ tÃ i nguyÃªn.", Path = "Kill/AutoDestroyResources", Callback = function(state)
                     if state then CoruTask.Handle("CoS-Passive"); end;
                 end};
             };
             Teleport = {
-                {type = "Toggle", EN = "Auto Teleport (Map)", EN2 = "Teleport automatically when you place a map pin.", TH1 = "ออโต้วาป (แผนที่)", TH2 = "วาปอัตโนมัติเมื่อปักหมุดบนแผนที่", VN1 = "Tự động dịch chuyển (Bản đồ)", VN2 = "Tự động dịch chuyển khi ghim trên bản đồ.", Path = "AutoTeleportMap", Indicator = "Auto TP Map"};
-                {type = "Button", EN = "Teleport (Map Pin)", EN2 = "Teleport to the last pinned map location.", TH1 = "วาปไปจุดปักหมุด", TH2 = "วาปไปยังจุดที่ปักหมุดล่าสุด", VN1 = "Dịch chuyển (Ghim bản đồ)", VN2 = "Dịch chuyển đến vị trí vừa ghim.", Callback = function()
+                {type = "Toggle", EN = "Auto Teleport (Map)", EN2 = "Teleport automatically when you place a map pin.", TH1 = "à¸­à¸­à¹‚à¸•à¹‰à¸§à¸²à¸› (à¹à¸œà¸™à¸—à¸µà¹ˆ)", TH2 = "à¸§à¸²à¸›à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´à¹€à¸¡à¸·à¹ˆà¸­à¸›à¸±à¸à¸«à¸¡à¸¸à¸”à¸šà¸™à¹à¸œà¸™à¸—à¸µà¹ˆ", VN1 = "Tá»± Ä‘á»™ng dá»‹ch chuyá»ƒn (Báº£n Ä‘á»“)", VN2 = "Tá»± Ä‘á»™ng dá»‹ch chuyá»ƒn khi ghim trÃªn báº£n Ä‘á»“.", Path = "AutoTeleportMap", Indicator = "Auto TP Map"};
+                {type = "Button", EN = "Teleport (Map Pin)", EN2 = "Teleport to the last pinned map location.", TH1 = "à¸§à¸²à¸›à¹„à¸›à¸ˆà¸¸à¸”à¸›à¸±à¸à¸«à¸¡à¸¸à¸”", TH2 = "à¸§à¸²à¸›à¹„à¸›à¸¢à¸±à¸‡à¸ˆà¸¸à¸”à¸—à¸µà¹ˆà¸›à¸±à¸à¸«à¸¡à¸¸à¸”à¸¥à¹ˆà¸²à¸ªà¸¸à¸”", VN1 = "Dá»‹ch chuyá»ƒn (Ghim báº£n Ä‘á»“)", VN2 = "Dá»‹ch chuyá»ƒn Ä‘áº¿n vá»‹ trÃ­ vá»«a ghim.", Callback = function()
                     if State.WayPos then Util.Tp(State.WayPos); end;
                 end};
                 {type = "Space"};
-                {type = "Dropdown", EN = "Select Player", EN2 = "Select player to teleport to.", TH1 = "เลือกผู้เล่น", TH2 = "เลือกผู้เล่นที่จะวาปไปหา", VN1 = "Chọn người chơi", VN2 = "Chọn người chơi để dịch chuyển đến.", Path = "SelectPlayer", Values = {}, RECall = {
-                    EN = "Refresh"; TH1 = "รีเฟรช"; VN1 = "Làm mới"; RECall = function()
+                {type = "Dropdown", EN = "Select Player", EN2 = "Select player to teleport to.", TH1 = "à¹€à¸¥à¸·à¸­à¸à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™", TH2 = "à¹€à¸¥à¸·à¸­à¸à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™à¸—à¸µà¹ˆà¸ˆà¸°à¸§à¸²à¸›à¹„à¸›à¸«à¸²", VN1 = "Chá»n ngÆ°á»i chÆ¡i", VN2 = "Chá»n ngÆ°á»i chÆ¡i Ä‘á»ƒ dá»‹ch chuyá»ƒn Ä‘áº¿n.", Path = "SelectPlayer", Values = {}, RECall = {
+                    EN = "Refresh"; TH1 = "à¸£à¸µà¹€à¸Ÿà¸£à¸Š"; VN1 = "LÃ m má»›i"; RECall = function()
                         local tbl = {};
                         for _, plr in ipairs(Players:GetPlayers()) do
                             if plr ~= selff then tinsert(tbl, plr.Name); end;
@@ -1220,7 +1220,7 @@ return {
                         return tbl;
                     end;
                 }};
-                {type = "Button", EN = "Teleport To Player", EN2 = "Teleport to the selected player.", TH1 = "วาปไปหาผู้เล่น", TH2 = "วาปไปหาผู้เล่นที่เลือกไว้", VN1 = "Dịch chuyển tới người chơi", VN2 = "Dịch chuyển đến người chơi đã chọn.", Callback = function()
+                {type = "Button", EN = "Teleport To Player", EN2 = "Teleport to the selected player.", TH1 = "à¸§à¸²à¸›à¹„à¸›à¸«à¸²à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™", TH2 = "à¸§à¸²à¸›à¹„à¸›à¸«à¸²à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™à¸—à¸µà¹ˆà¹€à¸¥à¸·à¸­à¸à¹„à¸§à¹‰", VN1 = "Dá»‹ch chuyá»ƒn tá»›i ngÆ°á»i chÆ¡i", VN2 = "Dá»‹ch chuyá»ƒn Ä‘áº¿n ngÆ°á»i chÆ¡i Ä‘Ã£ chá»n.", Callback = function()
                     local targetName = Config.Teleport and Config.Teleport.SelectPlayer;
                     local targetPlr = targetName and Players:FindFirstChild(targetName);
                     if targetPlr and targetPlr.Character and targetPlr.Character.Parent then
@@ -1229,107 +1229,107 @@ return {
                 end};
             };
             ESPTab = {
-                {type = "Toggle", EN = "Players ESP", EN2 = "Highlight players and their HP.", TH1 = "ESP ผู้เล่น", TH2 = "แสดงตำแหน่งและเลือดผู้เล่น", VN1 = "ESP Người chơi", VN2 = "Hiển thị vị trí và máu người chơi.", Path = "Enabled/Players", Indicator = "Players ESP", Callback = function(state)
+                {type = "Toggle", EN = "Players ESP", EN2 = "Highlight players and their HP.", TH1 = "ESP à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™", TH2 = "à¹à¸ªà¸”à¸‡à¸•à¸³à¹à¸«à¸™à¹ˆà¸‡à¹à¸¥à¸°à¹€à¸¥à¸·à¸­à¸”à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™", VN1 = "ESP NgÆ°á»i chÆ¡i", VN2 = "Hiá»ƒn thá»‹ vá»‹ trÃ­ vÃ  mÃ¡u ngÆ°á»i chÆ¡i.", Path = "Enabled/Players", Indicator = "Players ESP", Callback = function(state)
                     if state then CoruTask.Handle("CoS-ESP"); else ESP.Visible("Players", false); end;
                 end};
-                {type = "Toggle", EN = "Foods ESP", EN2 = "Highlight food sources.", TH1 = "ESP อาหาร", TH2 = "แสดงตำแหน่งอาหาร", VN1 = "ESP Thức ăn", VN2 = "Hiển thị vị trí thức ăn.", Path = "Enabled/Foods", Indicator = "Foods ESP", Callback = function(state)
+                {type = "Toggle", EN = "Foods ESP", EN2 = "Highlight food sources.", TH1 = "ESP à¸­à¸²à¸«à¸²à¸£", TH2 = "à¹à¸ªà¸”à¸‡à¸•à¸³à¹à¸«à¸™à¹ˆà¸‡à¸­à¸²à¸«à¸²à¸£", VN1 = "ESP Thá»©c Äƒn", VN2 = "Hiá»ƒn thá»‹ vá»‹ trÃ­ thá»©c Äƒn.", Path = "Enabled/Foods", Indicator = "Foods ESP", Callback = function(state)
                     if state then CoruTask.Handle("CoS-ESP"); else ESP.Visible("Foods", false); end;
                 end};
-                {type = "Toggle", EN = "Lakes ESP", EN2 = "Highlight drinkable water lakes.", TH1 = "ESP แหล่งน้ำ", TH2 = "แสดงตำแหน่งแหล่งน้ำ", VN1 = "ESP Hồ nước", VN2 = "Hiển thị vị trí hồ nước.", Path = "Enabled/Lakes", Indicator = "Lakes ESP", Callback = function(state)
+                {type = "Toggle", EN = "Lakes ESP", EN2 = "Highlight drinkable water lakes.", TH1 = "ESP à¹à¸«à¸¥à¹ˆà¸‡à¸™à¹‰à¸³", TH2 = "à¹à¸ªà¸”à¸‡à¸•à¸³à¹à¸«à¸™à¹ˆà¸‡à¹à¸«à¸¥à¹ˆà¸‡à¸™à¹‰à¸³", VN1 = "ESP Há»“ nÆ°á»›c", VN2 = "Hiá»ƒn thá»‹ vá»‹ trÃ­ há»“ nÆ°á»›c.", Path = "Enabled/Lakes", Indicator = "Lakes ESP", Callback = function(state)
                     if state then CoruTask.Handle("CoS-ESP"); else ESP.Visible("Lakes", false); end;
                 end};
-                {type = "Toggle", EN = "NPCs ESP", EN2 = "Highlight alive NPCs.", TH1 = "ESP NPCs", TH2 = "แสดงตำแหน่ง NPC ที่ยังมีชีวิต", VN1 = "ESP NPC", VN2 = "Hiển thị NPC còn sống.", Path = "Enabled/NPCs", Indicator = "NPCs ESP", Callback = function(state)
+                {type = "Toggle", EN = "NPCs ESP", EN2 = "Highlight alive NPCs.", TH1 = "ESP NPCs", TH2 = "à¹à¸ªà¸”à¸‡à¸•à¸³à¹à¸«à¸™à¹ˆà¸‡ NPC à¸—à¸µà¹ˆà¸¢à¸±à¸‡à¸¡à¸µà¸Šà¸µà¸§à¸´à¸•", VN1 = "ESP NPC", VN2 = "Hiá»ƒn thá»‹ NPC cÃ²n sá»‘ng.", Path = "Enabled/NPCs", Indicator = "NPCs ESP", Callback = function(state)
                     if state then CoruTask.Handle("CoS-ESP"); else ESP.Visible("NPCs", false); end;
                 end};
-                {type = "Toggle", EN = "Gacha Tokens ESP", EN2 = "Highlight Gacha tokens.", TH1 = "ESP โทเคน Gacha", TH2 = "แสดงตำแหน่งโทเคน Gacha", VN1 = "ESP Gacha Token", VN2 = "Hiển thị vị trí Gacha Token.", Path = "Enabled/GachaTokens", Indicator = "Tokens ESP", Callback = function(state)
+                {type = "Toggle", EN = "Gacha Tokens ESP", EN2 = "Highlight Gacha tokens.", TH1 = "ESP à¹‚à¸—à¹€à¸„à¸™ Gacha", TH2 = "à¹à¸ªà¸”à¸‡à¸•à¸³à¹à¸«à¸™à¹ˆà¸‡à¹‚à¸—à¹€à¸„à¸™ Gacha", VN1 = "ESP Gacha Token", VN2 = "Hiá»ƒn thá»‹ vá»‹ trÃ­ Gacha Token.", Path = "Enabled/GachaTokens", Indicator = "Tokens ESP", Callback = function(state)
                     if state then CoruTask.Handle("CoS-ESP"); else ESP.Visible("GachaTokens", false); end;
                 end};
                 {type = "Space"};
-                {type = "Button", EN = "Anti-AFK", EN2 = "Disable AFK kick.", TH1 = "กันโดนเตะ AFK", TH2 = "ปิดระบบเตะเมื่อไม่ขยับ", VN1 = "Chống AFK", VN2 = "Tắt kick khi treo máy.", Callback = Util.AntiAFK};
+                {type = "Button", EN = "Anti-AFK", EN2 = "Disable AFK kick.", TH1 = "à¸à¸±à¸™à¹‚à¸”à¸™à¹€à¸•à¸° AFK", TH2 = "à¸›à¸´à¸”à¸£à¸°à¸šà¸šà¹€à¸•à¸°à¹€à¸¡à¸·à¹ˆà¸­à¹„à¸¡à¹ˆà¸‚à¸¢à¸±à¸š", VN1 = "Chá»‘ng AFK", VN2 = "Táº¯t kick khi treo mÃ¡y.", Callback = Util.AntiAFK};
             };
             Core = {
-                {Title = "General", EN = "General", TH1 = "ตั้งค่าทั่วไป", VN1 = "Cài đặt chung", Open = true, dat = {
-                    {type = "Dropdown", EN = "Language", EN2 = "Switch UI display language", TH1 = "ภาษา", TH2 = "เปลี่ยนภาษาที่แสดงบน UI", VN1 = "Ngôn ngữ", VN2 = "Chuyển đổi ngôn ngữ hiển thị giao diện", Values = {"English (US)", "Thai", "Vietnamese"}, Path = "Language", Callback = function(lang)
+                {Title = "General", EN = "General", TH1 = "à¸•à¸±à¹‰à¸‡à¸„à¹ˆà¸²à¸—à¸±à¹ˆà¸§à¹„à¸›", VN1 = "CÃ i Ä‘áº·t chung", Open = true, dat = {
+                    {type = "Dropdown", EN = "Language", EN2 = "Switch UI display language", TH1 = "à¸ à¸²à¸©à¸²", TH2 = "à¹€à¸›à¸¥à¸µà¹ˆà¸¢à¸™à¸ à¸²à¸©à¸²à¸—à¸µà¹ˆà¹à¸ªà¸”à¸‡à¸šà¸™ UI", VN1 = "NgÃ´n ngá»¯", VN2 = "Chuyá»ƒn Ä‘á»•i ngÃ´n ngá»¯ hiá»ƒn thá»‹ giao diá»‡n", Values = {"English (US)", "Thai", "Vietnamese"}, Path = "Language", Callback = function(lang)
                         if Window and Window.SetLanguage then Window:SetLanguage(lang); end;
                     end};
-                    {type = "Keybind", EN = "UI Toggle Key", EN2 = "Key to hide/show the menu.", TH1 = "ปุ่มเปิด/ปิดเมนู", TH2 = "ปุ่มสำหรับซ่อนหรือแสดงเมนู", VN1 = "Phím bật/tắt menu", VN2 = "Phím để ẩn hoặc hiện menu.", Path = "UIKeybind", Callback = function(key)
+                    {type = "Keybind", EN = "UI Toggle Key", EN2 = "Key to hide/show the menu.", TH1 = "à¸›à¸¸à¹ˆà¸¡à¹€à¸›à¸´à¸”/à¸›à¸´à¸”à¹€à¸¡à¸™à¸¹", TH2 = "à¸›à¸¸à¹ˆà¸¡à¸ªà¸³à¸«à¸£à¸±à¸šà¸‹à¹ˆà¸­à¸™à¸«à¸£à¸·à¸­à¹à¸ªà¸”à¸‡à¹€à¸¡à¸™à¸¹", VN1 = "PhÃ­m báº­t/táº¯t menu", VN2 = "PhÃ­m Ä‘á»ƒ áº©n hoáº·c hiá»‡n menu.", Path = "UIKeybind", Callback = function(key)
                         if Window and key and Enum.KeyCode[key] then Window:SetToggleKey(Enum.KeyCode[key]); end;
                     end};
-                    {type = "Toggle", EN = "Streamer Mode", EN2 = "Hiding your name from CoreGuis", TH1 = "สตรีมเมอร์โหมด", TH2 = "ซ่อนชื่อจาก CoreGuis", VN1 = "Chế độ Streamer", VN2 = "Ẩn tên của bạn khỏi CoreGuis", Path = "StreamerMode", Indicator = "Streamer Mode", Callback = function(state)
+                    {type = "Toggle", EN = "Streamer Mode", EN2 = "Hiding your name from CoreGuis", TH1 = "à¸ªà¸•à¸£à¸µà¸¡à¹€à¸¡à¸­à¸£à¹Œà¹‚à¸«à¸¡à¸”", TH2 = "à¸‹à¹ˆà¸­à¸™à¸Šà¸·à¹ˆà¸­à¸ˆà¸²à¸ CoreGuis", VN1 = "Cháº¿ Ä‘á»™ Streamer", VN2 = "áº¨n tÃªn cá»§a báº¡n khá»i CoreGuis", Path = "StreamerMode", Indicator = "Streamer Mode", Callback = function(state)
                         SetStreamerMode(state);
                     end};
-                    {type = "Toggle", EN = "Log Errors", EN2 = "Write script warnings and errors to error.log", TH1 = "บันทึกข้อผิดพลาด", TH2 = "บันทึกประวัติข้อผิดพลาดลงไฟล์ error.log", VN1 = "Ghi nhật ký lỗi", VN2 = "Ghi cảnh báo và lỗi script vào error.log", Path = "LogErrors"};
-                    {type = "Toggle", EN = "Kick On Fatal Error", EN2 = "Kick player instead of warning when fatal loader errors occur", TH1 = "เตะเมื่อเกิดข้อผิดพลาดร้ายแรง", TH2 = "เตะผู้เล่นแทนการแจ้งเตือนเมื่อพบข้อผิดพลาดร้ายแรง", VN1 = "Kick khi gặp lỗi nghiêm trọng", VN2 = "Kick người chơi thay vì cảnh báo khi xảy ra lỗi nghiêm trọng", Path = "KickOnError"};
+                    {type = "Toggle", EN = "Log Errors", EN2 = "Write script warnings and errors to error.log", TH1 = "à¸šà¸±à¸™à¸—à¸¶à¸à¸‚à¹‰à¸­à¸œà¸´à¸”à¸žà¸¥à¸²à¸”", TH2 = "à¸šà¸±à¸™à¸—à¸¶à¸à¸›à¸£à¸°à¸§à¸±à¸•à¸´à¸‚à¹‰à¸­à¸œà¸´à¸”à¸žà¸¥à¸²à¸”à¸¥à¸‡à¹„à¸Ÿà¸¥à¹Œ error.log", VN1 = "Ghi nháº­t kÃ½ lá»—i", VN2 = "Ghi cáº£nh bÃ¡o vÃ  lá»—i script vÃ o error.log", Path = "LogErrors"};
+                    {type = "Toggle", EN = "Kick On Fatal Error", EN2 = "Kick player instead of warning when fatal loader errors occur", TH1 = "à¹€à¸•à¸°à¹€à¸¡à¸·à¹ˆà¸­à¹€à¸à¸´à¸”à¸‚à¹‰à¸­à¸œà¸´à¸”à¸žà¸¥à¸²à¸”à¸£à¹‰à¸²à¸¢à¹à¸£à¸‡", TH2 = "à¹€à¸•à¸°à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™à¹à¸—à¸™à¸à¸²à¸£à¹à¸ˆà¹‰à¸‡à¹€à¸•à¸·à¸­à¸™à¹€à¸¡à¸·à¹ˆà¸­à¸žà¸šà¸‚à¹‰à¸­à¸œà¸´à¸”à¸žà¸¥à¸²à¸”à¸£à¹‰à¸²à¸¢à¹à¸£à¸‡", VN1 = "Kick khi gáº·p lá»—i nghiÃªm trá»ng", VN2 = "Kick ngÆ°á»i chÆ¡i thay vÃ¬ cáº£nh bÃ¡o khi xáº£y ra lá»—i nghiÃªm trá»ng", Path = "KickOnError"};
                 }};
-                {Title = "Configs", EN = "Configs", TH1 = "จัดการคอนฟิก", VN1 = "Quản lý cấu hình", Open = true, dat = {
-                    {type = "Dropdown", EN = "Saved Configs", EN2 = "Select a config from " .. FOLBASE .. "Configs", TH1 = "คอนฟิกที่บันทึกไว้", TH2 = "เลือกคอนฟิกจาก " .. FOLBASE .. "Configs", VN1 = "Cấu hình đã lưu", VN2 = "Chọn cấu hình từ " .. FOLBASE .. "Configs", Global = "ConfigList", SearchBarEnabled = true, AllowNone = true, Values = GetFiles("Configs"), Flag = nil, Callback = function(v)
+                {Title = "Configs", EN = "Configs", TH1 = "à¸ˆà¸±à¸”à¸à¸²à¸£à¸„à¸­à¸™à¸Ÿà¸´à¸", VN1 = "Quáº£n lÃ½ cáº¥u hÃ¬nh", Open = true, dat = {
+                    {type = "Dropdown", EN = "Saved Configs", EN2 = "Select a config from " .. FOLBASE .. "Configs", TH1 = "à¸„à¸­à¸™à¸Ÿà¸´à¸à¸—à¸µà¹ˆà¸šà¸±à¸™à¸—à¸¶à¸à¹„à¸§à¹‰", TH2 = "à¹€à¸¥à¸·à¸­à¸à¸„à¸­à¸™à¸Ÿà¸´à¸à¸ˆà¸²à¸ " .. FOLBASE .. "Configs", VN1 = "Cáº¥u hÃ¬nh Ä‘Ã£ lÆ°u", VN2 = "Chá»n cáº¥u hÃ¬nh tá»« " .. FOLBASE .. "Configs", Global = "ConfigList", SearchBarEnabled = true, AllowNone = true, Values = GetFiles("Configs"), Flag = nil, Callback = function(v)
                         if not v or v == "" then return; end;
                         SetTargetConfig(v);
                         if Windy.ScriptCache.ConfigNameInput then Windy.ScriptCache.ConfigNameInput:Set(CurrentConfig); end;
-                    end, RECall = {EN = "Refresh Configs", TH1 = "รีเฟรชรายการคอนฟิก", VN1 = "Làm mới cấu hình", Icon = "refresh-cw", Flag = nil, RECall = function()
+                    end, RECall = {EN = "Refresh Configs", TH1 = "à¸£à¸µà¹€à¸Ÿà¸£à¸Šà¸£à¸²à¸¢à¸à¸²à¸£à¸„à¸­à¸™à¸Ÿà¸´à¸", VN1 = "LÃ m má»›i cáº¥u hÃ¬nh", Icon = "refresh-cw", Flag = nil, RECall = function()
                         return RefreshConfigs(false);
                     end}};
                     {type = "Space"};
-                    {type = "Input", EN = "Config Name", EN2 = "Config name under " .. FOLBASE .. "Configs", TH1 = "ชื่อไฟล์คอนฟิก", TH2 = "ชื่อไฟล์คอนฟิกภายใต้ " .. FOLBASE .. "Configs", VN1 = "Tên cấu hình", VN2 = "Tên tệp cấu hình trong " .. FOLBASE .. "Configs", Global = "ConfigNameInput", Placeholder = "DefaultUniversal", Value = "DefaultUniversal", Flag = nil, Callback = function(v)
+                    {type = "Input", EN = "Config Name", EN2 = "Config name under " .. FOLBASE .. "Configs", TH1 = "à¸Šà¸·à¹ˆà¸­à¹„à¸Ÿà¸¥à¹Œà¸„à¸­à¸™à¸Ÿà¸´à¸", TH2 = "à¸Šà¸·à¹ˆà¸­à¹„à¸Ÿà¸¥à¹Œà¸„à¸­à¸™à¸Ÿà¸´à¸à¸ à¸²à¸¢à¹ƒà¸•à¹‰ " .. FOLBASE .. "Configs", VN1 = "TÃªn cáº¥u hÃ¬nh", VN2 = "TÃªn tá»‡p cáº¥u hÃ¬nh trong " .. FOLBASE .. "Configs", Global = "ConfigNameInput", Placeholder = "DefaultUniversal", Value = "DefaultUniversal", Flag = nil, Callback = function(v)
                         SetTargetConfig(v);
                     end};
-                    {type = "Toggle", EN = "Save & Load Bindable Keys", EN2 = "Include toggle keybinds when saving or loading config", TH1 = "บันทึกและโหลดปุ่มลัด", TH2 = "รวมปุ่มลัดเมื่อบันทึกหรือโหลดคอนฟิก", VN1 = "Lưu & Tải phím tắt", VN2 = "Bao gồm phím tắt khi lưu hoặc tải cấu hình", Value = true, IsSaveBindableToggle = true, Flag = nil};
-                    {type = "Button", EN = "Save Config", TH1 = "บันทึกคอนฟิก", VN1 = "Lưu cấu hình", Icon = "save", Justify = "Center", Color = "Green", IsConfigSave = true, Flag = nil, Callback = function()
+                    {type = "Toggle", EN = "Save & Load Bindable Keys", EN2 = "Include toggle keybinds when saving or loading config", TH1 = "à¸šà¸±à¸™à¸—à¸¶à¸à¹à¸¥à¸°à¹‚à¸«à¸¥à¸”à¸›à¸¸à¹ˆà¸¡à¸¥à¸±à¸”", TH2 = "à¸£à¸§à¸¡à¸›à¸¸à¹ˆà¸¡à¸¥à¸±à¸”à¹€à¸¡à¸·à¹ˆà¸­à¸šà¸±à¸™à¸—à¸¶à¸à¸«à¸£à¸·à¸­à¹‚à¸«à¸¥à¸”à¸„à¸­à¸™à¸Ÿà¸´à¸", VN1 = "LÆ°u & Táº£i phÃ­m táº¯t", VN2 = "Bao gá»“m phÃ­m táº¯t khi lÆ°u hoáº·c táº£i cáº¥u hÃ¬nh", Value = true, IsSaveBindableToggle = true, Flag = nil};
+                    {type = "Button", EN = "Save Config", TH1 = "à¸šà¸±à¸™à¸—à¸¶à¸à¸„à¸­à¸™à¸Ÿà¸´à¸", VN1 = "LÆ°u cáº¥u hÃ¬nh", Icon = "save", Justify = "Center", Color = "Green", IsConfigSave = true, Flag = nil, Callback = function()
                         RefreshConfigs(false);
                     end};
-                    {type = "Button", EN = "Load Config", TH1 = "โหลดคอนฟิก", VN1 = "Tải cấu hình", Icon = "upload", Justify = "Center", Color = "Blue", IsConfigLoad = true, Flag = nil};
-                    {type = "Button", EN = "Delete Config", TH1 = "ลบคอนฟิก", VN1 = "Xóa cấu hình", Icon = "trash-2", Justify = "Center", Color = "Red", IsConfigDelete = true, Flag = nil, Callback = function()
+                    {type = "Button", EN = "Load Config", TH1 = "à¹‚à¸«à¸¥à¸”à¸„à¸­à¸™à¸Ÿà¸´à¸", VN1 = "Táº£i cáº¥u hÃ¬nh", Icon = "upload", Justify = "Center", Color = "Blue", IsConfigLoad = true, Flag = nil};
+                    {type = "Button", EN = "Delete Config", TH1 = "à¸¥à¸šà¸„à¸­à¸™à¸Ÿà¸´à¸", VN1 = "XÃ³a cáº¥u hÃ¬nh", Icon = "trash-2", Justify = "Center", Color = "Red", IsConfigDelete = true, Flag = nil, Callback = function()
                         RefreshConfigs(true);
                     end};
                 }};
             };
             ESP = {
-                {Title = "Global ESP", EN = "Global ESP", TH1 = "ตั้งค่า ESP ทั่วไป", VN1 = "Cài đặt ESP chung", Open = true, dat = {
-                    {type = "Dropdown", EN = "ESP Mode", EN2 = "Change global ESP rendering mode.", TH1 = "โหมด ESP", TH2 = "เปลี่ยนรูปแบบการแสดงผล ESP", VN1 = "Chế độ ESP", VN2 = "Thay đổi chế độ hiển thị ESP chung.", Values = {"Box", "Highlight", "2D"}, Path = "Mode", Callback = function(mode)
+                {Title = "Global ESP", EN = "Global ESP", TH1 = "à¸•à¸±à¹‰à¸‡à¸„à¹ˆà¸² ESP à¸—à¸±à¹ˆà¸§à¹„à¸›", VN1 = "CÃ i Ä‘áº·t ESP chung", Open = true, dat = {
+                    {type = "Dropdown", EN = "ESP Mode", EN2 = "Change global ESP rendering mode.", TH1 = "à¹‚à¸«à¸¡à¸” ESP", TH2 = "à¹€à¸›à¸¥à¸µà¹ˆà¸¢à¸™à¸£à¸¹à¸›à¹à¸šà¸šà¸à¸²à¸£à¹à¸ªà¸”à¸‡à¸œà¸¥ ESP", VN1 = "Cháº¿ Ä‘á»™ ESP", VN2 = "Thay Ä‘á»•i cháº¿ Ä‘á»™ hiá»ƒn thá»‹ ESP chung.", Values = {"Box", "Highlight", "2D"}, Path = "Mode", Callback = function(mode)
                         if Config.Loader then Config.Loader.ESPMode = mode; end;
                         ESP.Method(mode);
                     end};
                 }};
             };
             ESPCustom = {
-                {Title = "Players",      EN = "Players",      TH1 = "ผู้เล่น",     VN1 = "Người chơi",  Class = "Players",     Pointer = "ESP", TextPath = "Players/ShowText",     SizePath = "Players/TextSize",     ScalePath = "Players/TextScale",     ColorPath = "Players/TextColor",     DefaultColor = NodeColors.Players,     Open = true};
-                {Title = "Foods",        EN = "Foods",        TH1 = "อาหาร",      VN1 = "Thức ăn",     Class = "Foods",       Pointer = "ESP", TextPath = "Foods/ShowText",       SizePath = "Foods/TextSize",       ScalePath = "Foods/TextScale",       ColorPath = "Foods/TextColor",       DefaultColor = NodeColors.Foods,       Open = false};
-                {Title = "Lakes",        EN = "Lakes",        TH1 = "แหล่งน้ำ",   VN1 = "Hồ nước",     Class = "Lakes",       Pointer = "ESP", TextPath = "Lakes/ShowText",       SizePath = "Lakes/TextSize",       ScalePath = "Lakes/TextScale",       ColorPath = "Lakes/TextColor",       DefaultColor = NodeColors.Lakes,       Open = false};
+                {Title = "Players",      EN = "Players",      TH1 = "à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™",     VN1 = "NgÆ°á»i chÆ¡i",  Class = "Players",     Pointer = "ESP", TextPath = "Players/ShowText",     SizePath = "Players/TextSize",     ScalePath = "Players/TextScale",     ColorPath = "Players/TextColor",     DefaultColor = NodeColors.Players,     Open = true};
+                {Title = "Foods",        EN = "Foods",        TH1 = "à¸­à¸²à¸«à¸²à¸£",      VN1 = "Thá»©c Äƒn",     Class = "Foods",       Pointer = "ESP", TextPath = "Foods/ShowText",       SizePath = "Foods/TextSize",       ScalePath = "Foods/TextScale",       ColorPath = "Foods/TextColor",       DefaultColor = NodeColors.Foods,       Open = false};
+                {Title = "Lakes",        EN = "Lakes",        TH1 = "à¹à¸«à¸¥à¹ˆà¸‡à¸™à¹‰à¸³",   VN1 = "Há»“ nÆ°á»›c",     Class = "Lakes",       Pointer = "ESP", TextPath = "Lakes/ShowText",       SizePath = "Lakes/TextSize",       ScalePath = "Lakes/TextScale",       ColorPath = "Lakes/TextColor",       DefaultColor = NodeColors.Lakes,       Open = false};
                 {Title = "NPCs",         EN = "NPCs",         TH1 = "NPCs",       VN1 = "NPC",         Class = "NPCs",        Pointer = "ESP", TextPath = "NPCs/ShowText",        SizePath = "NPCs/TextSize",        ScalePath = "NPCs/TextScale",        ColorPath = "NPCs/TextColor",        DefaultColor = NodeColors.NPCs,        Open = false};
-                {Title = "Gacha Tokens", EN = "Gacha Tokens", TH1 = "โทเคน Gacha", VN1 = "Gacha Token", Class = "GachaTokens", Pointer = "ESP", TextPath = "GachaTokens/ShowText", SizePath = "GachaTokens/TextSize", ScalePath = "GachaTokens/TextScale", ColorPath = "GachaTokens/TextColor", DefaultColor = NodeColors.GachaTokens, Open = false};
+                {Title = "Gacha Tokens", EN = "Gacha Tokens", TH1 = "à¹‚à¸—à¹€à¸„à¸™ Gacha", VN1 = "Gacha Token", Class = "GachaTokens", Pointer = "ESP", TextPath = "GachaTokens/ShowText", SizePath = "GachaTokens/TextSize", ScalePath = "GachaTokens/TextScale", ColorPath = "GachaTokens/TextColor", DefaultColor = NodeColors.GachaTokens, Open = false};
             };
             UI = {
-                {Title = "Appearance", EN = "Appearance", TH1 = "รูปลักษณ์ UI", VN1 = "Giao diện UI", Open = true, dat = {
-                    {type = "Dropdown", EN = "Theme", EN2 = "Switch UI color theme", TH1 = "ธีม", TH2 = "เปลี่ยนธีมสีของ UI", VN1 = "Chủ đề", VN2 = "Đổi bảng màu giao diện UI", SearchBarEnabled = true, Values = {"Dark", "Light", "Rose", "Plant", "Red", "Indigo", "Sky", "Violet", "Amber", "Emerald", "Midnight", "Crimson", "Monokai Pro", "Cotton Candy", "Rainbow"}, Path = "Theme", Callback = function(themeName)
+                {Title = "Appearance", EN = "Appearance", TH1 = "à¸£à¸¹à¸›à¸¥à¸±à¸à¸©à¸“à¹Œ UI", VN1 = "Giao diá»‡n UI", Open = true, dat = {
+                    {type = "Dropdown", EN = "Theme", EN2 = "Switch UI color theme", TH1 = "à¸˜à¸µà¸¡", TH2 = "à¹€à¸›à¸¥à¸µà¹ˆà¸¢à¸™à¸˜à¸µà¸¡à¸ªà¸µà¸‚à¸­à¸‡ UI", VN1 = "Chá»§ Ä‘á»", VN2 = "Äá»•i báº£ng mÃ u giao diá»‡n UI", SearchBarEnabled = true, Values = {"Dark", "Light", "Rose", "Plant", "Red", "Indigo", "Sky", "Violet", "Amber", "Emerald", "Midnight", "Crimson", "Monokai Pro", "Cotton Candy", "Rainbow"}, Path = "Theme", Callback = function(themeName)
                         Windy:SetTheme(themeName);
                     end};
-                    {type = "Toggle", EN = "Window Transparency", EN2 = "Toggle frosted background transparency", TH1 = "ความโปร่งใสของหน้าต่าง", TH2 = "เปิด/ปิดพื้นหลังหน้าต่างแบบโปร่งแสง", VN1 = "Độ trong suốt cửa sổ", VN2 = "Bật/tắt nền cửa sổ trong suốt", Global = "UITransparency", Path = "Transparent", Callback = function(state)
+                    {type = "Toggle", EN = "Window Transparency", EN2 = "Toggle frosted background transparency", TH1 = "à¸„à¸§à¸²à¸¡à¹‚à¸›à¸£à¹ˆà¸‡à¹ƒà¸ªà¸‚à¸­à¸‡à¸«à¸™à¹‰à¸²à¸•à¹ˆà¸²à¸‡", TH2 = "à¹€à¸›à¸´à¸”/à¸›à¸´à¸”à¸žà¸·à¹‰à¸™à¸«à¸¥à¸±à¸‡à¸«à¸™à¹‰à¸²à¸•à¹ˆà¸²à¸‡à¹à¸šà¸šà¹‚à¸›à¸£à¹ˆà¸‡à¹à¸ªà¸‡", VN1 = "Äá»™ trong suá»‘t cá»­a sá»•", VN2 = "Báº­t/táº¯t ná»n cá»­a sá»• trong suá»‘t", Global = "UITransparency", Path = "Transparent", Callback = function(state)
                         Window:ToggleTransparency(state);
                     end};
-                    {type = "Toggle", EN = "Acrylic Blur", EN2 = "Toggle glass DepthOfField blur behind window", TH1 = "เบลอพื้นหลังแบบ Acrylic", TH2 = "เปิด/ปิดเอฟเฟกต์เบลอด้านหลังหน้าต่าง", VN1 = "Làm mờ Acrylic", VN2 = "Bật/tắt hiệu ứng làm mờ kính phía sau cửa sổ", Path = "Acrylic", Callback = function(state)
+                    {type = "Toggle", EN = "Acrylic Blur", EN2 = "Toggle glass DepthOfField blur behind window", TH1 = "à¹€à¸šà¸¥à¸­à¸žà¸·à¹‰à¸™à¸«à¸¥à¸±à¸‡à¹à¸šà¸š Acrylic", TH2 = "à¹€à¸›à¸´à¸”/à¸›à¸´à¸”à¹€à¸­à¸Ÿà¹€à¸Ÿà¸à¸•à¹Œà¹€à¸šà¸¥à¸­à¸”à¹‰à¸²à¸™à¸«à¸¥à¸±à¸‡à¸«à¸™à¹‰à¸²à¸•à¹ˆà¸²à¸‡", VN1 = "LÃ m má» Acrylic", VN2 = "Báº­t/táº¯t hiá»‡u á»©ng lÃ m má» kÃ­nh phÃ­a sau cá»­a sá»•", Path = "Acrylic", Callback = function(state)
                         Windy:ToggleAcrylic(state);
                         if state and not Window.Transparent and Windy.ScriptCache.UITransparency then Windy.ScriptCache.UITransparency:Set(true); end;
                     end};
                 }};
-                {Title = "Indicator HUD", EN = "Indicator HUD", TH1 = "แผงสถานะ Indicator", VN1 = "Bảng trạng thái Indicator", Open = true, dat = {
-                    {type = "Toggle", EN = "Show Indicator", EN2 = "Display active toggles & keybind pills on screen", TH1 = "แสดงแผง Indicator", TH2 = "แสดงรายการฟังก์ชันที่เปิดใช้งานและปุ่มลัดบนหน้าจอ", VN1 = "Hiện Indicator", VN2 = "Hiển thị các tính năng đang bật và phím tắt trên màn hình", Path = "IndicatorEnabled", Callback = function(state)
+                {Title = "Indicator HUD", EN = "Indicator HUD", TH1 = "à¹à¸œà¸‡à¸ªà¸–à¸²à¸™à¸° Indicator", VN1 = "Báº£ng tráº¡ng thÃ¡i Indicator", Open = true, dat = {
+                    {type = "Toggle", EN = "Show Indicator", EN2 = "Display active toggles & keybind pills on screen", TH1 = "à¹à¸ªà¸”à¸‡à¹à¸œà¸‡ Indicator", TH2 = "à¹à¸ªà¸”à¸‡à¸£à¸²à¸¢à¸à¸²à¸£à¸Ÿà¸±à¸‡à¸à¹Œà¸Šà¸±à¸™à¸—à¸µà¹ˆà¹€à¸›à¸´à¸”à¹ƒà¸Šà¹‰à¸‡à¸²à¸™à¹à¸¥à¸°à¸›à¸¸à¹ˆà¸¡à¸¥à¸±à¸”à¸šà¸™à¸«à¸™à¹‰à¸²à¸ˆà¸­", VN1 = "Hiá»‡n Indicator", VN2 = "Hiá»ƒn thá»‹ cÃ¡c tÃ­nh nÄƒng Ä‘ang báº­t vÃ  phÃ­m táº¯t trÃªn mÃ n hÃ¬nh", Path = "IndicatorEnabled", Callback = function(state)
                         Windy:SetIndicatorEnabled(state);
                     end};
-                    {type = "Dropdown", EN = "Indicator Position", EN2 = "Corner alignment for the active module list", TH1 = "ตำแหน่ง Indicator", TH2 = "เลือกมุมหน้าจอสำหรับแสดงรายการฟังก์ชัน", VN1 = "Vị trí Indicator", VN2 = "Chọn góc màn hình hiển thị danh sách tính năng", Values = {"TopRight", "TopLeft", "BottomRight", "BottomLeft"}, Path = "IndicatorPosition", Callback = function(pos)
+                    {type = "Dropdown", EN = "Indicator Position", EN2 = "Corner alignment for the active module list", TH1 = "à¸•à¸³à¹à¸«à¸™à¹ˆà¸‡ Indicator", TH2 = "à¹€à¸¥à¸·à¸­à¸à¸¡à¸¸à¸¡à¸«à¸™à¹‰à¸²à¸ˆà¸­à¸ªà¸³à¸«à¸£à¸±à¸šà¹à¸ªà¸”à¸‡à¸£à¸²à¸¢à¸à¸²à¸£à¸Ÿà¸±à¸‡à¸à¹Œà¸Šà¸±à¸™", VN1 = "Vá»‹ trÃ­ Indicator", VN2 = "Chá»n gÃ³c mÃ n hÃ¬nh hiá»ƒn thá»‹ danh sÃ¡ch tÃ­nh nÄƒng", Values = {"TopRight", "TopLeft", "BottomRight", "BottomLeft"}, Path = "IndicatorPosition", Callback = function(pos)
                         Windy:SetIndicatorPosition(pos);
                     end};
                 }};
-                {Title = "Watermark HUD", EN = "Watermark HUD", TH1 = "ลายน้ำ (Watermark)", VN1 = "Hình mờ (Watermark)", Open = true, dat = {
-                    {type = "Toggle", EN = "Show Watermark", EN2 = "Show draggable developer HUD (FPS, Ping, User, Time)", TH1 = "แสดงลายน้ำ", TH2 = "แสดงแถบข้อมูลผู้พัฒนาแบบลากได้ (FPS, Ping, ชื่อ, เวลา)", VN1 = "Hiện Watermark", VN2 = "Hiển thị thanh thông tin có thể kéo (FPS, Ping, Tên, Thời gian)", Path = "WatermarkEnabled", Callback = function(state)
+                {Title = "Watermark HUD", EN = "Watermark HUD", TH1 = "à¸¥à¸²à¸¢à¸™à¹‰à¸³ (Watermark)", VN1 = "HÃ¬nh má» (Watermark)", Open = true, dat = {
+                    {type = "Toggle", EN = "Show Watermark", EN2 = "Show draggable developer HUD (FPS, Ping, User, Time)", TH1 = "à¹à¸ªà¸”à¸‡à¸¥à¸²à¸¢à¸™à¹‰à¸³", TH2 = "à¹à¸ªà¸”à¸‡à¹à¸–à¸šà¸‚à¹‰à¸­à¸¡à¸¹à¸¥à¸œà¸¹à¹‰à¸žà¸±à¸’à¸™à¸²à¹à¸šà¸šà¸¥à¸²à¸à¹„à¸”à¹‰ (FPS, Ping, à¸Šà¸·à¹ˆà¸­, à¹€à¸§à¸¥à¸²)", VN1 = "Hiá»‡n Watermark", VN2 = "Hiá»ƒn thá»‹ thanh thÃ´ng tin cÃ³ thá»ƒ kÃ©o (FPS, Ping, TÃªn, Thá»i gian)", Path = "WatermarkEnabled", Callback = function(state)
                         Windy:SetWatermarkEnabled(state);
                     end};
-                    {type = "Dropdown", EN = "Watermark Position", EN2 = "Corner alignment for the watermark bar", TH1 = "ตำแหน่งลายน้ำ", TH2 = "เลือกมุมสำหรับแสดงแถบลายน้ำ", VN1 = "Vị trí Watermark", VN2 = "Chọn góc hiển thị thanh Watermark", Values = {"TopLeft", "TopRight", "BottomLeft", "BottomRight"}, Path = "WatermarkPosition", Callback = function(pos)
+                    {type = "Dropdown", EN = "Watermark Position", EN2 = "Corner alignment for the watermark bar", TH1 = "à¸•à¸³à¹à¸«à¸™à¹ˆà¸‡à¸¥à¸²à¸¢à¸™à¹‰à¸³", TH2 = "à¹€à¸¥à¸·à¸­à¸à¸¡à¸¸à¸¡à¸ªà¸³à¸«à¸£à¸±à¸šà¹à¸ªà¸”à¸‡à¹à¸–à¸šà¸¥à¸²à¸¢à¸™à¹‰à¸³", VN1 = "Vá»‹ trÃ­ Watermark", VN2 = "Chá»n gÃ³c hiá»ƒn thá»‹ thanh Watermark", Values = {"TopLeft", "TopRight", "BottomLeft", "BottomRight"}, Path = "WatermarkPosition", Callback = function(pos)
                         Windy:SetWatermarkPosition(pos);
                     end};
-                    {type = "Input", EN = "Watermark Title", EN2 = "Custom label displayed on the watermark HUD", TH1 = "ชื่อบนลายน้ำ", TH2 = "ข้อความหลักที่แสดงบนแถบลายน้ำ", VN1 = "Tiêu đề Watermark", VN2 = "Nhãn tùy chỉnh hiển thị trên thanh Watermark", Placeholder = "TTJY Studio", Path = "WatermarkTitle", Callback = function(text)
+                    {type = "Input", EN = "Watermark Title", EN2 = "Custom label displayed on the watermark HUD", TH1 = "à¸Šà¸·à¹ˆà¸­à¸šà¸™à¸¥à¸²à¸¢à¸™à¹‰à¸³", TH2 = "à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡à¸«à¸¥à¸±à¸à¸—à¸µà¹ˆà¹à¸ªà¸”à¸‡à¸šà¸™à¹à¸–à¸šà¸¥à¸²à¸¢à¸™à¹‰à¸³", VN1 = "TiÃªu Ä‘á» Watermark", VN2 = "NhÃ£n tÃ¹y chá»‰nh hiá»ƒn thá»‹ trÃªn thanh Watermark", Placeholder = "TTJY Studio", Path = "WatermarkTitle", Callback = function(text)
                         Windy:SetWatermarkTitle(text);
                     end};
-                    {type = "Toggle", EN = "Record Mode (Hide Name)", EN2 = "Mask Roblox username on watermark and profile card", TH1 = "โหมดอัดวิดีโอ (ซ่อนชื่อ)", TH2 = "ซ่อนชื่อผู้ใช้ Roblox บนลายน้ำและการ์ดโปรไฟล์", VN1 = "Chế độ quay video (Ẩn tên)", VN2 = "Ẩn tên người dùng Roblox trên Watermark và thẻ hồ sơ", Path = "WatermarkRecordMode", Callback = function(state)
+                    {type = "Toggle", EN = "Record Mode (Hide Name)", EN2 = "Mask Roblox username on watermark and profile card", TH1 = "à¹‚à¸«à¸¡à¸”à¸­à¸±à¸”à¸§à¸´à¸”à¸µà¹‚à¸­ (à¸‹à¹ˆà¸­à¸™à¸Šà¸·à¹ˆà¸­)", TH2 = "à¸‹à¹ˆà¸­à¸™à¸Šà¸·à¹ˆà¸­à¸œà¸¹à¹‰à¹ƒà¸Šà¹‰ Roblox à¸šà¸™à¸¥à¸²à¸¢à¸™à¹‰à¸³à¹à¸¥à¸°à¸à¸²à¸£à¹Œà¸”à¹‚à¸›à¸£à¹„à¸Ÿà¸¥à¹Œ", VN1 = "Cháº¿ Ä‘á»™ quay video (áº¨n tÃªn)", VN2 = "áº¨n tÃªn ngÆ°á»i dÃ¹ng Roblox trÃªn Watermark vÃ  tháº» há»“ sÆ¡", Path = "WatermarkRecordMode", Callback = function(state)
                         Windy:SetWatermarkRecordMode(state);
                         if Window.User and Window.User.SetAnonymous then Window.User:SetAnonymous(state); end;
                     end};

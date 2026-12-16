@@ -67,7 +67,7 @@ end;
 return {
     Version = "TTJYStudioERA@5995470825#1.0";
     Function = function(...)
-        local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.0");
+        local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.1");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
         local ESPLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/ESP.lua", "ESP.lua", "TTJYStudioERA@ESP#1.0");
         local WindyLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "UILibrary/Windy.lua", "Windy.lua", "Windy1.7.0");
@@ -640,34 +640,34 @@ return {
 
         local baseClient = Client.AutoData;
         local ClientTabData = {
-            {type = "Toggle", EN = "Third Person", EN2 = "Switch camera between first person and third person.", TH1 = "มุมมองบุคคลที่สาม", TH2 = "เปลี่ยนมุมกล้องเป็นบุคคลที่สาม", VN1 = "Góc nhìn thứ 3", VN2 = "Chuyển góc nhìn giữa thứ nhất và thứ ba.", Bindable = "+", Path = "ThirdPerson", Indicator = "Third Person", Callback = function(state)
+            {type = "Toggle", EN = "Third Person", EN2 = "Switch camera between first person and third person.", TH1 = "à¸¡à¸¸à¸¡à¸¡à¸­à¸‡à¸šà¸¸à¸„à¸„à¸¥à¸—à¸µà¹ˆà¸ªà¸²à¸¡", TH2 = "à¹€à¸›à¸¥à¸µà¹ˆà¸¢à¸™à¸¡à¸¸à¸¡à¸à¸¥à¹‰à¸­à¸‡à¹€à¸›à¹‡à¸™à¸šà¸¸à¸„à¸„à¸¥à¸—à¸µà¹ˆà¸ªà¸²à¸¡", VN1 = "GÃ³c nhÃ¬n thá»© 3", VN2 = "Chuyá»ƒn gÃ³c nhÃ¬n giá»¯a thá»© nháº¥t vÃ  thá»© ba.", Bindable = "+", Path = "ThirdPerson", Indicator = "Third Person", Callback = function(state)
                 DataLib:ApplyThirdPerson(state);
             end};
-            {type = "Toggle", EN = "No Render", EN2 = "Disable 3D rendering to boost FPS while AFK.", TH1 = "ปิดการ Render", TH2 = "เปลี่ยนกล้องและปิดการ render 3D", VN1 = "Tắt kết xuất 3D", VN2 = "Tắt hiển thị 3D để tăng FPS khi treo máy.", Bindable = "+", Path = "NoRender", Indicator = "No Render", Callback = function(state)
+            {type = "Toggle", EN = "No Render", EN2 = "Disable 3D rendering to boost FPS while AFK.", TH1 = "à¸›à¸´à¸”à¸à¸²à¸£ Render", TH2 = "à¹€à¸›à¸¥à¸µà¹ˆà¸¢à¸™à¸à¸¥à¹‰à¸­à¸‡à¹à¸¥à¸°à¸›à¸´à¸”à¸à¸²à¸£ render 3D", VN1 = "Táº¯t káº¿t xuáº¥t 3D", VN2 = "Táº¯t hiá»ƒn thá»‹ 3D Ä‘á»ƒ tÄƒng FPS khi treo mÃ¡y.", Bindable = "+", Path = "NoRender", Indicator = "No Render", Callback = function(state)
                 DataLib:ApplyNoRender(state);
             end};
-            {type = "Toggle", EN = "Instant Reload", EN2 = "Accelerate weapon reload animations.", TH1 = "รีโหลดปืนทันที", TH2 = "เร่งความเร็วแอนิเมชันรีโหลดปืน", VN1 = "Nạp đạn tức thì", VN2 = "Tăng tốc hoạt ảnh nạp đạn vũ khí.", Bindable = "+", Path = "InstantReload", Indicator = "Instant Reload", Callback = function(state)
+            {type = "Toggle", EN = "Instant Reload", EN2 = "Accelerate weapon reload animations.", TH1 = "à¸£à¸µà¹‚à¸«à¸¥à¸”à¸›à¸·à¸™à¸—à¸±à¸™à¸—à¸µ", TH2 = "à¹€à¸£à¹ˆà¸‡à¸„à¸§à¸²à¸¡à¹€à¸£à¹‡à¸§à¹à¸­à¸™à¸´à¹€à¸¡à¸Šà¸±à¸™à¸£à¸µà¹‚à¸«à¸¥à¸”à¸›à¸·à¸™", VN1 = "Náº¡p Ä‘áº¡n tá»©c thÃ¬", VN2 = "TÄƒng tá»‘c hoáº¡t áº£nh náº¡p Ä‘áº¡n vÅ© khÃ­.", Bindable = "+", Path = "InstantReload", Indicator = "Instant Reload", Callback = function(state)
                 if state then CoruTask.Handle("Instant-Reload"); end;
             end};
             {type = "Space"};
-            {type = "Toggle", EN = baseClient[1].EN, EN2 = baseClient[1].EN2, TH1 = baseClient[1].TH1, TH2 = baseClient[1].TH2, VN1 = "Bản đồ sáng", VN2 = "Làm bản đồ sáng hơn để dễ quan sát.", Bindable = "+", Path = baseClient[1].Path, Indicator = "Full Bright", Callback = baseClient[1].Callback};
+            {type = "Toggle", EN = baseClient[1].EN, EN2 = baseClient[1].EN2, TH1 = baseClient[1].TH1, TH2 = baseClient[1].TH2, VN1 = "Báº£n Ä‘á»“ sÃ¡ng", VN2 = "LÃ m báº£n Ä‘á»“ sÃ¡ng hÆ¡n Ä‘á»ƒ dá»… quan sÃ¡t.", Bindable = "+", Path = baseClient[1].Path, Indicator = "Full Bright", Callback = baseClient[1].Callback};
         };
 
         local AutoData = {
             Welcome = GG.WelcomeExport();
             Clients = ClientTabData;
             SilentAim = {
-                {type = "Dropdown", EN = "Target", EN2 = "Select where Silent Aim should aim at.", TH1 = "เป้าหมาย", TH2 = "เลือกจุดที่สคริปควรเล็ง", VN1 = "Mục tiêu", VN2 = "Chọn bộ phận mục tiêu cho Silent Aim.", Values = {"Head", "HumanoidRootPart"}, Path = "Target"};
-                {type = "Toggle", EN = "Wall Check", EN2 = "Check line of sight before locking onto targets.", TH1 = "เช็คกำแพง", TH2 = "ตรวจสอบสิ่งกีดขวางก่อนเล็ง", VN1 = "Kiểm tra tường", VN2 = "Kiểm tra vật cản trước khi nhắm mục tiêu.", Path = "WallCheck", Indicator = "SA Wall Check"};
-                {type = "Toggle", EN = "Ignore Bots", EN2 = "Ignore bot entities.", TH1 = "ไม่สนใจบอท", TH2 = "ไม่เล็งบอท", VN1 = "Bỏ qua Bot", VN2 = "Không nhắm vào Bot.", Path = "IgnoreBots"};
-                {type = "Toggle", EN = "Ignore Players", EN2 = "Ignore player characters.", TH1 = "ไม่สนใจผู้เล่น", TH2 = "ไม่เล็งผู้เล่น", VN1 = "Bỏ qua Người chơi", VN2 = "Không nhắm vào người chơi.", Path = "IgnorePlayers"};
+                {type = "Dropdown", EN = "Target", EN2 = "Select where Silent Aim should aim at.", TH1 = "à¹€à¸›à¹‰à¸²à¸«à¸¡à¸²à¸¢", TH2 = "à¹€à¸¥à¸·à¸­à¸à¸ˆà¸¸à¸”à¸—à¸µà¹ˆà¸ªà¸„à¸£à¸´à¸›à¸„à¸§à¸£à¹€à¸¥à¹‡à¸‡", VN1 = "Má»¥c tiÃªu", VN2 = "Chá»n bá»™ pháº­n má»¥c tiÃªu cho Silent Aim.", Values = {"Head", "HumanoidRootPart"}, Path = "Target"};
+                {type = "Toggle", EN = "Wall Check", EN2 = "Check line of sight before locking onto targets.", TH1 = "à¹€à¸Šà¹‡à¸„à¸à¸³à¹à¸žà¸‡", TH2 = "à¸•à¸£à¸§à¸ˆà¸ªà¸­à¸šà¸ªà¸´à¹ˆà¸‡à¸à¸µà¸”à¸‚à¸§à¸²à¸‡à¸à¹ˆà¸­à¸™à¹€à¸¥à¹‡à¸‡", VN1 = "Kiá»ƒm tra tÆ°á»ng", VN2 = "Kiá»ƒm tra váº­t cáº£n trÆ°á»›c khi nháº¯m má»¥c tiÃªu.", Path = "WallCheck", Indicator = "SA Wall Check"};
+                {type = "Toggle", EN = "Ignore Bots", EN2 = "Ignore bot entities.", TH1 = "à¹„à¸¡à¹ˆà¸ªà¸™à¹ƒà¸ˆà¸šà¸­à¸—", TH2 = "à¹„à¸¡à¹ˆà¹€à¸¥à¹‡à¸‡à¸šà¸­à¸—", VN1 = "Bá» qua Bot", VN2 = "KhÃ´ng nháº¯m vÃ o Bot.", Path = "IgnoreBots"};
+                {type = "Toggle", EN = "Ignore Players", EN2 = "Ignore player characters.", TH1 = "à¹„à¸¡à¹ˆà¸ªà¸™à¹ƒà¸ˆà¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™", TH2 = "à¹„à¸¡à¹ˆà¹€à¸¥à¹‡à¸‡à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™", VN1 = "Bá» qua NgÆ°á»i chÆ¡i", VN2 = "KhÃ´ng nháº¯m vÃ o ngÆ°á»i chÆ¡i.", Path = "IgnorePlayers"};
                 {type = "Space"};
-                {type = "Toggle", EN = "No Spread", EN2 = "Remove bullet spread when firing.", TH1 = "ไม่มีแรงกระจายกระสุน", TH2 = "ลดการกระจายของกระสุนเป็นศูนย์", VN1 = "Không tản đạn", VN2 = "Loại bỏ độ tản đạn khi bắn.", Bindable = "+", Path = "NoSpread", Indicator = "No Spread"};
-                {type = "Toggle", EN = "No Recoil", EN2 = "Remove camera and weapon recoil.", TH1 = "ไม่มีแรงดีดปืน", TH2 = "ปิดแรงดีดของกล้องและปืน", VN1 = "Không giật", VN2 = "Loại bỏ độ giật của camera và vũ khí.", Bindable = "+", Path = "NoRecoil", Indicator = "No Recoil"};
-                {type = "Toggle", EN = "Auto Fire", EN2 = "Automatically fire when a target is visible.", TH1 = "ยิงอัตโนมัติ", TH2 = "ยิงอัตโนมัติเมื่อเห็นเป้าหมาย", VN1 = "Tự động bắn", VN2 = "Tự động bắn khi có mục tiêu.", Bindable = "+", Path = "AutoFire", Indicator = "Auto Fire", Callback = function(state)
+                {type = "Toggle", EN = "No Spread", EN2 = "Remove bullet spread when firing.", TH1 = "à¹„à¸¡à¹ˆà¸¡à¸µà¹à¸£à¸‡à¸à¸£à¸°à¸ˆà¸²à¸¢à¸à¸£à¸°à¸ªà¸¸à¸™", TH2 = "à¸¥à¸”à¸à¸²à¸£à¸à¸£à¸°à¸ˆà¸²à¸¢à¸‚à¸­à¸‡à¸à¸£à¸°à¸ªà¸¸à¸™à¹€à¸›à¹‡à¸™à¸¨à¸¹à¸™à¸¢à¹Œ", VN1 = "KhÃ´ng táº£n Ä‘áº¡n", VN2 = "Loáº¡i bá» Ä‘á»™ táº£n Ä‘áº¡n khi báº¯n.", Bindable = "+", Path = "NoSpread", Indicator = "No Spread"};
+                {type = "Toggle", EN = "No Recoil", EN2 = "Remove camera and weapon recoil.", TH1 = "à¹„à¸¡à¹ˆà¸¡à¸µà¹à¸£à¸‡à¸”à¸µà¸”à¸›à¸·à¸™", TH2 = "à¸›à¸´à¸”à¹à¸£à¸‡à¸”à¸µà¸”à¸‚à¸­à¸‡à¸à¸¥à¹‰à¸­à¸‡à¹à¸¥à¸°à¸›à¸·à¸™", VN1 = "KhÃ´ng giáº­t", VN2 = "Loáº¡i bá» Ä‘á»™ giáº­t cá»§a camera vÃ  vÅ© khÃ­.", Bindable = "+", Path = "NoRecoil", Indicator = "No Recoil"};
+                {type = "Toggle", EN = "Auto Fire", EN2 = "Automatically fire when a target is visible.", TH1 = "à¸¢à¸´à¸‡à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´", TH2 = "à¸¢à¸´à¸‡à¸­à¸±à¸•à¹‚à¸™à¸¡à¸±à¸•à¸´à¹€à¸¡à¸·à¹ˆà¸­à¹€à¸«à¹‡à¸™à¹€à¸›à¹‰à¸²à¸«à¸¡à¸²à¸¢", VN1 = "Tá»± Ä‘á»™ng báº¯n", VN2 = "Tá»± Ä‘á»™ng báº¯n khi cÃ³ má»¥c tiÃªu.", Bindable = "+", Path = "AutoFire", Indicator = "Auto Fire", Callback = function(state)
                     if state and Config.SilentAim.Enable then CoruTask.Handle("SilentAim-AutoFire"); end;
                 end};
-                {type = "Toggle", EN = "Enable", EN2 = "Enable Silent Aim.", TH1 = "เปิดใช้งาน", TH2 = "เปิดใช้งาน Silent Aim", VN1 = "Bật Silent Aim", VN2 = "Kích hoạt Silent Aim.", Bindable = "+", Path = "Enable", Indicator = "Silent Aim", Callback = function(state)
+                {type = "Toggle", EN = "Enable", EN2 = "Enable Silent Aim.", TH1 = "à¹€à¸›à¸´à¸”à¹ƒà¸Šà¹‰à¸‡à¸²à¸™", TH2 = "à¹€à¸›à¸´à¸”à¹ƒà¸Šà¹‰à¸‡à¸²à¸™ Silent Aim", VN1 = "Báº­t Silent Aim", VN2 = "KÃ­ch hoáº¡t Silent Aim.", Bindable = "+", Path = "Enable", Indicator = "Silent Aim", Callback = function(state)
                     if state and Config.SilentAim.AutoFire then
                         CoruTask.Handle("SilentAim-AutoFire");
                     elseif not state then
@@ -676,112 +676,112 @@ return {
                 end};
             };
             Aimbot = {
-                {type = "Dropdown", EN = "Target", EN2 = "Select where Aimbot should aim at.", TH1 = "เป้าหมาย", TH2 = "เลือกจุดที่สคริปควรเล็ง", VN1 = "Mục tiêu", VN2 = "Chọn bộ phận mục tiêu cho Aimbot.", Values = {"Head", "HumanoidRootPart"}, Path = "Target"};
-                {type = "Toggle", EN = "Wall Check", EN2 = "Check line of sight before locking.", TH1 = "เช็คกำแพง", TH2 = "ตรวจสอบสิ่งกีดขวางก่อนล็อกเป้า", VN1 = "Kiểm tra tường", VN2 = "Kiểm tra vật cản trước khi khóa mục tiêu.", Path = "WallCheck"};
-                {type = "Toggle", EN = "Ignore Bots", EN2 = "Ignore bot entities.", TH1 = "ไม่สนใจบอท", TH2 = "ไม่เล็งบอท", VN1 = "Bỏ qua Bot", VN2 = "Không nhắm vào Bot.", Path = "IgnoreBots"};
-                {type = "Toggle", EN = "Ignore Players", EN2 = "Ignore player characters.", TH1 = "ไม่สนใจผู้เล่น", TH2 = "ไม่เล็งผู้เล่น", VN1 = "Bỏ qua Người chơi", VN2 = "Không nhắm vào người chơi.", Path = "IgnorePlayers"};
+                {type = "Dropdown", EN = "Target", EN2 = "Select where Aimbot should aim at.", TH1 = "à¹€à¸›à¹‰à¸²à¸«à¸¡à¸²à¸¢", TH2 = "à¹€à¸¥à¸·à¸­à¸à¸ˆà¸¸à¸”à¸—à¸µà¹ˆà¸ªà¸„à¸£à¸´à¸›à¸„à¸§à¸£à¹€à¸¥à¹‡à¸‡", VN1 = "Má»¥c tiÃªu", VN2 = "Chá»n bá»™ pháº­n má»¥c tiÃªu cho Aimbot.", Values = {"Head", "HumanoidRootPart"}, Path = "Target"};
+                {type = "Toggle", EN = "Wall Check", EN2 = "Check line of sight before locking.", TH1 = "à¹€à¸Šà¹‡à¸„à¸à¸³à¹à¸žà¸‡", TH2 = "à¸•à¸£à¸§à¸ˆà¸ªà¸­à¸šà¸ªà¸´à¹ˆà¸‡à¸à¸µà¸”à¸‚à¸§à¸²à¸‡à¸à¹ˆà¸­à¸™à¸¥à¹‡à¸­à¸à¹€à¸›à¹‰à¸²", VN1 = "Kiá»ƒm tra tÆ°á»ng", VN2 = "Kiá»ƒm tra váº­t cáº£n trÆ°á»›c khi khÃ³a má»¥c tiÃªu.", Path = "WallCheck"};
+                {type = "Toggle", EN = "Ignore Bots", EN2 = "Ignore bot entities.", TH1 = "à¹„à¸¡à¹ˆà¸ªà¸™à¹ƒà¸ˆà¸šà¸­à¸—", TH2 = "à¹„à¸¡à¹ˆà¹€à¸¥à¹‡à¸‡à¸šà¸­à¸—", VN1 = "Bá» qua Bot", VN2 = "KhÃ´ng nháº¯m vÃ o Bot.", Path = "IgnoreBots"};
+                {type = "Toggle", EN = "Ignore Players", EN2 = "Ignore player characters.", TH1 = "à¹„à¸¡à¹ˆà¸ªà¸™à¹ƒà¸ˆà¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™", TH2 = "à¹„à¸¡à¹ˆà¹€à¸¥à¹‡à¸‡à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™", VN1 = "Bá» qua NgÆ°á»i chÆ¡i", VN2 = "KhÃ´ng nháº¯m vÃ o ngÆ°á»i chÆ¡i.", Path = "IgnorePlayers"};
                 {type = "Space"};
-                {type = "Slider", EN = "Circle Size", EN2 = "Adjust Aimbot FOV circle radius.", TH1 = "ขนาดวงกลม", TH2 = "ปรับขนาดรัศมีวงกลม Aimbot", VN1 = "Kích thước vòng tròn", VN2 = "Điều chỉnh bán kính vòng FOV Aimbot.", Value = {Min = 1, Max = 360}, Step = 0.1, Path = "CircleSize"};
-                {type = "Toggle", EN = "Show Circle", EN2 = "Display the Aimbot FOV circle.", TH1 = "แสดงวงกลม", TH2 = "แสดงวงกลม Aimbot บนหน้าจอ", VN1 = "Hiện vòng tròn", VN2 = "Hiển thị vòng tròn FOV Aimbot.", Path = "ShowCircle", Indicator = "FOV Circle"};
+                {type = "Slider", EN = "Circle Size", EN2 = "Adjust Aimbot FOV circle radius.", TH1 = "à¸‚à¸™à¸²à¸”à¸§à¸‡à¸à¸¥à¸¡", TH2 = "à¸›à¸£à¸±à¸šà¸‚à¸™à¸²à¸”à¸£à¸±à¸¨à¸¡à¸µà¸§à¸‡à¸à¸¥à¸¡ Aimbot", VN1 = "KÃ­ch thÆ°á»›c vÃ²ng trÃ²n", VN2 = "Äiá»u chá»‰nh bÃ¡n kÃ­nh vÃ²ng FOV Aimbot.", Value = {Min = 1, Max = 360}, Step = 0.1, Path = "CircleSize"};
+                {type = "Toggle", EN = "Show Circle", EN2 = "Display the Aimbot FOV circle.", TH1 = "à¹à¸ªà¸”à¸‡à¸§à¸‡à¸à¸¥à¸¡", TH2 = "à¹à¸ªà¸”à¸‡à¸§à¸‡à¸à¸¥à¸¡ Aimbot à¸šà¸™à¸«à¸™à¹‰à¸²à¸ˆà¸­", VN1 = "Hiá»‡n vÃ²ng trÃ²n", VN2 = "Hiá»ƒn thá»‹ vÃ²ng trÃ²n FOV Aimbot.", Path = "ShowCircle", Indicator = "FOV Circle"};
                 {type = "Space"};
-                {type = "Toggle", EN = "Enable", EN2 = "Hold your bound key to lock onto targets.", TH1 = "เปิดใช้งาน", TH2 = "กดค้างปุ่มที่ตั้งไว้เพื่อล็อกเป้าหมาย", VN1 = "Bật Aimbot", VN2 = "Giữ phím đã gán để khóa mục tiêu.", Bindable = "++", BindToGlobal = "AimKey", Path = "Enable", Indicator = "Aimbot", Callback = function(state)
+                {type = "Toggle", EN = "Enable", EN2 = "Hold your bound key to lock onto targets.", TH1 = "à¹€à¸›à¸´à¸”à¹ƒà¸Šà¹‰à¸‡à¸²à¸™", TH2 = "à¸à¸”à¸„à¹‰à¸²à¸‡à¸›à¸¸à¹ˆà¸¡à¸—à¸µà¹ˆà¸•à¸±à¹‰à¸‡à¹„à¸§à¹‰à¹€à¸žà¸·à¹ˆà¸­à¸¥à¹‡à¸­à¸à¹€à¸›à¹‰à¸²à¸«à¸¡à¸²à¸¢", VN1 = "Báº­t Aimbot", VN2 = "Giá»¯ phÃ­m Ä‘Ã£ gÃ¡n Ä‘á»ƒ khÃ³a má»¥c tiÃªu.", Bindable = "++", BindToGlobal = "AimKey", Path = "Enable", Indicator = "Aimbot", Callback = function(state)
                     if not state then cancelAimbot(); end;
                 end};
             };
             GameESP = {
-                {type = "Toggle", EN = "Bots", EN2 = "Highlight enemy bots across the map.", TH1 = "ESP บอท", TH2 = "เปิดใช้งาน ESP บอท", VN1 = "ESP Bot", VN2 = "Đánh dấu bot địch trên bản đồ.", Bindable = "+", Path = "Bots", Indicator = "Bots ESP", Callback = function(state)
+                {type = "Toggle", EN = "Bots", EN2 = "Highlight enemy bots across the map.", TH1 = "ESP à¸šà¸­à¸—", TH2 = "à¹€à¸›à¸´à¸”à¹ƒà¸Šà¹‰à¸‡à¸²à¸™ ESP à¸šà¸­à¸—", VN1 = "ESP Bot", VN2 = "ÄÃ¡nh dáº¥u bot Ä‘á»‹ch trÃªn báº£n Ä‘á»“.", Bindable = "+", Path = "Bots", Indicator = "Bots ESP", Callback = function(state)
                     if state then CoruTask.Handle("ESP-Main"); else ESP.Visible("Bots", false); end;
                 end};
-                {type = "Toggle", EN = "Players", EN2 = "Highlight enemy players across the map.", TH1 = "ESP ผู้เล่น", TH2 = "เปิดใช้งาน ESP ผู้เล่น", VN1 = "ESP Người chơi", VN2 = "Đánh dấu người chơi địch trên bản đồ.", Bindable = "+", Path = "Players", Indicator = "Players ESP", Callback = function(state)
+                {type = "Toggle", EN = "Players", EN2 = "Highlight enemy players across the map.", TH1 = "ESP à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™", TH2 = "à¹€à¸›à¸´à¸”à¹ƒà¸Šà¹‰à¸‡à¸²à¸™ ESP à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™", VN1 = "ESP NgÆ°á»i chÆ¡i", VN2 = "ÄÃ¡nh dáº¥u ngÆ°á»i chÆ¡i Ä‘á»‹ch trÃªn báº£n Ä‘á»“.", Bindable = "+", Path = "Players", Indicator = "Players ESP", Callback = function(state)
                     if state then CoruTask.Handle("ESP-Main"); else ESP.Visible("Players", false); end;
                 end};
             };
             Core = {
-                {Title = "General", EN = "General", TH1 = "ตั้งค่าทั่วไป", VN1 = "Cài đặt chung", Open = true, dat = {
-                    {type = "Dropdown", EN = "Language", EN2 = "Switch UI display language", TH1 = "ภาษา", TH2 = "เปลี่ยนภาษาที่แสดงบน UI", VN1 = "Ngôn ngữ", VN2 = "Chuyển đổi ngôn ngữ hiển thị giao diện", Values = {"English (US)", "Thai", "Vietnamese"}, Path = "Language", Callback = function(lang)
+                {Title = "General", EN = "General", TH1 = "à¸•à¸±à¹‰à¸‡à¸„à¹ˆà¸²à¸—à¸±à¹ˆà¸§à¹„à¸›", VN1 = "CÃ i Ä‘áº·t chung", Open = true, dat = {
+                    {type = "Dropdown", EN = "Language", EN2 = "Switch UI display language", TH1 = "à¸ à¸²à¸©à¸²", TH2 = "à¹€à¸›à¸¥à¸µà¹ˆà¸¢à¸™à¸ à¸²à¸©à¸²à¸—à¸µà¹ˆà¹à¸ªà¸”à¸‡à¸šà¸™ UI", VN1 = "NgÃ´n ngá»¯", VN2 = "Chuyá»ƒn Ä‘á»•i ngÃ´n ngá»¯ hiá»ƒn thá»‹ giao diá»‡n", Values = {"English (US)", "Thai", "Vietnamese"}, Path = "Language", Callback = function(lang)
                         if Window and Window.SetLanguage then
                             Window:SetLanguage(lang);
                         elseif Windy and Windy.SetLanguage then
                             Windy:SetLanguage(lang);
                         end;
                     end};
-                    {type = "Keybind", EN = "UI Toggle Key", EN2 = "Key to hide/show the menu.", TH1 = "ปุ่มเปิด/ปิดเมนู", TH2 = "ปุ่มสำหรับซ่อนหรือแสดงเมนู", VN1 = "Phím bật/tắt menu", VN2 = "Phím để ẩn hoặc hiện menu.", Path = "UIKeybind", Callback = function(key)
+                    {type = "Keybind", EN = "UI Toggle Key", EN2 = "Key to hide/show the menu.", TH1 = "à¸›à¸¸à¹ˆà¸¡à¹€à¸›à¸´à¸”/à¸›à¸´à¸”à¹€à¸¡à¸™à¸¹", TH2 = "à¸›à¸¸à¹ˆà¸¡à¸ªà¸³à¸«à¸£à¸±à¸šà¸‹à¹ˆà¸­à¸™à¸«à¸£à¸·à¸­à¹à¸ªà¸”à¸‡à¹€à¸¡à¸™à¸¹", VN1 = "PhÃ­m báº­t/táº¯t menu", VN2 = "PhÃ­m Ä‘á»ƒ áº©n hoáº·c hiá»‡n menu.", Path = "UIKeybind", Callback = function(key)
                         if Window and Window.SetToggleKey then
                             Window:SetToggleKey(Enum.KeyCode[key] or Enum.KeyCode.RightControl);
                         end;
                     end};
-                    {type = "Toggle", EN = "Streamer Mode", EN2 = "Hiding your name from CoreGuis", TH1 = "สตรีมเมอร์โหมด", TH2 = "ซ่อนชื่อจาก CoreGuis", VN1 = "Chế độ Streamer", VN2 = "Ẩn tên của bạn khỏi CoreGuis", Path = "StreamerMode", Indicator = "Streamer Mode", Callback = function(state)
+                    {type = "Toggle", EN = "Streamer Mode", EN2 = "Hiding your name from CoreGuis", TH1 = "à¸ªà¸•à¸£à¸µà¸¡à¹€à¸¡à¸­à¸£à¹Œà¹‚à¸«à¸¡à¸”", TH2 = "à¸‹à¹ˆà¸­à¸™à¸Šà¸·à¹ˆà¸­à¸ˆà¸²à¸ CoreGuis", VN1 = "Cháº¿ Ä‘á»™ Streamer", VN2 = "áº¨n tÃªn cá»§a báº¡n khá»i CoreGuis", Path = "StreamerMode", Indicator = "Streamer Mode", Callback = function(state)
                         if SetStreamerMode then SetStreamerMode(state); end;
                     end};
-                    {type = "Toggle", EN = "Log Errors", EN2 = "Write script warnings and errors to error.log", TH1 = "บันทึกข้อผิดพลาด", TH2 = "บันทึกประวัติข้อผิดพลาดลงไฟล์ error.log", VN1 = "Ghi nhật ký lỗi", VN2 = "Ghi cảnh báo và lỗi script vào error.log", Path = "LogErrors"};
-                    {type = "Toggle", EN = "Kick On Fatal Error", EN2 = "Kick player instead of warning when fatal loader errors occur", TH1 = "เตะเมื่อเกิดข้อผิดพลาดร้ายแรง", TH2 = "เตะผู้เล่นแทนการแจ้งเตือนเมื่อพบข้อผิดพลาดร้ายแรง", VN1 = "Kick khi gặp lỗi nghiêm trọng", VN2 = "Kick người chơi thay vì cảnh báo khi xảy ra lỗi nghiêm trọng", Path = "KickOnError"};
+                    {type = "Toggle", EN = "Log Errors", EN2 = "Write script warnings and errors to error.log", TH1 = "à¸šà¸±à¸™à¸—à¸¶à¸à¸‚à¹‰à¸­à¸œà¸´à¸”à¸žà¸¥à¸²à¸”", TH2 = "à¸šà¸±à¸™à¸—à¸¶à¸à¸›à¸£à¸°à¸§à¸±à¸•à¸´à¸‚à¹‰à¸­à¸œà¸´à¸”à¸žà¸¥à¸²à¸”à¸¥à¸‡à¹„à¸Ÿà¸¥à¹Œ error.log", VN1 = "Ghi nháº­t kÃ½ lá»—i", VN2 = "Ghi cáº£nh bÃ¡o vÃ  lá»—i script vÃ o error.log", Path = "LogErrors"};
+                    {type = "Toggle", EN = "Kick On Fatal Error", EN2 = "Kick player instead of warning when fatal loader errors occur", TH1 = "à¹€à¸•à¸°à¹€à¸¡à¸·à¹ˆà¸­à¹€à¸à¸´à¸”à¸‚à¹‰à¸­à¸œà¸´à¸”à¸žà¸¥à¸²à¸”à¸£à¹‰à¸²à¸¢à¹à¸£à¸‡", TH2 = "à¹€à¸•à¸°à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™à¹à¸—à¸™à¸à¸²à¸£à¹à¸ˆà¹‰à¸‡à¹€à¸•à¸·à¸­à¸™à¹€à¸¡à¸·à¹ˆà¸­à¸žà¸šà¸‚à¹‰à¸­à¸œà¸´à¸”à¸žà¸¥à¸²à¸”à¸£à¹‰à¸²à¸¢à¹à¸£à¸‡", VN1 = "Kick khi gáº·p lá»—i nghiÃªm trá»ng", VN2 = "Kick ngÆ°á»i chÆ¡i thay vÃ¬ cáº£nh bÃ¡o khi xáº£y ra lá»—i nghiÃªm trá»ng", Path = "KickOnError"};
                 }};
-                {Title = "Configs", EN = "Configs", TH1 = "จัดการคอนฟิก", VN1 = "Quản lý cấu hình", Open = true, dat = {
-                    {type = "Dropdown", EN = "Saved Configs", EN2 = "Select a config from " .. FOLBASE .. "Configs", TH1 = "คอนฟิกที่บันทึกไว้", TH2 = "เลือกคอนฟิกจาก " .. FOLBASE .. "Configs", VN1 = "Cấu hình đã lưu", VN2 = "Chọn cấu hình từ " .. FOLBASE .. "Configs", Global = "ConfigList", SearchBarEnabled = true, AllowNone = true, Values = GetFiles("Configs"), Flag = nil, Callback = function(v)
+                {Title = "Configs", EN = "Configs", TH1 = "à¸ˆà¸±à¸”à¸à¸²à¸£à¸„à¸­à¸™à¸Ÿà¸´à¸", VN1 = "Quáº£n lÃ½ cáº¥u hÃ¬nh", Open = true, dat = {
+                    {type = "Dropdown", EN = "Saved Configs", EN2 = "Select a config from " .. FOLBASE .. "Configs", TH1 = "à¸„à¸­à¸™à¸Ÿà¸´à¸à¸—à¸µà¹ˆà¸šà¸±à¸™à¸—à¸¶à¸à¹„à¸§à¹‰", TH2 = "à¹€à¸¥à¸·à¸­à¸à¸„à¸­à¸™à¸Ÿà¸´à¸à¸ˆà¸²à¸ " .. FOLBASE .. "Configs", VN1 = "Cáº¥u hÃ¬nh Ä‘Ã£ lÆ°u", VN2 = "Chá»n cáº¥u hÃ¬nh tá»« " .. FOLBASE .. "Configs", Global = "ConfigList", SearchBarEnabled = true, AllowNone = true, Values = GetFiles("Configs"), Flag = nil, Callback = function(v)
                         if not v or v == "" then return; end;
                         SetTargetConfig(v);
                         if Windy.ScriptCache.ConfigNameInput then Windy.ScriptCache.ConfigNameInput:Set(CurrentConfig); end;
-                    end, RECall = {EN = "Refresh Configs", TH1 = "รีเฟรชรายการคอนฟิก", VN1 = "Làm mới cấu hình", Icon = "refresh-cw", Flag = nil, RECall = function()
+                    end, RECall = {EN = "Refresh Configs", TH1 = "à¸£à¸µà¹€à¸Ÿà¸£à¸Šà¸£à¸²à¸¢à¸à¸²à¸£à¸„à¸­à¸™à¸Ÿà¸´à¸", VN1 = "LÃ m má»›i cáº¥u hÃ¬nh", Icon = "refresh-cw", Flag = nil, RECall = function()
                         return RefreshConfigs(false);
                     end}};
                     {type = "Space"};
-                    {type = "Input", EN = "Config Name", EN2 = "Config name under " .. FOLBASE .. "Configs", TH1 = "ชื่อไฟล์คอนฟิก", TH2 = "ชื่อไฟล์คอนฟิกภายใต้ " .. FOLBASE .. "Configs", VN1 = "Tên cấu hình", VN2 = "Tên tệp cấu hình trong " .. FOLBASE .. "Configs", Global = "ConfigNameInput", Placeholder = "DefaultUniversal", Value = "DefaultUniversal", Flag = nil, Callback = function(v)
+                    {type = "Input", EN = "Config Name", EN2 = "Config name under " .. FOLBASE .. "Configs", TH1 = "à¸Šà¸·à¹ˆà¸­à¹„à¸Ÿà¸¥à¹Œà¸„à¸­à¸™à¸Ÿà¸´à¸", TH2 = "à¸Šà¸·à¹ˆà¸­à¹„à¸Ÿà¸¥à¹Œà¸„à¸­à¸™à¸Ÿà¸´à¸à¸ à¸²à¸¢à¹ƒà¸•à¹‰ " .. FOLBASE .. "Configs", VN1 = "TÃªn cáº¥u hÃ¬nh", VN2 = "TÃªn tá»‡p cáº¥u hÃ¬nh trong " .. FOLBASE .. "Configs", Global = "ConfigNameInput", Placeholder = "DefaultUniversal", Value = "DefaultUniversal", Flag = nil, Callback = function(v)
                         SetTargetConfig(v);
                     end};
-                    {type = "Toggle", EN = "Save & Load Bindable Keys", EN2 = "Include toggle keybinds when saving or loading config", TH1 = "บันทึกและโหลดปุ่มลัด", TH2 = "รวมปุ่มลัดเมื่อบันทึกหรือโหลดคอนฟิก", VN1 = "Lưu & Tải phím tắt", VN2 = "Bao gồm phím tắt khi lưu hoặc tải cấu hình", Value = true, IsSaveBindableToggle = true, Flag = nil};
-                    {type = "Button", EN = "Save Config", TH1 = "บันทึกคอนฟิก", VN1 = "Lưu cấu hình", Icon = "save", Justify = "Center", Color = "Green", IsConfigSave = true, Flag = nil, Callback = function()
+                    {type = "Toggle", EN = "Save & Load Bindable Keys", EN2 = "Include toggle keybinds when saving or loading config", TH1 = "à¸šà¸±à¸™à¸—à¸¶à¸à¹à¸¥à¸°à¹‚à¸«à¸¥à¸”à¸›à¸¸à¹ˆà¸¡à¸¥à¸±à¸”", TH2 = "à¸£à¸§à¸¡à¸›à¸¸à¹ˆà¸¡à¸¥à¸±à¸”à¹€à¸¡à¸·à¹ˆà¸­à¸šà¸±à¸™à¸—à¸¶à¸à¸«à¸£à¸·à¸­à¹‚à¸«à¸¥à¸”à¸„à¸­à¸™à¸Ÿà¸´à¸", VN1 = "LÆ°u & Táº£i phÃ­m táº¯t", VN2 = "Bao gá»“m phÃ­m táº¯t khi lÆ°u hoáº·c táº£i cáº¥u hÃ¬nh", Value = true, IsSaveBindableToggle = true, Flag = nil};
+                    {type = "Button", EN = "Save Config", TH1 = "à¸šà¸±à¸™à¸—à¸¶à¸à¸„à¸­à¸™à¸Ÿà¸´à¸", VN1 = "LÆ°u cáº¥u hÃ¬nh", Icon = "save", Justify = "Center", Color = "Green", IsConfigSave = true, Flag = nil, Callback = function()
                         RefreshConfigs(false);
                     end};
-                    {type = "Button", EN = "Load Config", TH1 = "โหลดคอนฟิก", VN1 = "Tải cấu hình", Icon = "upload", Justify = "Center", Color = "Blue", IsConfigLoad = true, Flag = nil};
-                    {type = "Button", EN = "Delete Config", TH1 = "ลบคอนฟิก", VN1 = "Xóa cấu hình", Icon = "trash-2", Justify = "Center", Color = "Red", IsConfigDelete = true, Flag = nil, Callback = function()
+                    {type = "Button", EN = "Load Config", TH1 = "à¹‚à¸«à¸¥à¸”à¸„à¸­à¸™à¸Ÿà¸´à¸", VN1 = "Táº£i cáº¥u hÃ¬nh", Icon = "upload", Justify = "Center", Color = "Blue", IsConfigLoad = true, Flag = nil};
+                    {type = "Button", EN = "Delete Config", TH1 = "à¸¥à¸šà¸„à¸­à¸™à¸Ÿà¸´à¸", VN1 = "XÃ³a cáº¥u hÃ¬nh", Icon = "trash-2", Justify = "Center", Color = "Red", IsConfigDelete = true, Flag = nil, Callback = function()
                         RefreshConfigs(true);
                     end};
                 }};
             };
             ESP = {
-                {Title = "Global ESP", EN = "Global ESP", TH1 = "ตั้งค่า ESP ทั่วไป", VN1 = "Cài đặt ESP chung", Open = true, dat = {
-                    {type = "Dropdown", EN = "ESP Mode", EN2 = "Change global ESP rendering mode.", TH1 = "โหมด ESP", TH2 = "เปลี่ยนรูปแบบการแสดงผล ESP", VN1 = "Chế độ ESP", VN2 = "Thay đổi chế độ hiển thị ESP chung.", Values = {"Box", "Highlight", "2D"}, Path = "Mode", Callback = function(mode)
+                {Title = "Global ESP", EN = "Global ESP", TH1 = "à¸•à¸±à¹‰à¸‡à¸„à¹ˆà¸² ESP à¸—à¸±à¹ˆà¸§à¹„à¸›", VN1 = "CÃ i Ä‘áº·t ESP chung", Open = true, dat = {
+                    {type = "Dropdown", EN = "ESP Mode", EN2 = "Change global ESP rendering mode.", TH1 = "à¹‚à¸«à¸¡à¸” ESP", TH2 = "à¹€à¸›à¸¥à¸µà¹ˆà¸¢à¸™à¸£à¸¹à¸›à¹à¸šà¸šà¸à¸²à¸£à¹à¸ªà¸”à¸‡à¸œà¸¥ ESP", VN1 = "Cháº¿ Ä‘á»™ ESP", VN2 = "Thay Ä‘á»•i cháº¿ Ä‘á»™ hiá»ƒn thá»‹ ESP chung.", Values = {"Box", "Highlight", "2D"}, Path = "Mode", Callback = function(mode)
                         if Config.Loader then Config.Loader.ESPMode = mode; end;
                         ESP.Method(mode);
                     end};
                 }};
             };
             ESPCustom = {
-                {Title = "Bots",    EN = "Bots",    TH1 = "บอท",     VN1 = "Bot",        Class = "Bots",    Pointer = "ESP", TextPath = "Bots/ShowText",    SizePath = "Bots/TextSize",    ScalePath = "Bots/TextScale",    ColorPath = "Bots/TextColor",    DefaultColor = NodeColors.Bots,    Open = true};
-                {Title = "Players", EN = "Players", TH1 = "ผู้เล่น", VN1 = "Người chơi", Class = "Players", Pointer = "ESP", TextPath = "Players/ShowText", SizePath = "Players/TextSize", ScalePath = "Players/TextScale", ColorPath = "Players/TextColor", DefaultColor = NodeColors.Players, Open = false};
+                {Title = "Bots",    EN = "Bots",    TH1 = "à¸šà¸­à¸—",     VN1 = "Bot",        Class = "Bots",    Pointer = "ESP", TextPath = "Bots/ShowText",    SizePath = "Bots/TextSize",    ScalePath = "Bots/TextScale",    ColorPath = "Bots/TextColor",    DefaultColor = NodeColors.Bots,    Open = true};
+                {Title = "Players", EN = "Players", TH1 = "à¸œà¸¹à¹‰à¹€à¸¥à¹ˆà¸™", VN1 = "NgÆ°á»i chÆ¡i", Class = "Players", Pointer = "ESP", TextPath = "Players/ShowText", SizePath = "Players/TextSize", ScalePath = "Players/TextScale", ColorPath = "Players/TextColor", DefaultColor = NodeColors.Players, Open = false};
             };
             UI = {
-                {Title = "Appearance", EN = "Appearance", TH1 = "รูปลักษณ์ UI", VN1 = "Giao diện UI", Open = true, dat = {
-                    {type = "Dropdown", EN = "Theme", EN2 = "Switch UI color theme", TH1 = "ธีม", TH2 = "เปลี่ยนธีมสีของ UI", VN1 = "Chủ đề", VN2 = "Đổi bảng màu giao diện UI", SearchBarEnabled = true, Values = {"Dark", "Light", "Rose", "Plant", "Red", "Indigo", "Sky", "Violet", "Amber", "Emerald", "Midnight", "Crimson", "Monokai Pro", "Cotton Candy", "Rainbow"}, Path = "Theme", Callback = function(themeName)
+                {Title = "Appearance", EN = "Appearance", TH1 = "à¸£à¸¹à¸›à¸¥à¸±à¸à¸©à¸“à¹Œ UI", VN1 = "Giao diá»‡n UI", Open = true, dat = {
+                    {type = "Dropdown", EN = "Theme", EN2 = "Switch UI color theme", TH1 = "à¸˜à¸µà¸¡", TH2 = "à¹€à¸›à¸¥à¸µà¹ˆà¸¢à¸™à¸˜à¸µà¸¡à¸ªà¸µà¸‚à¸­à¸‡ UI", VN1 = "Chá»§ Ä‘á»", VN2 = "Äá»•i báº£ng mÃ u giao diá»‡n UI", SearchBarEnabled = true, Values = {"Dark", "Light", "Rose", "Plant", "Red", "Indigo", "Sky", "Violet", "Amber", "Emerald", "Midnight", "Crimson", "Monokai Pro", "Cotton Candy", "Rainbow"}, Path = "Theme", Callback = function(themeName)
                         Windy:SetTheme(themeName);
                     end};
-                    {type = "Toggle", EN = "Window Transparency", EN2 = "Toggle frosted background transparency", TH1 = "ความโปร่งใสของหน้าต่าง", TH2 = "เปิด/ปิดพื้นหลังหน้าต่างแบบโปร่งแสง", VN1 = "Độ trong suốt cửa sổ", VN2 = "Bật/tắt nền cửa sổ trong suốt", Global = "UITransparency", Path = "Transparent", Callback = function(state)
+                    {type = "Toggle", EN = "Window Transparency", EN2 = "Toggle frosted background transparency", TH1 = "à¸„à¸§à¸²à¸¡à¹‚à¸›à¸£à¹ˆà¸‡à¹ƒà¸ªà¸‚à¸­à¸‡à¸«à¸™à¹‰à¸²à¸•à¹ˆà¸²à¸‡", TH2 = "à¹€à¸›à¸´à¸”/à¸›à¸´à¸”à¸žà¸·à¹‰à¸™à¸«à¸¥à¸±à¸‡à¸«à¸™à¹‰à¸²à¸•à¹ˆà¸²à¸‡à¹à¸šà¸šà¹‚à¸›à¸£à¹ˆà¸‡à¹à¸ªà¸‡", VN1 = "Äá»™ trong suá»‘t cá»­a sá»•", VN2 = "Báº­t/táº¯t ná»n cá»­a sá»• trong suá»‘t", Global = "UITransparency", Path = "Transparent", Callback = function(state)
                         Window:ToggleTransparency(state);
                     end};
-                    {type = "Toggle", EN = "Acrylic Blur", EN2 = "Toggle glass DepthOfField blur behind window", TH1 = "เบลอพื้นหลังแบบ Acrylic", TH2 = "เปิด/ปิดเอฟเฟกต์เบลอด้านหลังหน้าต่าง", VN1 = "Làm mờ Acrylic", VN2 = "Bật/tắt hiệu ứng làm mờ kính phía sau cửa sổ", Path = "Acrylic", Callback = function(state)
+                    {type = "Toggle", EN = "Acrylic Blur", EN2 = "Toggle glass DepthOfField blur behind window", TH1 = "à¹€à¸šà¸¥à¸­à¸žà¸·à¹‰à¸™à¸«à¸¥à¸±à¸‡à¹à¸šà¸š Acrylic", TH2 = "à¹€à¸›à¸´à¸”/à¸›à¸´à¸”à¹€à¸­à¸Ÿà¹€à¸Ÿà¸à¸•à¹Œà¹€à¸šà¸¥à¸­à¸”à¹‰à¸²à¸™à¸«à¸¥à¸±à¸‡à¸«à¸™à¹‰à¸²à¸•à¹ˆà¸²à¸‡", VN1 = "LÃ m má» Acrylic", VN2 = "Báº­t/táº¯t hiá»‡u á»©ng lÃ m má» kÃ­nh phÃ­a sau cá»­a sá»•", Path = "Acrylic", Callback = function(state)
                         Windy:ToggleAcrylic(state);
                         if state and not Window.Transparent and Windy.ScriptCache.UITransparency then Windy.ScriptCache.UITransparency:Set(true); end;
                     end};
                 }};
-                {Title = "Indicator HUD", EN = "Indicator HUD", TH1 = "แผงสถานะ Indicator", VN1 = "Bảng trạng thái Indicator", Open = true, dat = {
-                    {type = "Toggle", EN = "Show Indicator", EN2 = "Display active toggles & keybind pills on screen", TH1 = "แสดงแผง Indicator", TH2 = "แสดงรายการฟังก์ชันที่เปิดใช้งานและปุ่มลัดบนหน้าจอ", VN1 = "Hiện Indicator", VN2 = "Hiển thị các tính năng đang bật và phím tắt trên màn hình", Path = "IndicatorEnabled", Callback = function(state)
+                {Title = "Indicator HUD", EN = "Indicator HUD", TH1 = "à¹à¸œà¸‡à¸ªà¸–à¸²à¸™à¸° Indicator", VN1 = "Báº£ng tráº¡ng thÃ¡i Indicator", Open = true, dat = {
+                    {type = "Toggle", EN = "Show Indicator", EN2 = "Display active toggles & keybind pills on screen", TH1 = "à¹à¸ªà¸”à¸‡à¹à¸œà¸‡ Indicator", TH2 = "à¹à¸ªà¸”à¸‡à¸£à¸²à¸¢à¸à¸²à¸£à¸Ÿà¸±à¸‡à¸à¹Œà¸Šà¸±à¸™à¸—à¸µà¹ˆà¹€à¸›à¸´à¸”à¹ƒà¸Šà¹‰à¸‡à¸²à¸™à¹à¸¥à¸°à¸›à¸¸à¹ˆà¸¡à¸¥à¸±à¸”à¸šà¸™à¸«à¸™à¹‰à¸²à¸ˆà¸­", VN1 = "Hiá»‡n Indicator", VN2 = "Hiá»ƒn thá»‹ cÃ¡c tÃ­nh nÄƒng Ä‘ang báº­t vÃ  phÃ­m táº¯t trÃªn mÃ n hÃ¬nh", Path = "IndicatorEnabled", Callback = function(state)
                         Windy:SetIndicatorEnabled(state);
                     end};
-                    {type = "Dropdown", EN = "Indicator Position", EN2 = "Corner alignment for the active module list", TH1 = "ตำแหน่ง Indicator", TH2 = "เลือกมุมหน้าจอสำหรับแสดงรายการฟังก์ชัน", VN1 = "Vị trí Indicator", VN2 = "Chọn góc màn hình hiển thị danh sách tính năng", Values = {"TopRight", "TopLeft", "BottomRight", "BottomLeft"}, Path = "IndicatorPosition", Callback = function(pos)
+                    {type = "Dropdown", EN = "Indicator Position", EN2 = "Corner alignment for the active module list", TH1 = "à¸•à¸³à¹à¸«à¸™à¹ˆà¸‡ Indicator", TH2 = "à¹€à¸¥à¸·à¸­à¸à¸¡à¸¸à¸¡à¸«à¸™à¹‰à¸²à¸ˆà¸­à¸ªà¸³à¸«à¸£à¸±à¸šà¹à¸ªà¸”à¸‡à¸£à¸²à¸¢à¸à¸²à¸£à¸Ÿà¸±à¸‡à¸à¹Œà¸Šà¸±à¸™", VN1 = "Vá»‹ trÃ­ Indicator", VN2 = "Chá»n gÃ³c mÃ n hÃ¬nh hiá»ƒn thá»‹ danh sÃ¡ch tÃ­nh nÄƒng", Values = {"TopRight", "TopLeft", "BottomRight", "BottomLeft"}, Path = "IndicatorPosition", Callback = function(pos)
                         Windy:SetIndicatorPosition(pos);
                     end};
                 }};
-                {Title = "Watermark HUD", EN = "Watermark HUD", TH1 = "ลายน้ำ (Watermark)", VN1 = "Hình mờ (Watermark)", Open = true, dat = {
-                    {type = "Toggle", EN = "Show Watermark", EN2 = "Show draggable developer HUD (FPS, Ping, User, Time)", TH1 = "แสดงลายน้ำ", TH2 = "แสดงแถบข้อมูลผู้พัฒนาแบบลากได้ (FPS, Ping, ชื่อ, เวลา)", VN1 = "Hiện Watermark", VN2 = "Hiển thị thanh thông tin có thể kéo (FPS, Ping, Tên, Thời gian)", Path = "WatermarkEnabled", Callback = function(state)
+                {Title = "Watermark HUD", EN = "Watermark HUD", TH1 = "à¸¥à¸²à¸¢à¸™à¹‰à¸³ (Watermark)", VN1 = "HÃ¬nh má» (Watermark)", Open = true, dat = {
+                    {type = "Toggle", EN = "Show Watermark", EN2 = "Show draggable developer HUD (FPS, Ping, User, Time)", TH1 = "à¹à¸ªà¸”à¸‡à¸¥à¸²à¸¢à¸™à¹‰à¸³", TH2 = "à¹à¸ªà¸”à¸‡à¹à¸–à¸šà¸‚à¹‰à¸­à¸¡à¸¹à¸¥à¸œà¸¹à¹‰à¸žà¸±à¸’à¸™à¸²à¹à¸šà¸šà¸¥à¸²à¸à¹„à¸”à¹‰ (FPS, Ping, à¸Šà¸·à¹ˆà¸­, à¹€à¸§à¸¥à¸²)", VN1 = "Hiá»‡n Watermark", VN2 = "Hiá»ƒn thá»‹ thanh thÃ´ng tin cÃ³ thá»ƒ kÃ©o (FPS, Ping, TÃªn, Thá»i gian)", Path = "WatermarkEnabled", Callback = function(state)
                         Windy:SetWatermarkEnabled(state);
                     end};
-                    {type = "Dropdown", EN = "Watermark Position", EN2 = "Corner alignment for the watermark bar", TH1 = "ตำแหน่งลายน้ำ", TH2 = "เลือกมุมสำหรับแสดงแถบลายน้ำ", VN1 = "Vị trí Watermark", VN2 = "Chọn góc hiển thị thanh Watermark", Values = {"TopLeft", "TopRight", "BottomLeft", "BottomRight"}, Path = "WatermarkPosition", Callback = function(pos)
+                    {type = "Dropdown", EN = "Watermark Position", EN2 = "Corner alignment for the watermark bar", TH1 = "à¸•à¸³à¹à¸«à¸™à¹ˆà¸‡à¸¥à¸²à¸¢à¸™à¹‰à¸³", TH2 = "à¹€à¸¥à¸·à¸­à¸à¸¡à¸¸à¸¡à¸ªà¸³à¸«à¸£à¸±à¸šà¹à¸ªà¸”à¸‡à¹à¸–à¸šà¸¥à¸²à¸¢à¸™à¹‰à¸³", VN1 = "Vá»‹ trÃ­ Watermark", VN2 = "Chá»n gÃ³c hiá»ƒn thá»‹ thanh Watermark", Values = {"TopLeft", "TopRight", "BottomLeft", "BottomRight"}, Path = "WatermarkPosition", Callback = function(pos)
                         Windy:SetWatermarkPosition(pos);
                     end};
-                    {type = "Input", EN = "Watermark Title", EN2 = "Custom label displayed on the watermark HUD", TH1 = "ชื่อบนลายน้ำ", TH2 = "ข้อความหลักที่แสดงบนแถบลายน้ำ", VN1 = "Tiêu đề Watermark", VN2 = "Nhãn tùy chỉnh hiển thị trên thanh Watermark", Placeholder = "TTJY Studio", Path = "WatermarkTitle", Callback = function(text)
+                    {type = "Input", EN = "Watermark Title", EN2 = "Custom label displayed on the watermark HUD", TH1 = "à¸Šà¸·à¹ˆà¸­à¸šà¸™à¸¥à¸²à¸¢à¸™à¹‰à¸³", TH2 = "à¸‚à¹‰à¸­à¸„à¸§à¸²à¸¡à¸«à¸¥à¸±à¸à¸—à¸µà¹ˆà¹à¸ªà¸”à¸‡à¸šà¸™à¹à¸–à¸šà¸¥à¸²à¸¢à¸™à¹‰à¸³", VN1 = "TiÃªu Ä‘á» Watermark", VN2 = "NhÃ£n tÃ¹y chá»‰nh hiá»ƒn thá»‹ trÃªn thanh Watermark", Placeholder = "TTJY Studio", Path = "WatermarkTitle", Callback = function(text)
                         Windy:SetWatermarkTitle(text);
                     end};
-                    {type = "Toggle", EN = "Record Mode (Hide Name)", EN2 = "Mask Roblox username on watermark and profile card", TH1 = "โหมดอัดวิดีโอ (ซ่อนชื่อ)", TH2 = "ซ่อนชื่อผู้ใช้ Roblox บนลายน้ำและการ์ดโปรไฟล์", VN1 = "Chế độ quay video (Ẩn tên)", VN2 = "Ẩn tên người dùng Roblox trên Watermark và thẻ hồ sơ", Path = "WatermarkRecordMode", Callback = function(state)
+                    {type = "Toggle", EN = "Record Mode (Hide Name)", EN2 = "Mask Roblox username on watermark and profile card", TH1 = "à¹‚à¸«à¸¡à¸”à¸­à¸±à¸”à¸§à¸´à¸”à¸µà¹‚à¸­ (à¸‹à¹ˆà¸­à¸™à¸Šà¸·à¹ˆà¸­)", TH2 = "à¸‹à¹ˆà¸­à¸™à¸Šà¸·à¹ˆà¸­à¸œà¸¹à¹‰à¹ƒà¸Šà¹‰ Roblox à¸šà¸™à¸¥à¸²à¸¢à¸™à¹‰à¸³à¹à¸¥à¸°à¸à¸²à¸£à¹Œà¸”à¹‚à¸›à¸£à¹„à¸Ÿà¸¥à¹Œ", VN1 = "Cháº¿ Ä‘á»™ quay video (áº¨n tÃªn)", VN2 = "áº¨n tÃªn ngÆ°á»i dÃ¹ng Roblox trÃªn Watermark vÃ  tháº» há»“ sÆ¡", Path = "WatermarkRecordMode", Callback = function(state)
                         Windy:SetWatermarkRecordMode(state);
                         if Window.User and Window.User.SetAnonymous then Window.User:SetAnonymous(state); end;
                     end};
