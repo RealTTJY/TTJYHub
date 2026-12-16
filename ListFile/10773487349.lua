@@ -104,6 +104,14 @@ return {
             pcall(GG._AntScriptStop);
         end;
 
+        while not LocalPlayer:GetAttribute("DataReady") do
+            LocalPlayer:GetAttributeChangedSignal("DataReady"):Wait();
+        end;
+        local playerGuiInit = LocalPlayer:WaitForChild("PlayerGui", 30);
+        if playerGuiInit then
+            playerGuiInit:WaitForChild("AntHUD", 15);
+        end;
+
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.1");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
         local WindyLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "UILibrary/Windy.lua", "Windy.lua", "Windy1.7.0");
@@ -122,12 +130,12 @@ local POOLED_Y = -500;
 local REDEEM_CODES = {"EVOLVE", "QUEEN", "RELEASE", "ANTS"};
 local CustomCode = "";
 
-local ClientOrbs = Workspace:WaitForChild("ClientOrbs");
-local AntsFolder = Workspace:WaitForChild("Ants");
-local CrittersFolder = AntsFolder:WaitForChild("Critters");
-local GameFolder = Workspace:WaitForChild("Game");
-local WormsFolder = GameFolder:WaitForChild("Worms");
-local LostEggsFolder = GameFolder:WaitForChild("LostEggs");
+local ClientOrbs = Workspace:WaitForChild("ClientOrbs", 30);
+local AntsFolder = Workspace:WaitForChild("Ants", 30);
+local CrittersFolder = AntsFolder and AntsFolder:WaitForChild("Critters", 30);
+local GameFolder = Workspace:WaitForChild("Game", 30);
+local WormsFolder = GameFolder and GameFolder:FindFirstChild("Worms");
+local LostEggsFolder = GameFolder and GameFolder:FindFirstChild("LostEggs");
 
 local AntState = ReplicatedStorage:WaitForChild("AntState");
 local AntFolder = ReplicatedStorage:WaitForChild("Ant");
@@ -248,12 +256,18 @@ local removePvpTarget = function(inst)
 end;
 
 do
-    local initialOrbs = ClientOrbs:GetChildren();
-    for i = 1, #initialOrbs do addOrb(initialOrbs[i]); end;
-    local initialCritters = CrittersFolder:GetChildren();
-    for i = 1, #initialCritters do addCritter(initialCritters[i]); end;
-    local initialWorms = WormsFolder:GetChildren();
-    for i = 1, #initialWorms do addWorm(initialWorms[i]); end;
+    if ClientOrbs then
+        local initialOrbs = ClientOrbs:GetChildren();
+        for i = 1, #initialOrbs do addOrb(initialOrbs[i]); end;
+    end;
+    if CrittersFolder then
+        local initialCritters = CrittersFolder:GetChildren();
+        for i = 1, #initialCritters do addCritter(initialCritters[i]); end;
+    end;
+    if WormsFolder then
+        local initialWorms = WormsFolder:GetChildren();
+        for i = 1, #initialWorms do addWorm(initialWorms[i]); end;
+    end;
     local initialCreatures = CollectionService:GetTagged("Creature");
     for i = 1, #initialCreatures do addPvpTarget(initialCreatures[i]); end;
 end;
@@ -460,6 +474,13 @@ local collectLostEggsOnce = function()
         if idx then found[idx] = true; end;
     end;
     local collectedNow = 0;
+    if (not LostEggsFolder or not LostEggsFolder.Parent) and GameFolder then
+        LostEggsFolder = GameFolder:FindFirstChild("LostEggs");
+    end;
+    if not LostEggsFolder then
+        lostEggsBusy = false;
+        return;
+    end;
     local eggs = LostEggsFolder:GetChildren();
     for i = 1, #eggs do
         if not running then break; end;
@@ -1064,13 +1085,16 @@ local getTargetPvp = function(ox, oy, oz)
     return bestRoot, bestId;
 end;
 
-local PowerUpsFolder = Workspace:FindFirstChild("AntPowerUps") or Workspace:WaitForChild("AntPowerUps", 10);
+local PowerUpsFolder = Workspace:FindFirstChild("AntPowerUps");
 local POWERUP_KINDS = {"Frenzy", "Jaws", "Magnet", "Shield", "Speed"};
 local BOSS_KEYS = {"StagKing", "DuneTitan", "OrchidMantis", "SpiderQueen", "HornetQueen"};
 local puBlock = setmetatable({}, {__mode = "k"});
 local puTarget, puSince = nil, 0;
 
 local getTargetPowerUp = function(ox, oy, oz)
+    if not PowerUpsFolder or not PowerUpsFolder.Parent then
+        PowerUpsFolder = Workspace:FindFirstChild("AntPowerUps");
+    end;
     if not PowerUpsFolder then return nil; end;
     local selected = getSelectedOrAll(Config.Ant and Config.Ant.PowerUpKinds, POWERUP_KINDS);
     local now = Workspace:GetServerTimeNow();
@@ -2195,12 +2219,34 @@ MoveMod.applyFly();
 if GG.LoadingSignal then GG.LoadingSignal:Fire(100); end;
 
 bindCharacter(LocalPlayer.Character);
-tinsert(conns, ClientOrbs.ChildAdded:Connect(addOrb));
-tinsert(conns, ClientOrbs.ChildRemoved:Connect(removeOrb));
-tinsert(conns, CrittersFolder.ChildAdded:Connect(addCritter));
-tinsert(conns, CrittersFolder.ChildRemoved:Connect(removeCritter));
-tinsert(conns, WormsFolder.ChildAdded:Connect(addWorm));
-tinsert(conns, WormsFolder.ChildRemoved:Connect(removeWorm));
+if ClientOrbs then
+    tinsert(conns, ClientOrbs.ChildAdded:Connect(addOrb));
+    tinsert(conns, ClientOrbs.ChildRemoved:Connect(removeOrb));
+end;
+if CrittersFolder then
+    tinsert(conns, CrittersFolder.ChildAdded:Connect(addCritter));
+    tinsert(conns, CrittersFolder.ChildRemoved:Connect(removeCritter));
+end;
+local bindWormsFolder = function(wf)
+    if not wf then return; end;
+    WormsFolder = wf;
+    local existing = wf:GetChildren();
+    for i = 1, #existing do addWorm(existing[i]); end;
+    tinsert(conns, wf.ChildAdded:Connect(addWorm));
+    tinsert(conns, wf.ChildRemoved:Connect(removeWorm));
+end;
+if WormsFolder then
+    bindWormsFolder(WormsFolder);
+end;
+if GameFolder then
+    tinsert(conns, GameFolder.ChildAdded:Connect(function(child)
+        if child.Name == "Worms" then
+            bindWormsFolder(child);
+        elseif child.Name == "LostEggs" then
+            LostEggsFolder = child;
+        end;
+    end));
+end;
 tinsert(conns, CollectionService:GetInstanceAddedSignal("Creature"):Connect(addPvpTarget));
 tinsert(conns, CollectionService:GetInstanceRemovedSignal("Creature"):Connect(removePvpTarget));
 tinsert(conns, LocalPlayer:GetAttributeChangedSignal("Stage"):Connect(function()
@@ -2697,19 +2743,35 @@ tinsert(conns, LocalPlayer.Idled:Connect(function()
 end));
 
 local QueueOnTp = queue_on_teleport or queueonteleport or queue_on_tp or queueontp or (syn and syn.queue_on_teleport);
+local QUEUE_INFO = GG.QUEUE_INFO or {};
+GG.QUEUE_INFO = QUEUE_INFO;
+local LOADER_URL = str.format("%q", HTTPSBASE .. GITBASE2 .. "APIs/Internal.lua");
+local LAST_QUEUE_CHUNK = nil;
+local QueueInfo = function(flags)
+    if not QueueOnTp then return; end;
+    local sens = Config.Loader and Config.Loader.SensitivePackage;
+    if sens and sens.AllowQueue == false then return; end;
+    local q = (type(flags) == "table") and flags or QUEUE_INFO;
+    local okCfg, encCfg = pcall(HttpService.JSONEncode, HttpService, Config);
+    local okQ, encQ = pcall(HttpService.JSONEncode, HttpService, q);
+    local hasCfg = okCfg and type(encCfg) == "string";
+    local hasQ = okQ and type(encQ) == "string";
+    local chunk = "if not game:IsLoaded() then game.Loaded:Wait(); end;\n"
+        .. "local _G2 = (getgenv and getgenv()) or _G or shared;\n"
+        .. "if _G2._TTJY_Q then return; end; _G2._TTJY_Q = true;\n"
+        .. ((hasCfg or hasQ) and "local _HS = game:GetService(\"HttpService\");\n" or "")
+        .. (hasCfg and ("local _oc, _dc = pcall(_HS.JSONDecode, _HS, " .. str.format("%q", encCfg) .. "); if _oc then _G2.Configs = _dc; end;\n") or "")
+        .. (hasQ and ("local _oq, _dq = pcall(_HS.JSONDecode, _HS, " .. str.format("%q", encQ) .. "); if _oq then _G2.QUEUE_INFO = _dq; end;\n") or "")
+        .. "loadstring(game:HttpGet(" .. LOADER_URL .. "))();";
+    if chunk == LAST_QUEUE_CHUNK then return; end;
+    LAST_QUEUE_CHUNK = chunk;
+    pcall(QueueOnTp, chunk);
+end;
 local rejoining = false;
 local triggerRejoin = function()
     if rejoining or not running or not (Config.Ant and Config.Ant.AutoRejoin) then return; end;
     rejoining = true;
-    if QueueOnTp then
-        pcall(QueueOnTp, [[
-if not game:IsLoaded() then game.Loaded:Wait(); end;
-if game.GameId == 10773487349 and isfile and isfile("TTJYStudio/10773487349.lua") then
-    local m = loadstring(readfile("TTJYStudio/10773487349.lua"))();
-    if type(m) == "table" and type(m.Function) == "function" then m.Function()(); end;
-end;
-]]);
-    end;
+    QueueInfo();
     task.delay(1.5, function()
         local ok = pcall(function()
             TeleportService:Teleport(game.PlaceId, LocalPlayer);
