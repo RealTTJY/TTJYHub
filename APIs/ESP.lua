@@ -4,6 +4,7 @@ return {
         opts = opts or {};
 
         local CoreGui = game:GetService("CoreGui");
+        local Players = game:GetService("Players");
         local RunService = game:GetService("RunService");
         local Workspace = game:GetService("Workspace");
 
@@ -53,7 +54,20 @@ return {
             end);
             if not ok or not folder.Parent then
                 local hui = gethui and gethui();
-                if hui then folder.Parent = hui; end;
+                if hui then
+                    pcall(function()
+                        folder.Parent = hui;
+                    end);
+                end;
+            end;
+            if not folder.Parent then
+                local lp = Players.LocalPlayer;
+                local pg = lp and FindFirstChildWhichIsA(lp, "PlayerGui");
+                if pg then
+                    pcall(function()
+                        folder.Parent = pg;
+                    end);
+                end;
             end;
             EspRoot = folder;
             return EspRoot;
