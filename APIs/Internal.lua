@@ -903,6 +903,10 @@ local FreeLoad, KeyLoad = {
         File = "5995470825";
         Version = "TTJYStudioERA@5995470825#1.1";
     };
+    [6331902150] = {
+        File = "6331902150";
+        Version = "TTJYStudioERA@6331902150#1.0";
+    };
 };
 
 local Resolve = FreeLoad[GameId] and (FreeLoad[GameId].File .. ".lua");
