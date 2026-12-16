@@ -2756,7 +2756,7 @@ return {
 
             Window = Windy:CreateWindow({
                 Title = "Anime Pixel Legends";
-                Author = "-# TTJYStudioERA@10774764208#1.4 #-";
+                Author = "-# TTJYStudioERA@10774764208#1.3 #-";
                 Folder = "TTJYStudio";
                 Size = UDim2.new(0, 620, 0, 480);
                 MinSize = Vector2.new(560, 350);
