@@ -346,7 +346,9 @@ local StartATF = function(Loader)
                 twait(0.3);
             else
                 pcall(function()
-                    local hitbox = FindFirstChild(GrinDemon, "Hitbox") or GrinDemonHRP;
+                    local curGrin = FindFirstChild(Maze, grinName) or GrinDemon;
+                    local curHRP = curGrin and (FindFirstChild(curGrin, "HumanoidRootPart") or GrinDemonHRP) or GrinDemonHRP;
+                    local hitbox = (curGrin and FindFirstChild(curGrin, "Hitbox")) or curHRP;
                     if hitbox and hitbox.Position.Y > 30 and mazeDoors then
                         local doors = GetChildren(mazeDoors);
                         for i = 1, #doors do
@@ -356,14 +358,10 @@ local StartATF = function(Loader)
                             local isOpen = (GetAttribute(door, "Open") == true) or (prox and prox.ActionText == "Close");
                             if prox and not isOpen and (main.Position - S1_STUCK_DOOR_POS).Magnitude <= 23 then
                                 PivotCharacter(main.CFrame);
-                                twait(0.3);
+                                twait(0.2);
                                 SafeFirePrompt(prox, 1);
-                                break;
+                                twait(0.15);
                             end;
-                        end;
-                        local waitStart = osclock();
-                        while IsActive() and hitbox.Position.Y > 30 and (osclock() - waitStart) < 6 do
-                            twait(0.3);
                         end;
                     end;
                 end);
@@ -372,18 +370,23 @@ local StartATF = function(Loader)
                 pcall(function()
                     if CamScript then CamScript.Enabled = false; end;
                     SetFloat(true);
-                    twait(0.2);
-                    local hitbox = FindFirstChild(GrinDemon, "Hitbox") or GrinDemonHRP;
+                    twait(0.1);
                     local cam = W.CurrentCamera;
                     repeat
                         local cChar = GetChar();
                         local hrp = GetHRP();
+                        local curGrin = FindFirstChild(Maze, grinName) or GrinDemon;
+                        local curHRP = curGrin and (FindFirstChild(curGrin, "HumanoidRootPart") or GrinDemonHRP) or GrinDemonHRP;
+                        local hitbox = (curGrin and FindFirstChild(curGrin, "Hitbox")) or curHRP;
                         if cChar and hrp and hitbox then
-                            PivotCharacter(hitbox.CFrame * CF(0, 0, 35));
+                            local targetPos = hitbox.Position;
+                            local behindPos = targetPos - (hitbox.CFrame.LookVector * 12);
+                            local lookCF = CFLookAt(behindPos, targetPos);
+                            PivotCharacter(lookCF);
                             local head = FindFirstChild(cChar, "Head");
-                            if cam and head then cam.CFrame = CFLookAt(head.Position, hitbox.Position); end;
-                            hrp.CFrame = CFLookAt(hrp.Position, hitbox.Position);
-                            twait(0.2);
+                            if cam and head then cam.CFrame = CFLookAt(head.Position, targetPos); end;
+                            hrp.CFrame = CFLookAt(hrp.Position, targetPos);
+                            twait(0.15);
                             local curTorch = FindFirstChild(cChar, "Torch");
                             if curTorch and GetTorchLit(curTorch) then curTorch:Activate(); end;
                         end;
@@ -654,13 +657,13 @@ local StartATF = function(Loader)
     local portalPrompt = WaitChild(portalPart, "ProximityPrompt");
     if not IsActive() or not portalPrompt then return; end;
 
-    while IsActive() and not (portalPrompt.Enabled and portalPart.Position.Y >= 17) do
+    while IsActive() and not (portalPrompt.Enabled and portalPart.Position.Y >= 14) do
         twait(0.1);
     end;
     if not IsActive() then return; end;
 
     PivotCharacter(portalPart.CFrame);
-    twait(0.3);
+    twait(5);
     SafeFirePrompt(portalPrompt, 1);
 
     if not WaitPos(S6_SPAWN_CF.Position, 500) then return; end;
@@ -700,7 +703,7 @@ local StartATF = function(Loader)
 end;
 
 return {
-    Version = "TTJYStudioERA@ATFB2C3#1.1";
+    Version = "TTJYStudioERA@ATFB2C3#1.2";
     Function = function()
         return {
             Start = StartATF;
