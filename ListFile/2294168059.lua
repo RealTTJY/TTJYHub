@@ -158,14 +158,14 @@ local ScriptData = {
 };
 
 return {
-    Version = "TTJYStudioERA@2294168059#1.4";
+    Version = "TTJYStudioERA@2294168059#1.5";
     Function = function(...)
         local CoruLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Coru.lua", "Coru.lua", "TTJYStudioERA@Coru#1.1");
         local ClientLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/Client.lua", "Client.lua", "TTJYStudioERA@Client#1.1");
         local ESPLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "APIs/ESP.lua", "ESP.lua", "TTJYStudioERA@ESP#1.1");
         local WindyLib = LoadWithVersion(HTTPSBASE .. GITBASE2 .. "UILibrary/Windy.lua", "Windy.lua", "Windy1.7.0");
         local PaintingsLib = (PlaceId == 96354063422506) and LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/Paintings.lua", "Paintings.lua", "TTJYStudioERA@Paintings#1.0") or nil;
-        local ATFB2C3Lib = (PlaceId == 15962819441) and LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/ATF@B2C3.lua", "ATF@B2C3.lua", "TTJYStudioERA@ATFB2C3#1.1") or nil;
+        local ATFB2C3Lib = (PlaceId == 15962819441) and LoadWithVersion(HTTPSBASE .. GITBASE2 .. "Assets/ATF@B2C3.lua", "ATF@B2C3.lua", "TTJYStudioERA@ATFB2C3#1.2") or nil;
 
         local CoruTask = CoruLib();
         local Client = ClientLib({Config = Config, CoruTask = CoruTask});
